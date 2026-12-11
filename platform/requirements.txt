@@ -1,0 +1,5 @@
+-r Phase1/requirements.txt
+# Native directory upload in integrated UI.
+streamlit>=1.51,<2.0
+# Phase 2 base uses the Python standard library.
+# File extraction dependencies are in requirements-extraction.txt.

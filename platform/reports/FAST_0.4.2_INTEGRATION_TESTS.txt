@@ -1,0 +1,48 @@
+test_fast_display_does_not_call_workbook_or_csv (test_fast_workflow.FastAdapterTests.test_fast_display_does_not_call_workbook_or_csv) ... ok
+test_bad_folder_paths (test_fast_workflow.FolderTests.test_bad_folder_paths) ... ok
+test_relative_paths_retained (test_fast_workflow.FolderTests.test_relative_paths_retained) ... ok
+test_all_and_unknown (test_fast_workflow.RangeTests.test_all_and_unknown) ... ok
+test_equal_bounds_and_unknown_only (test_fast_workflow.RangeTests.test_equal_bounds_and_unknown_only) ... ok
+test_generation_dispatch_order_and_audit_original_indices (test_fast_workflow.RangeTests.test_generation_dispatch_order_and_audit_original_indices) ... ok
+test_inclusive_and_preview_match (test_fast_workflow.RangeTests.test_inclusive_and_preview_match) ... ok
+test_integration_select_range_with_snapshot_verification (test_fast_workflow.RangeTests.test_integration_select_range_with_snapshot_verification) ... ok
+test_invalid_ranges (test_fast_workflow.RangeTests.test_invalid_ranges) ... ok
+test_range_output_paths_separate (test_fast_workflow.RangeTests.test_range_output_paths_separate) ... ok
+test_analyze_adapter_stages_serializes_and_cleans (test_integration.IntegrationTests.test_analyze_adapter_stages_serializes_and_cleans) ... ok
+test_conditional_quarantine_needs_remediation (test_integration.IntegrationTests.test_conditional_quarantine_needs_remediation) ... ok
+test_configure_embedding_snapshot (test_integration.IntegrationTests.test_configure_embedding_snapshot) ... ok
+test_configure_model_new_file_and_trusted_digest (test_integration.IntegrationTests.test_configure_model_new_file_and_trusted_digest) ... ok
+test_draft_is_not_runtime_approval (test_integration.IntegrationTests.test_draft_is_not_runtime_approval) ... ok
+test_empty_knowledge (test_integration.IntegrationTests.test_empty_knowledge) ... ok
+test_excluded_quarantine_rejected (test_integration.IntegrationTests.test_excluded_quarantine_rejected) ... ok
+test_export_tamper (test_integration.IntegrationTests.test_export_tamper) ... ok
+test_extra_source_file (test_integration.IntegrationTests.test_extra_source_file) ... ok
+test_fixture_manifest_not_approved (test_integration.IntegrationTests.test_fixture_manifest_not_approved) ... ok
+test_frozen_serializer_and_staging (test_integration.IntegrationTests.test_frozen_serializer_and_staging) ... ok
+test_init_does_not_overwrite (test_integration.IntegrationTests.test_init_does_not_overwrite) ... ok
+test_lexical_benchmark (test_integration.IntegrationTests.test_lexical_benchmark) ... ok
+test_loopback_protocol_and_generation_resume (test_integration.IntegrationTests.test_loopback_protocol_and_generation_resume) ... ok
+test_model_template_blocks (test_integration.IntegrationTests.test_model_template_blocks) ... ok
+test_prepare_pilot_contract_without_clang (test_integration.IntegrationTests.test_prepare_pilot_contract_without_clang) ... ok
+test_selection_and_byte_verification (test_integration.IntegrationTests.test_selection_and_byte_verification) ... ok
+test_selection_dir_rejects_invalid (test_integration.IntegrationTests.test_selection_dir_rejects_invalid) ... ok
+test_source_tamper (test_integration.IntegrationTests.test_source_tamper) ... ok
+test_unsigned_oracle_invalid_shift_and_width (test_integration.IntegrationTests.test_unsigned_oracle_invalid_shift_and_width) ... ok
+test_unsigned_oracle_rollover (test_integration.IntegrationTests.test_unsigned_oracle_rollover) ... ok
+test_xlsx_safe_text_and_truncation (test_integration.IntegrationTests.test_xlsx_safe_text_and_truncation) ... ok
+test_all_seven_nonempty_subsets (test_simple_ui.CoverageTests.test_all_seven_nonempty_subsets) ... ok
+test_canonical_order (test_simple_ui.CoverageTests.test_canonical_order) ... ok
+test_config_immutable_and_distinct (test_simple_ui.CoverageTests.test_config_immutable_and_distinct) ... ok
+test_criteria_do_not_change_source_identity (test_simple_ui.CoverageTests.test_criteria_do_not_change_source_identity) ... ok
+test_fixture_cli_persists_coverage_and_copy (test_simple_ui.CoverageTests.test_fixture_cli_persists_coverage_and_copy) ... ok
+test_invalid_criteria (test_simple_ui.CoverageTests.test_invalid_criteria) ... ok
+test_mcdc_requires_two_cases (test_simple_ui.CoverageTests.test_mcdc_requires_two_cases) ... ok
+test_prompt_receives_criteria_and_actual_targets (test_simple_ui.CoverageTests.test_prompt_receives_criteria_and_actual_targets) ... ok
+test_run_function_mcdc_pair_accounting_and_retry (test_simple_ui.CoverageTests.test_run_function_mcdc_pair_accounting_and_retry) ... ok
+test_old_jobs_never_selected_without_session_id (test_simple_ui.SessionTests.test_old_jobs_never_selected_without_session_id) ... ok
+test_startup_only_upload_no_results_even_with_previous_jobs (test_simple_ui.SessionTests.test_startup_only_upload_no_results_even_with_previous_jobs) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 1.009s
+
+OK

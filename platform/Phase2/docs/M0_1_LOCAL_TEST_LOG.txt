@@ -1,0 +1,25 @@
+test_all (test_phase1_ingestion.SelectionTests.test_all) ... ok
+test_count_mismatch (test_phase1_ingestion.SelectionTests.test_count_mismatch) ... ok
+test_duplicate_id (test_phase1_ingestion.SelectionTests.test_duplicate_id) ... ok
+test_duplicate_json_key (test_phase1_ingestion.SelectionTests.test_duplicate_json_key) ... ok
+test_empty (test_phase1_ingestion.SelectionTests.test_empty) ... ok
+test_excel_rejected (test_phase1_ingestion.SelectionTests.test_excel_rejected) ... ok
+test_full_preservation (test_phase1_ingestion.SelectionTests.test_full_preservation) ... ok
+test_ge (test_phase1_ingestion.SelectionTests.test_ge) ... ok
+test_gt_ten (test_phase1_ingestion.SelectionTests.test_gt_ten) ... ok
+test_invalid_ccn (test_phase1_ingestion.SelectionTests.test_invalid_ccn) ... ok
+test_invalid_hash (test_phase1_ingestion.SelectionTests.test_invalid_hash) ... ok
+test_invalid_selection (test_phase1_ingestion.SelectionTests.test_invalid_selection) ... ok
+test_partial_metadata (test_phase1_ingestion.SelectionTests.test_partial_metadata) ... ok
+test_reconciled (test_phase1_ingestion.SelectionTests.test_reconciled) ... ok
+test_source_missing (test_phase1_ingestion.SelectionTests.test_source_missing) ... ok
+test_strict_gt (test_phase1_ingestion.SelectionTests.test_strict_gt) ... ok
+test_unknown_not_lost (test_phase1_ingestion.SelectionTests.test_unknown_not_lost) ... ok
+test_variant_review (test_phase1_ingestion.SelectionTests.test_variant_review) ... ok
+test_version_rejected (test_phase1_ingestion.SelectionTests.test_version_rejected) ... ok
+test_warning_review (test_phase1_ingestion.SelectionTests.test_warning_review) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+OK

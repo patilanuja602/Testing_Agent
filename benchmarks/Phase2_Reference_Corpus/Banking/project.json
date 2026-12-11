@@ -1,0 +1,20 @@
+{
+  "name": "banking_transactions_cpp",
+  "title": "Banking Transaction Processing Module",
+  "language": "cpp",
+  "framework": "gtest",
+  "include_dirs": ["include"],
+  "sources": ["src/account.cpp", "src/ledger.cpp"],
+  "notes_files": ["docs/NOTES.txt"],
+  "golden_tests": ["golden_tests/test_bank.cpp"],
+  "mutants": [
+    {"id":"D1","function":"Account::withdraw","file":"src/account.cpp","find":"if (amount > balance_) return TxStatus::InsufficientFunds;","replace":"if (amount >= balance_) return TxStatus::InsufficientFunds;","description":"withdrawing the exact balance rejected"},
+    {"id":"D2","function":"Account::withdraw","file":"src/account.cpp","find":"withdrawn_today_ + amount > daily_limit_","replace":"withdrawn_today_ + amount >= daily_limit_","description":"daily limit boundary shifted"},
+    {"id":"D3","function":"Account::deposit","file":"src/account.cpp","find":"if (balance_ > std::numeric_limits<Cents>::max() - amount) return TxStatus::Overflow;","replace":"","description":"overflow guard removed"},
+    {"id":"D4","function":"Account::deposit","file":"src/account.cpp","find":"if (amount <= 0) return TxStatus::InvalidAmount;\n    if (balance_ >","replace":"if (amount < 0) return TxStatus::InvalidAmount;\n    if (balance_ >","description":"zero deposit accepted"},
+    {"id":"D5","function":"Ledger::deposit","file":"src/ledger.cpp","find":"    if (seen_ids_.count(tx_id)) return TxStatus::Duplicate;\n    TxStatus s = a->deposit(amount);","replace":"    TxStatus s = a->deposit(amount);","description":"duplicate id check removed for deposits"},
+    {"id":"D6","function":"Ledger::transfer","file":"src/ledger.cpp","find":"src->force_adjust(amount, -amount);  // undo the withdrawal","replace":"","description":"failed transfer no longer restores source"},
+    {"id":"D7","function":"Ledger::transfer","file":"src/ledger.cpp","find":"if (from == to) return TxStatus::InvalidAmount;","replace":"","description":"self-transfer allowed"},
+    {"id":"D8","function":"Ledger::rollback","file":"src/ledger.cpp","find":"if (t && t->balance() < it->amount) return TxStatus::InsufficientFunds;","replace":"","description":"rollback funds check removed"}
+  ]
+}

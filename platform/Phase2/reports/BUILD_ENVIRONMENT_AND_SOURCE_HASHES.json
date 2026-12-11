@@ -1,0 +1,14 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "phase2_code_sha256": "90be0a434d7677331a16318164aa105dd63dca00435ee834637b862c48c02677",
+  "original_archive_sha256": {
+    "Phase1_(Cyclomatic Complexity Analysis).zip": "e675bdd076f9443f6504d001d659634e2a0e10966e129e9db9f4dd0b6853299f",
+    "phase 2.zip": "25f327ca32ab8110ea6aa3704543db6af4c628a1c032e55488d5a831cfdacb68",
+    "AI_Testing_Model_and_RAG_Recovery_Reports.zip": "53d6407e247d688c1bfa45218b481a99abbcedc25ed66e40d1236d92df1bbc73",
+    "Phase2_M0_1_Starter.zip": "915768805b5ee63bb8dbfdf219af27e418d902216f5e20e3d02ba5d398ebbcfe"
+  },
+  "verification": "synthetic tests + actual Phase1 serializer interoperability + read-only corpus digest audit; no live Qwen, no Clang run, no C/C++ execution or real ingestion; read-only preflight + adaptive prompt batch testing",
+  "release": "0.3.0",
+  "unit_tests_passed": 113
+}

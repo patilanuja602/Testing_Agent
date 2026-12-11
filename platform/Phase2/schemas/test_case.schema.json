@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "scenario_basis": {
+      "enum": [
+        "ASSUMPTION",
+        "EXPLICIT",
+        "INDUSTRY_EXPECTATION",
+        "LOGICAL_INVARIANT"
+      ]
+    },
+    "oracle_class": {
+      "enum": [
+        "ASSUMPTION",
+        "CHARACTERIZATION",
+        "DERIVED",
+        "SPECIFIED",
+        "UNKNOWN"
+      ]
+    },
+    "target_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "setup": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "int",
+                  "bool",
+                  "float",
+                  "null",
+                  "bytes",
+                  "text",
+                  "object_ref",
+                  "symbol",
+                  "unknown"
+                ]
+              },
+              "value": {}
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "target",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "arguments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "int",
+                        "bool",
+                        "float",
+                        "null",
+                        "bytes",
+                        "text",
+                        "object_ref",
+                        "symbol",
+                        "unknown"
+                      ]
+                    },
+                    "value": {}
+                  },
+                  "required": [
+                    "kind",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "index",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "arguments"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "expected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "dependency_call",
+              "error",
+              "no_return",
+              "out_parameter",
+              "return",
+              "state"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "int",
+                  "bool",
+                  "float",
+                  "null",
+                  "bytes",
+                  "text",
+                  "object_ref",
+                  "symbol",
+                  "unknown"
+                ]
+              },
+              "value": {}
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "step",
+          "kind",
+          "target",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "scenario_basis",
+    "oracle_class",
+    "target_ids",
+    "evidence_ids",
+    "setup",
+    "calls",
+    "expected",
+    "questions"
+  ],
+  "additionalProperties": false
+}

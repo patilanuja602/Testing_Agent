@@ -1,0 +1,20 @@
+{
+  "name": "alarm_management_cpp",
+  "title": "Industrial Alarm and Event Management",
+  "language": "cpp",
+  "framework": "gtest",
+  "include_dirs": ["include"],
+  "sources": ["src/alarm.cpp", "src/event_filter.cpp", "src/alarm_manager.cpp"],
+  "notes_files": ["docs/NOTES.txt"],
+  "golden_tests": ["golden_tests/test_alarm.cpp"],
+  "mutants": [
+    {"id":"E1","function":"matches","file":"src/event_filter.cpp","find":"static_cast<int>(a.priority) < static_cast<int>(f.min_priority)","replace":"static_cast<int>(a.priority) <= static_cast<int>(f.min_priority)","description":"min-priority filter made exclusive"},
+    {"id":"E2","function":"matches","file":"src/event_filter.cpp","find":"if (!f.include_cleared && a.state == AlarmState::ClearedUnacked) return false;","replace":"","description":"include_cleared flag ignored"},
+    {"id":"E3","function":"AlarmManager::raise","file":"src/alarm_manager.cpp","find":"if (now_ms - a.raised_at < kRepeatSuppressMs) return Result::Suppressed;","replace":"if (now_ms - a.raised_at <= kRepeatSuppressMs) return Result::Suppressed;","description":"suppression window boundary shifted"},
+    {"id":"E4","function":"AlarmManager::raise","file":"src/alarm_manager.cpp","find":"if (alarms_.size() >= kMaxAlarms) return Result::CapacityExceeded;","replace":"if (alarms_.size() > kMaxAlarms) return Result::CapacityExceeded;","description":"capacity limit off by one"},
+    {"id":"E5","function":"AlarmManager::raise","file":"src/alarm_manager.cpp","find":"if (static_cast<int>(p) > static_cast<int>(a.priority)) a.priority = p;","replace":"","description":"priority escalation removed"},
+    {"id":"E6","function":"AlarmManager::acknowledge","file":"src/alarm_manager.cpp","find":"record(now_ms, id, a.state, AlarmState::Inactive);\n        a.state = AlarmState::Inactive;\n        return Result::Ok;\n    }\n    return Result::InvalidTransition;\n}\n\nResult AlarmManager::clear","replace":"record(now_ms, id, a.state, AlarmState::ActiveAcked);\n        a.state = AlarmState::ActiveAcked;\n        return Result::Ok;\n    }\n    return Result::InvalidTransition;\n}\n\nResult AlarmManager::clear","description":"ack of a cleared alarm wrongly makes it active-acked"},
+    {"id":"E7","function":"AlarmManager::record","file":"src/alarm_manager.cpp","find":"while (history_.size() > kMaxHistory)","replace":"while (history_.size() > kMaxHistory + 1)","description":"history bound off by one"},
+    {"id":"E8","function":"AlarmManager::remove_cleared_acked","file":"src/alarm_manager.cpp","find":"if (it->second.state != AlarmState::Inactive) return Result::InvalidTransition;","replace":"","description":"active alarms can be removed"}
+  ]
+}

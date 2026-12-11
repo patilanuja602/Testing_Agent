@@ -1,0 +1,10 @@
+{
+  "status": "NOT_AUTHORIZED_FOR_RUNTIME",
+  "documents": 26,
+  "hash_matches": 26,
+  "decision_counts": {
+    "CONDITIONAL": 19,
+    "EXCLUDE": 3,
+    "HOLD": 4
+  }
+}

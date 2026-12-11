@@ -1,0 +1,12 @@
+.venv/
+runs/
+models/*
+!models/README.md
+knowledge_base/projects/
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.lock
+.pytest_cache/

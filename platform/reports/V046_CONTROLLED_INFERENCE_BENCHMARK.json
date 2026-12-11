@@ -1,0 +1,78 @@
+{
+  "status": "CONTROLLED_INFERENCE_MEASURED_NOT_TEST_VALIDITY",
+  "note": "Deliberately shortened 32-token output for performance measurement only; not a valid test case or accuracy measurement.",
+  "function_id": "src/modbus.c|C|compute_meta_length_after_function(int, msg_type_t)",
+  "target_ids": [
+    "general:normal",
+    "general:boundary",
+    "general:negative"
+  ],
+  "max_tokens": 32,
+  "prompt_chars": 16505,
+  "total_wall_s": 1062.655,
+  "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 4037,
+    "total_tokens": 4069,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 4037,
+    "prompt_ms": 1018280.286,
+    "prompt_per_token_ms": 252.2368803567005,
+    "prompt_per_second": 3.9645273069737113,
+    "predicted_n": 32,
+    "predicted_ms": 44332.287,
+    "predicted_per_token_ms": 1430.0737741935484,
+    "predicted_per_second": 0.699264623997404
+  },
+  "pre_system": {
+    "free": "               total        used        free      shared  buff/cache   available\nMem:           15866        7884         174        1007        7808        6696\nSwap:           2047        1156         891\n",
+    "vmstat": "procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  0 1183744 178404  11228 7984720    6   26   205    75  494  707  9  3 87  0  0\n 1  0 1192704 201108  11220 7976732   12 8868    12  8868 7150 10037 12  7 81  0  0\n",
+    "llama_ps": "    PID STAT %CPU %MEM   RSS     ELAPSED\n  42177 Sl+  12.0 50.2 8159632     06:49\n"
+  },
+  "post_system": {
+    "free": "               total        used        free      shared  buff/cache   available\nMem:           15866        7882         313         936        7671        6824\nSwap:           2047        1395         652\n",
+    "vmstat": "procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 8  0 1429248 321076  23484 7831908    7   29   183    75  600   59 20  3 76  0  0\n 1  0 1429248 308112  23484 7838500    0    0     0   112 6980 8321 26  4 68  2  0\n",
+    "llama_ps": "    PID STAT %CPU %MEM   RSS     ELAPSED\n  42177 Sl+   475 51.1 8313748     24:33\n"
+  },
+  "raw_response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n  \"test_cases\": [\n    {\n      \"id\": \"tc-0001\",\n      \"description\": \"Nominal behavior"
+        }
+      }
+    ],
+    "created": 1796882828,
+    "model": "qwen-local",
+    "system_fingerprint": "b1-abca692",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 4037,
+      "total_tokens": 4069,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-i5x8cRF4k4tkuipRFnp4XjI9DL5F9E1A",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 4037,
+      "prompt_ms": 1018280.286,
+      "prompt_per_token_ms": 252.2368803567005,
+      "prompt_per_second": 3.9645273069737113,
+      "predicted_n": 32,
+      "predicted_ms": 44332.287,
+      "predicted_per_token_ms": 1430.0737741935484,
+      "predicted_per_second": 0.699264623997404
+    }
+  }
+}

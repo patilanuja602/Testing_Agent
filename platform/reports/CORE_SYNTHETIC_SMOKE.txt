@@ -1,0 +1,2 @@
+{"cases":4,"expectation_verified":3,"function_status_counts":{"CANDIDATES_REVIEW_REQUIRED":1},"output":"/tmp/tmp.PcGllMFKrf/Phase2/reports/smoke.TMKfKZdV/run.json","status":"CANDIDATE_RUN_COMPLETE_NOT_PRODUCTION_APPROVAL"}
+SYNTHETIC SMOKE PASS: /tmp/tmp.PcGllMFKrf/Phase2/reports/smoke.TMKfKZdV

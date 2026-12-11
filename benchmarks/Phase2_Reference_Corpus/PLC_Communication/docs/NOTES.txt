@@ -1,0 +1,6 @@
+PLC link notes (partial).
+- Frames carry a CRC-16 over seq, cmd, len and payload.
+- Up to PLC_MAX_RETRIES retries per request. It is not documented whether the retry count is
+  "retries" or "total attempts".
+- Duplicate responses (same sequence as the last accepted one) must not be processed twice.
+- The link drops after repeated failed requests; the exact threshold is only visible in the code.

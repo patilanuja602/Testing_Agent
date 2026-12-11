@@ -1,0 +1,3725 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE [ 58%]
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                     [100%]
+==================================== ERRORS ====================================
+___________ ERROR at setup of test_unsafe_names_rejected[../evil.c] ____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsafe_names_rejected[../evil.c]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd605220>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_________ ERROR at setup of test_unsafe_names_rejected[a/../../evil.c] _________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsafe_names_rejected[a/../../evil.c]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd6050f0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+__________ ERROR at setup of test_unsafe_names_rejected[/etc/evil.c] ___________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsafe_names_rejected[/etc/evil.c]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd5c7bf0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___________ ERROR at setup of test_unsafe_names_rejected[C:/evil.c] ____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsafe_names_rejected[C:/evil.c]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf8ace20>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___________ ERROR at setup of test_unsafe_names_rejected[..\\evil.c] ___________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsafe_names_rejected[..\\evil.c]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf8adae0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_unsafe_names_rejected[a\\..\\..\\evil.c] ________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsafe_names_rejected[a\\..\\..\\evil.c]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf86b050>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____________ ERROR at setup of test_unsafe_names_rejected[a\x00b.c] ____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsafe_names_rejected[a\x00b.c]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf86b650>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________________ ERROR at setup of test_unsafe_names_rejected[] ________________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsafe_names_rejected[]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd345c70>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_unsafe_names_rejected[./] _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsafe_names_rejected[./]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd3464e0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_unsafe_names_rejected[..] _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsafe_names_rejected[..]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf86da90>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_________________ ERROR at setup of test_safe_names_normalised _________________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_safe_names_normalised>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf86e430>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+__________ ERROR at setup of test_zip_path_traversal_is_not_extracted __________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_zip_path_traversal_is_not_extracted>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45ce211570>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___ ERROR at setup of test_directory_structure_and_duplicate_names_preserved ___
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_directory_structure_and_duplicate_names_preserved>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf8d6390>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_duplicate_filenames_from_separate_uploads_get_unique_display_names _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_duplicate_filenames_from_separate_uploads_get_unique_display_names>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf8d6450>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____ ERROR at setup of test_symlink_and_nested_zip_and_ignored_dir_skipped _____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_symlink_and_nested_zip_and_ignored_dir_skipped>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd3d8730>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____________ ERROR at setup of test_zip_bomb_ratio_and_size_limits _____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_zip_bomb_ratio_and_size_limits>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd3d89f0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_too_many_members_rejected _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_too_many_members_rejected>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd3ea0d0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_________________ ERROR at setup of test_extracted_total_limit _________________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_extracted_total_limit>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd3ea3f0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_invalid_zip_reports_error _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_invalid_zip_reports_error>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd4048c0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______________ ERROR at setup of test_truncated_zip_reports_error ______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_truncated_zip_reports_error>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf8a67d0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____ ERROR at setup of test_empty_upload_and_empty_project_and_no_sources _____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_empty_upload_and_empty_project_and_no_sources>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd3f1f50>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+__________ ERROR at setup of test_unsupported_and_binary_single_files __________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsupported_and_binary_single_files>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd433cb0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______________ ERROR at setup of test_upload_over_limit_rejected _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_upload_over_limit_rejected>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd433230>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____________ ERROR at setup of test_uploaded_code_is_never_executed ____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_uploaded_code_is_never_executed>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd431fd0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_cleanup_removes_workspace _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_cleanup_removes_workspace>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd4301a0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____ ERROR at setup of test_ordinary_oversized_source_file_is_not_written _____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_ordinary_oversized_source_file_is_not_written>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd430600>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______ ERROR at setup of test_oversized_compile_db_in_zip_is_not_written _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_oversized_compile_db_in_zip_is_not_written>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd433620>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_highly_compressed_compile_db_is_rejected_by_the_ratio_limit _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_highly_compressed_compile_db_is_rejected_by_the_ratio_limit>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd431080>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_compile_db_larger_than_the_cumulative_limit_is_not_written_scaled_poc _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_compile_db_larger_than_the_cumulative_limit_is_not_written_scaled_poc>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd431a90>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____ ERROR at setup of test_compile_db_counts_towards_the_cumulative_limit _____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_compile_db_counts_towards_the_cumulative_limit>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38eb30>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_cumulative_overflow_across_several_zips_includes_compile_dbs _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_cumulative_overflow_across_several_zips_includes_compile_dbs>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38ee40>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_multiple_compile_dbs_in_a_zip_only_the_first_is_written _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_multiple_compile_dbs_in_a_zip_only_the_first_is_written>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38f310>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_multiple_separately_uploaded_compile_dbs_only_the_first_is_written _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_multiple_separately_uploaded_compile_dbs_only_the_first_is_written>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38f7e0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_valid_compile_db_in_a_zip_is_still_staged_with_its_sources _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_valid_compile_db_in_a_zip_is_still_staged_with_its_sources>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38fcb0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____ ERROR at setup of test_valid_single_compile_db_upload_is_still_staged _____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_valid_single_compile_db_upload_is_still_staged>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38ff50>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_compile_db_path_traversal_and_absolute_names_are_not_extracted _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_compile_db_path_traversal_and_absolute_names_are_not_extracted>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38f4d0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_compile_db_symlink_entry_is_not_extracted _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_compile_db_symlink_entry_is_not_extracted>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38c210>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs0-file] _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs0-file]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38c4b0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs1-total] _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs1-total]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38c980>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs2-ratio] _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs2-ratio]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38ce50>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____ ERROR at setup of test_streaming_never_writes_a_byte_beyond_the_limit _____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_streaming_never_writes_a_byte_beyond_the_limit>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38d320>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_unexpected_failure_while_staging_removes_the_workspace _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unexpected_failure_while_staging_removes_the_workspace>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd38de10>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_m1_duplicate_identical_names_preserve_first_and_reject_second _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_m1_duplicate_identical_names_preserve_first_and_reject_second>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd396890>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_m1_valid_first_followed_by_corrupt_crc_duplicate_does_not_delete_first _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_m1_valid_first_followed_by_corrupt_crc_duplicate_does_not_delete_first>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd396d60>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_m1_normalized_path_collisions_rejected _________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_m1_normalized_path_collisions_rejected>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd397230>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____ ERROR at setup of test_m1_case_only_and_unicode_collisions_rejected ______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_m1_case_only_and_unicode_collisions_rejected>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd397700>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_m2_multiple_crc_failing_members_exhaust_cumulative_budget _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_m2_multiple_crc_failing_members_exhaust_cumulative_budget>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd397bd0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_m2_mixed_successful_and_failed_members_charge_failed_bytes _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_m2_mixed_successful_and_failed_members_charge_failed_bytes>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd3979a0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_m2_failed_member_followed_by_member_within_remaining_budget _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_m2_failed_member_followed_by_member_within_remaining_budget>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd397930>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_m2_exact_cumulative_limit_and_one_byte_over_limit_cleanup _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_m2_exact_cumulative_limit_and_one_byte_over_limit_cleanup>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd396eb0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_detects_supported[a.c-C] ________________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_detects_supported[a.c-C]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd3941a0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_detects_supported[A.C-C] ________________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_detects_supported[A.C-C]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd394750>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____________ ERROR at setup of test_detects_supported[a.cpp-C++] ______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_detects_supported[a.cpp-C++]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd394d00>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____________ ERROR at setup of test_detects_supported[x/y/a.cc-C++] ____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_detects_supported[x/y/a.cc-C++]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd3951d0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____________ ERROR at setup of test_detects_supported[a.hpp-C++] ______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_detects_supported[a.hpp-C++]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd395cc0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_detects_supported[a.h-C] ________________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_detects_supported[a.h-C]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd397ee0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____________ ERROR at setup of test_detects_supported[a.hxx-C++] ______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_detects_supported[a.hxx-C++]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fe9e0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____________ ERROR at setup of test_detects_supported[a.cxx-C++] ______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_detects_supported[a.cxx-C++]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9feac0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______________ ERROR at setup of test_unsupported_is_none[a.txt] _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsupported_is_none[a.txt]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fe5f0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______________ ERROR at setup of test_unsupported_is_none[a.java] ______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsupported_is_none[a.java]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fe3c0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____________ ERROR at setup of test_unsupported_is_none[Makefile] _____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsupported_is_none[Makefile]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fff50>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______________ ERROR at setup of test_unsupported_is_none[a.exe] _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsupported_is_none[a.exe]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fe6d0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______________ ERROR at setup of test_unsupported_is_none[a.xlsx] ______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsupported_is_none[a.xlsx]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fe970>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_unsupported_is_none[a.js] _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsupported_is_none[a.js]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fc2f0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_unsupported_is_none[a.py] _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsupported_is_none[a.py]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fc750>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______________ ERROR at setup of test_unsupported_is_none[A.PY] _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsupported_is_none[A.PY]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fcc20>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___________ ERROR at setup of test_unsupported_is_none[dir/tool.py] ____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_unsupported_is_none[dir/tool.py]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fd1d0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______________ ERROR at setup of test_only_c_and_cpp_are_offered _______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_only_c_and_cpp_are_offered>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9fdb00>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+__________ ERROR at setup of test_binary_empty_size_and_header_checks __________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_binary_empty_size_and_header_checks>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9ffb60>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______ ERROR at setup of test_specification_example_threshold_5[3-False] _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_specification_example_threshold_5[3-False]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a6d60>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______ ERROR at setup of test_specification_example_threshold_5[4-False] _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_specification_example_threshold_5[4-False]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a7230>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_specification_example_threshold_5[5-True] _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_specification_example_threshold_5[5-True]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a7690>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_specification_example_threshold_5[6-True] _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_specification_example_threshold_5[6-True]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a79a0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_specification_example_threshold_5[8-True] _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_specification_example_threshold_5[8-True]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a7770>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_value_equal_to_threshold_is_flagged[1] _________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_value_equal_to_threshold_is_flagged[1]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a4360>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_value_equal_to_threshold_is_flagged[2] _________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_value_equal_to_threshold_is_flagged[2]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a6f20>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_value_equal_to_threshold_is_flagged[5] _________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_value_equal_to_threshold_is_flagged[5]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a4830>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_value_equal_to_threshold_is_flagged[10] ________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_value_equal_to_threshold_is_flagged[10]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a4d00>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_value_equal_to_threshold_is_flagged[11] ________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_value_equal_to_threshold_is_flagged[11]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a51d0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_value_equal_to_threshold_is_flagged[50] ________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_value_equal_to_threshold_is_flagged[50]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a56a0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_value_equal_to_threshold_is_flagged[1000] _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_value_equal_to_threshold_is_flagged[1000]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a5d30>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___ ERROR at setup of test_default_threshold_is_one_and_flags_every_function ___
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_default_threshold_is_one_and_flags_every_function>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9a6270>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_removed_threshold_modes_no_longer_exist ________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_removed_threshold_modes_no_longer_exist>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c6ac0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_threshold_must_be_a_positive_integer[0] ________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_threshold_must_be_a_positive_integer[0]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c6c10>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_threshold_must_be_a_positive_integer[-1] ________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_threshold_must_be_a_positive_integer[-1]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c6a50>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_threshold_must_be_a_positive_integer[-10] _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_threshold_must_be_a_positive_integer[-10]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c78c0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_threshold_must_be_a_positive_integer[1.5] _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_threshold_must_be_a_positive_integer[1.5]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c7d90>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_threshold_must_be_a_positive_integer[5] ________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_threshold_must_be_a_positive_integer[5]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c6740>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______ ERROR at setup of test_threshold_must_be_a_positive_integer[None] _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_threshold_must_be_a_positive_integer[None]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c72a0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+______ ERROR at setup of test_threshold_must_be_a_positive_integer[True] _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_threshold_must_be_a_positive_integer[True]>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c4670>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____________ ERROR at setup of test_rule_text_states_the_fixed_rule ____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_rule_text_states_the_fixed_rule>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c4b40>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____ ERROR at setup of test_missing_values_are_never_classified_as_within _____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_missing_values_are_never_classified_as_within>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c4f30>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+__ ERROR at setup of test_warning_status_does_not_change_score_classification __
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_warning_status_does_not_change_score_classification>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c54e0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_apply_does_not_mutate_and_reclassifies_on_threshold_change _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_apply_does_not_mutate_and_reclassifies_on_threshold_change>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c5e10>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____________ ERROR at setup of test_workbook_has_required_sheets ______________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_workbook_has_required_sheets>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45bf9c6270>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_summary_values_match_classification_at_each_threshold _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_summary_values_match_classification_at_each_threshold>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd256ba0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_a_value_equal_to_the_threshold_is_flagged_in_every_export _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_a_value_equal_to_the_threshold_is_flagged_in_every_export>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd256f90>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____ ERROR at setup of test_violations_sorted_and_unavailable_values_marked ____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_violations_sorted_and_unavailable_values_marked>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2574d0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_warnings_skipped_and_configuration_sheets _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_warnings_skipped_and_configuration_sheets>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd256740>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_formula_strings_stay_text_in_excel_and_are_neutralised_in_csv _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_formula_strings_stay_text_in_excel_and_are_neutralised_in_csv>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2578c0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_____________________ ERROR at setup of test_csv_contents ______________________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_csv_contents>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd256660>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_______ ERROR at setup of test_excel_origin_includes_original_data_sheet _______
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_excel_origin_includes_original_data_sheet>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd257230>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____________ ERROR at setup of test_empty_run_exports_without_error ____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_empty_run_exports_without_error>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd254520>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_________ ERROR at setup of test_header_row_detected_below_title_rows __________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_header_row_detected_below_title_rows>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd254590>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+__________ ERROR at setup of test_automatic_mapping_of_unusual_names ___________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_automatic_mapping_of_unusual_names>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd255010>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_import_normalises_records_and_preserves_original_data _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_import_normalises_records_and_preserves_original_data>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd255400>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____ ERROR at setup of test_manual_mapping_when_headers_are_unrecognisable _____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_manual_mapping_when_headers_are_unrecognisable>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd255e10>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___ ERROR at setup of test_missing_complexity_column_gives_clear_explanation ___
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_missing_complexity_column_gives_clear_explanation>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2564a0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____ ERROR at setup of test_threshold_column_is_not_mistaken_for_complexity ____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_threshold_column_is_not_mistaken_for_complexity>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2fecf0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___ ERROR at setup of test_bad_values_become_visible_warnings_not_successes ____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_bad_values_become_visible_warnings_not_successes>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2ff000>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+__________ ERROR at setup of test_duplicates_are_flagged_not_removed ___________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_duplicates_are_flagged_not_removed>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2fe890>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________________ ERROR at setup of test_multiple_sheets_listed _________________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_multiple_sheets_listed>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2ff8c0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________________ ERROR at setup of test_invalid_inputs_rejected ________________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_invalid_inputs_rejected>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2fe740>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_________________ ERROR at setup of test_empty_sheet_rejected __________________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_empty_sheet_rejected>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2ff9a0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___________ ERROR at setup of test_repository_sample_reports_import ____________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_repository_sample_reports_import>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2fe970>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_________ ERROR at setup of test_repository_passes_the_licence_checks __________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_repository_passes_the_licence_checks>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2fc4b0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_________ ERROR at setup of test_tampered_unmodified_file_is_detected __________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_tampered_unmodified_file_is_detected>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2fcbb0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_missing_modification_notice_and_missing_licence_are_detected _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_missing_modification_notice_and_missing_licence_are_detected>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2fcfa0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___ ERROR at setup of test_new_python_file_outside_the_manifest_is_detected ____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_new_python_file_outside_the_manifest_is_detected>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2fd550>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___ ERROR at setup of test_notices_file_must_reproduce_the_licence_verbatim ____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_notices_file_must_reproduce_the_licence_verbatim>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2fdf60>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+___ ERROR at setup of test_built_zip_verifies_and_excludes_development_files ___
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_built_zip_verifies_and_excludes_development_files>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd2ff7e0>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+_ ERROR at setup of test_verifier_rejects_a_zip_with_venv_missing_licence_and_tampered_vendor_file _
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_verifier_rejects_a_zip_with_venv_missing_licence_and_tampered_vendor_file>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45ccb83f50>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+____ ERROR at setup of test_build_excludes_plist_files_anywhere_in_the_tree ____
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_build_excludes_plist_files_anywhere_in_the_tree>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd110520>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+________ ERROR at setup of test_verifier_rejects_unexpected_plist_files ________
+
+fixturedef = <FixtureDef argname='_table_recorder' scope='function' baseid='tests'>
+request = <SubRequest '_table_recorder' for <Function test_verifier_rejects_unexpected_plist_files>>
+
+    @pytest.hookimpl(wrapper=True)
+    def pytest_fixture_setup(fixturedef: FixtureDef, request) -> object | None:
+        asyncio_mode = _get_asyncio_mode(request.config)
+        if not _is_asyncio_fixture_function(fixturedef.func):
+            if asyncio_mode == Mode.STRICT:
+                # Ignore async fixtures without explicit asyncio mark in strict mode
+                # This applies to pytest_trio fixtures, for example
+>               return (yield)
+                        ^^^^^
+
+/opt/pyvenv/lib/python3.13/site-packages/pytest_asyncio/plugin.py:728: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f45cd111a90>
+
+    @pytest.fixture(autouse=True)
+    def _table_recorder(monkeypatch):
+        """Always records the tables the application hands to Streamlit. With pyarrow available the call
+        is passed through to the real Streamlit function (real rendering); without it the call is replaced."""
+        TABLES.clear()
+>       import streamlit as st
+E       ModuleNotFoundError: No module named 'streamlit'
+
+tests/conftest.py:36: ModuleNotFoundError
+=========================== short test summary info ============================
+ERROR tests/test_upload_security.py::test_unsafe_names_rejected[../evil.c] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unsafe_names_rejected[a/../../evil.c] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unsafe_names_rejected[/etc/evil.c] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unsafe_names_rejected[C:/evil.c] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unsafe_names_rejected[..\\evil.c] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unsafe_names_rejected[a\\..\\..\\evil.c] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unsafe_names_rejected[a\x00b.c] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unsafe_names_rejected[] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unsafe_names_rejected[./] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unsafe_names_rejected[..] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_safe_names_normalised - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_zip_path_traversal_is_not_extracted - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_directory_structure_and_duplicate_names_preserved - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_duplicate_filenames_from_separate_uploads_get_unique_display_names - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_symlink_and_nested_zip_and_ignored_dir_skipped - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_zip_bomb_ratio_and_size_limits - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_too_many_members_rejected - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_extracted_total_limit - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_invalid_zip_reports_error - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_truncated_zip_reports_error - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_empty_upload_and_empty_project_and_no_sources - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unsupported_and_binary_single_files - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_upload_over_limit_rejected - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_uploaded_code_is_never_executed - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_cleanup_removes_workspace - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_ordinary_oversized_source_file_is_not_written - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_oversized_compile_db_in_zip_is_not_written - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_highly_compressed_compile_db_is_rejected_by_the_ratio_limit - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_compile_db_larger_than_the_cumulative_limit_is_not_written_scaled_poc - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_compile_db_counts_towards_the_cumulative_limit - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_cumulative_overflow_across_several_zips_includes_compile_dbs - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_multiple_compile_dbs_in_a_zip_only_the_first_is_written - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_multiple_separately_uploaded_compile_dbs_only_the_first_is_written - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_valid_compile_db_in_a_zip_is_still_staged_with_its_sources - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_valid_single_compile_db_upload_is_still_staged - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_compile_db_path_traversal_and_absolute_names_are_not_extracted - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_compile_db_symlink_entry_is_not_extracted - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs0-file] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs1-total] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs2-ratio] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_streaming_never_writes_a_byte_beyond_the_limit - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_unexpected_failure_while_staging_removes_the_workspace - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_m1_duplicate_identical_names_preserve_first_and_reject_second - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_m1_valid_first_followed_by_corrupt_crc_duplicate_does_not_delete_first - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_m1_normalized_path_collisions_rejected - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_m1_case_only_and_unicode_collisions_rejected - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_m2_multiple_crc_failing_members_exhaust_cumulative_budget - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_m2_mixed_successful_and_failed_members_charge_failed_bytes - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_m2_failed_member_followed_by_member_within_remaining_budget - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_upload_security.py::test_m2_exact_cumulative_limit_and_one_byte_over_limit_cleanup - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_detects_supported[a.c-C] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_detects_supported[A.C-C] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_detects_supported[a.cpp-C++] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_detects_supported[x/y/a.cc-C++] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_detects_supported[a.hpp-C++] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_detects_supported[a.h-C] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_detects_supported[a.hxx-C++] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_detects_supported[a.cxx-C++] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_unsupported_is_none[a.txt] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_unsupported_is_none[a.java] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_unsupported_is_none[Makefile] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_unsupported_is_none[a.exe] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_unsupported_is_none[a.xlsx] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_unsupported_is_none[a.js] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_unsupported_is_none[a.py] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_unsupported_is_none[A.PY] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_unsupported_is_none[dir/tool.py] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_only_c_and_cpp_are_offered - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_language_detector.py::test_binary_empty_size_and_header_checks - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_specification_example_threshold_5[3-False] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_specification_example_threshold_5[4-False] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_specification_example_threshold_5[5-True] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_specification_example_threshold_5[6-True] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_specification_example_threshold_5[8-True] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[1] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[2] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[5] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[10] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[11] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[50] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[1000] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_default_threshold_is_one_and_flags_every_function - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_removed_threshold_modes_no_longer_exist - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[0] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[-1] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[-10] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[1.5] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[5] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[None] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[True] - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_rule_text_states_the_fixed_rule - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_missing_values_are_never_classified_as_within - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_warning_status_does_not_change_score_classification - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_thresholds.py::test_apply_does_not_mutate_and_reclassifies_on_threshold_change - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_reports.py::test_workbook_has_required_sheets - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_reports.py::test_summary_values_match_classification_at_each_threshold - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_reports.py::test_a_value_equal_to_the_threshold_is_flagged_in_every_export - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_reports.py::test_violations_sorted_and_unavailable_values_marked - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_reports.py::test_warnings_skipped_and_configuration_sheets - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_reports.py::test_formula_strings_stay_text_in_excel_and_are_neutralised_in_csv - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_reports.py::test_csv_contents - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_reports.py::test_excel_origin_includes_original_data_sheet - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_reports.py::test_empty_run_exports_without_error - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_header_row_detected_below_title_rows - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_automatic_mapping_of_unusual_names - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_import_normalises_records_and_preserves_original_data - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_manual_mapping_when_headers_are_unrecognisable - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_missing_complexity_column_gives_clear_explanation - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_threshold_column_is_not_mistaken_for_complexity - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_bad_values_become_visible_warnings_not_successes - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_duplicates_are_flagged_not_removed - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_multiple_sheets_listed - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_invalid_inputs_rejected - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_empty_sheet_rejected - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_excel_import.py::test_repository_sample_reports_import - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_licensing.py::test_repository_passes_the_licence_checks - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_licensing.py::test_tampered_unmodified_file_is_detected - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_licensing.py::test_missing_modification_notice_and_missing_licence_are_detected - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_licensing.py::test_new_python_file_outside_the_manifest_is_detected - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_licensing.py::test_notices_file_must_reproduce_the_licence_verbatim - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_distribution.py::test_built_zip_verifies_and_excludes_development_files - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_distribution.py::test_verifier_rejects_a_zip_with_venv_missing_licence_and_tampered_vendor_file - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_distribution.py::test_build_excludes_plist_files_anywhere_in_the_tree - ModuleNotFoundError: No module named 'streamlit'
+ERROR tests/test_distribution.py::test_verifier_rejects_unexpected_plist_files - ModuleNotFoundError: No module named 'streamlit'
+124 errors in 2.01s

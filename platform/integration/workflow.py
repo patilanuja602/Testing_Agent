@@ -1,0 +1,69 @@
+"""One analysis snapshot, many explicit selections. Phase 2 never executes source."""
+from __future__ import annotations
+from argparse import Namespace
+from pathlib import Path
+import re
+import uuid
+from .paths import verify_job, selection_dir
+from phase2.common import require, read_json, write_new, identity, file_sha, confined
+from phase2.phase1_ingestion import build_selection, MAX_BYTES
+from phase2.common import read_bytes
+from phase2.cli import load_config, retrieval, run as phase2_run
+from phase2.oracles import OracleRegistry
+from phase2.preflight import readiness
+from .reports import ensure_exports
+from .knowledge_admin import validate_manifest
+from phase2.store import verify_export
+from .progressive import materialize_selection
+
+
+def select(job, mode='all', threshold=None, upper_threshold=None):
+    verify_job(job)
+    return build_selection(read_bytes(job/'phase1_export.json',MAX_BYTES),mode=mode,threshold=threshold,upper_threshold=upper_threshold)
+
+
+def preflight(job, knowledge_root, config, mode='all', threshold=None, upper_threshold=None):
+    report=materialize_selection(job,mode,threshold,upper_threshold)
+    return _preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold)
+
+
+def _preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold):
+    sel=build_selection(read_bytes(report,MAX_BYTES),mode=mode,threshold=threshold,upper_threshold=upper_threshold)
+    cfg=load_config(config)
+    validate_manifest(knowledge_root,confined(knowledge_root,cfg["corpus_manifest"]),confined(knowledge_root,cfg["oracle_manifest"]))
+    ret,manifest=retrieval(knowledge_root,cfg,sel['project_name'],load_dense=False)
+    om=read_json(confined(knowledge_root,cfg['oracle_manifest']))
+    require(not any(d['approval_id']=='FIXTURE-ONLY' for d in manifest['documents']+om['rules']),'fixture approvals not allowed in real runs')
+    return readiness(sel,job/'sources',ret,OracleRegistry(om,sel['project_name'],ret.chunks),cfg)
+
+
+def generate(job, knowledge_root, config, mode='all', threshold=None, upper_threshold=None, *, exploratory=False, resume=False, trial="trial-001", readiness_output=None):
+    require(isinstance(trial,str) and re.fullmatch(r"[A-Za-z0-9_-]{1,40}",trial), "invalid trial identifier")
+    job=job.resolve(strict=True); knowledge_root=knowledge_root.resolve(strict=True); config=config.resolve(strict=True)
+    report=materialize_selection(job,mode,threshold,upper_threshold)
+    pre=_preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold)
+    if readiness_output is not None:
+        readiness_output=Path(readiness_output).resolve()
+        require(readiness_output.is_relative_to((job/'preflight_attempts').resolve()),'readiness output must be in job preflight_attempts')
+        write_new(readiness_output,pre)
+    require(file_sha(report)==pre['export_sha256'],'source report changed after preflight')
+    # Missing behavior/oracle evidence may be explored explicitly, but never released automatically.
+    hard=[b for b in pre['blockers'] if b.startswith('MODEL_FILE') or b=='NO_SELECTED_FUNCTIONS']
+    require(not hard,'preflight blocked: '+', '.join(hard))
+    require(exploratory or not pre['blockers'],'preflight blockers: '+', '.join(pre['blockers'])+'; resolve or explicitly choose exploratory generation')
+    require(pre['state_counts'].get('READY_FOR_MODEL_PROBE',0)+pre['state_counts'].get('EVIDENCE_GAPS',0)>0,'no source-verified functions eligible for generation')
+    d=selection_dir(job,mode,threshold,upper_threshold); d.mkdir(mode=0o700,parents=True,exist_ok=True)
+    # Bind resume to exact config and knowledge manifest content. Store also binds model/selection/code.
+    cfg=load_config(config)
+    cfg_hash=identity([file_sha(report),file_sha(config),file_sha(confined(knowledge_root,cfg['corpus_manifest'])),file_sha(confined(knowledge_root,cfg['oracle_manifest'])),str(knowledge_root),exploratory])
+    d=d/(cfg_hash[:24]+"_"+trial);d.mkdir(mode=0o700,exist_ok=True)
+    db=d/'run.sqlite';output=d/'run.json'
+    if output.exists():
+        require(resume,'completed run already exists; use resume to view')
+        result=read_json(output);verify_export(result);ensure_exports(d);return d
+    if db.exists(): require(resume,'interrupted run exists; explicitly request resume')
+    write_new(d/f'preflight_{uuid.uuid4().hex}.json',pre)
+    phase2_run(Namespace(report=report, root=knowledge_root, source_root=job/'sources',config=config, db=db, output=output,mode=mode,threshold=threshold,upper_threshold=upper_threshold,fixture=False), emit_summary=False)
+    result=read_json(output);verify_export(result)
+    ensure_exports(d)
+    return d

@@ -1,0 +1,19 @@
+{
+  "name": "sensor_monitoring_c",
+  "title": "Embedded Sensor Monitoring System",
+  "language": "c",
+  "framework": "unity",
+  "include_dirs": ["include"],
+  "sources": ["src/sensor_conv.c", "src/sensor_monitor.c"],
+  "notes_files": ["docs/NOTES.txt"],
+  "golden_tests": ["golden_tests/test_sensor.c"],
+  "mutants": [
+    {"id":"A1","function":"sensor_raw_valid","file":"src/sensor_conv.c","find":"raw >= cfg->raw_min","replace":"raw > cfg->raw_min","description":"lower raw bound made exclusive"},
+    {"id":"A2","function":"sensor_convert","file":"src/sensor_conv.c","find":"if (cfg == 0 || out == 0) return SNS_ERR_NULL;","replace":"if (cfg == 0) return SNS_ERR_NULL;","description":"null out-pointer check removed"},
+    {"id":"A3","function":"sensor_check_timeout","file":"src/sensor_monitor.c","find":"> SENSOR_TIMEOUT_MS","replace":">= SENSOR_TIMEOUT_MS","description":"timeout boundary changed"},
+    {"id":"A4","function":"sensor_submit","file":"src/sensor_monitor.c","find":"c->fault_count >= MAX_FAULTS_BEFORE_LATCH","replace":"c->fault_count > MAX_FAULTS_BEFORE_LATCH","description":"fault latch threshold off by one"},
+    {"id":"A5","function":"sensor_submit","file":"src/sensor_monitor.c","find":"if (c->alarm == ALM_FAULT) c->alarm = ALM_NONE;","replace":"","description":"fault recovery removed"},
+    {"id":"A6","function":"sensor_submit","file":"src/sensor_monitor.c","find":"if (!c->connected) return SNS_ERR_DISCONNECTED;\n    st = sensor_convert","replace":"st = sensor_convert","description":"disconnection check removed"},
+    {"id":"A7","function":"sensor_get_filtered","file":"src/sensor_monitor.c","find":"return sum / (float)c->count;","replace":"return sum / (float)SENSOR_FILTER_DEPTH;","description":"average divides by window depth instead of sample count"}
+  ]
+}

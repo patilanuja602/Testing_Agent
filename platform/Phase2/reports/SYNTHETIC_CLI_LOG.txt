@@ -1,0 +1,1 @@
+{"cases":4,"expectation_verified":3,"function_status_counts":{"CANDIDATES_REVIEW_REQUIRED":1},"output":"/mnt/data/Phase2_Engineering_Candidate_v0.3.0/Phase2_Implementation/reports/smoke.Nx3XeUQZ/run.json","status":"CANDIDATE_RUN_COMPLETE_NOT_PRODUCTION_APPROVAL"}

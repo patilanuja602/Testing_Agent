@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "industrial-phase2-testing"
+version = "0.3.2"
+description = "Local evidence-grounded structured C/C++ test-case generation"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+extraction = ["pypdf>=5,<7", "python-docx>=1.1,<2"]
+dense = ["sentence-transformers>=3,<6"]
+
+[project.scripts]
+phase2 = "phase2.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

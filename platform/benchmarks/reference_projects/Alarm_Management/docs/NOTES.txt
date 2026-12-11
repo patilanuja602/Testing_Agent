@@ -1,0 +1,7 @@
+Alarm manager notes.
+- Standard ISA-18.2-like lifecycle: raise -> ack -> clear, or raise -> clear -> ack.
+- A repeated raise for an already-active tag increments the occurrence count and never creates a new alarm.
+- Repeats arriving within kRepeatSuppressMs of the last occurrence are suppressed. Behaviour at exactly
+  the suppression window is not specified.
+- History is bounded; the oldest entries are dropped first.
+- Alarm slots are only released by remove_cleared_acked().

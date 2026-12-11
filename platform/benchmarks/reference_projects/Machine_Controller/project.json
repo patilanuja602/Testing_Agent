@@ -1,0 +1,20 @@
+{
+  "name": "machine_controller_c",
+  "title": "Industrial Machine Controller",
+  "language": "c",
+  "framework": "unity",
+  "include_dirs": ["include"],
+  "sources": ["src/interlock.c", "src/machine_ctrl.c"],
+  "notes_files": ["docs/NOTES.txt"],
+  "golden_tests": ["golden_tests/test_machine.c"],
+  "mutants": [
+    {"id":"B1","function":"interlock_evaluate","file":"src/interlock.c","find":"in->temperature_c > MAX_SAFE_TEMP_C","replace":"in->temperature_c >= MAX_SAFE_TEMP_C","description":"over-temperature boundary shifted"},
+    {"id":"B2","function":"interlock_evaluate","file":"src/interlock.c","find":"if (!in->guard_closed) f |= FAULT_GUARD_OPEN;","replace":"","description":"guard-open check removed"},
+    {"id":"B3","function":"interlock_start_permitted","file":"src/interlock.c","find":"if (mode == MODE_AUTO && !in->auto_permit) return 0;","replace":"","description":"auto-permit interlock removed"},
+    {"id":"B4","function":"machine_command","file":"src/machine_ctrl.c","find":"if (m->restart_lockout) return MC_ERR_INTERLOCK;","replace":"","description":"restart lockout ignored"},
+    {"id":"B5","function":"machine_command","file":"src/machine_ctrl.c","find":"if (m->state != MS_IDLE) return MC_ERR_INVALID;\n        if (m->restart_lockout)","replace":"if (m->restart_lockout)","description":"START allowed from any state"},
+    {"id":"B6","function":"machine_command","file":"src/machine_ctrl.c","find":"if (interlock_evaluate(in) != FAULT_NONE) return MC_ERR_INTERLOCK;\n        m->fault_flags","replace":"m->fault_flags","description":"RESET allowed while interlocks violated"},
+    {"id":"B7","function":"machine_tick","file":"src/machine_ctrl.c","find":"m->ticks_in_state >= STARTUP_TIMEOUT_TICKS","replace":"m->ticks_in_state > STARTUP_TIMEOUT_TICKS","description":"startup timeout boundary shifted"},
+    {"id":"B8","function":"machine_command","file":"src/machine_ctrl.c","find":"if (in->estop_pressed) {\n        enter_fault(m, FAULT_ESTOP);\n        return MC_ERR_ESTOP;\n    }","replace":"","description":"emergency-stop handling removed from command path"}
+  ]
+}

@@ -1,0 +1,5 @@
+Machine controller notes.
+- E-stop must always drive the machine to FAULT regardless of command.
+- A fault sets a restart lockout that only RESET clears, and only when interlocks are healthy.
+- Mode changes are only meaningful while idle. (What happens to a pending mode request is not specified.)
+- Whether motor_on should drop immediately or after STOPPING completes is ambiguous in the original design memo.

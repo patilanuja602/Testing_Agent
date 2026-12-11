@@ -1,0 +1,20 @@
+{
+  "name": "plc_communication_c",
+  "title": "PLC Communication Module",
+  "language": "c",
+  "framework": "unity",
+  "include_dirs": ["include"],
+  "sources": ["src/plc_crc.c", "src/plc_frame.c", "src/plc_session.c"],
+  "notes_files": ["docs/NOTES.txt"],
+  "golden_tests": ["golden_tests/test_plc.c"],
+  "mutants": [
+    {"id":"C1","function":"plc_crc16","file":"src/plc_crc.c","find":"uint16_t crc = 0xFFFF;","replace":"uint16_t crc = 0x0000;","description":"CRC init value changed"},
+    {"id":"C2","function":"plc_frame_decode","file":"src/plc_frame.c","find":"if (rx_crc != calc) return PLC_E_CRC;","replace":"","description":"CRC validation removed"},
+    {"id":"C3","function":"plc_frame_encode","file":"src/plc_frame.c","find":"if (msg->len > PLC_MAX_PAYLOAD) return PLC_E_OVERFLOW;","replace":"","description":"payload length check removed on encode"},
+    {"id":"C4","function":"plc_frame_decode","file":"src/plc_frame.c","find":"if (len != (size_t)(HDR_LEN + plen + CRC_LEN)) return PLC_E_FRAME;","replace":"if (len < (size_t)(HDR_LEN + plen + CRC_LEN)) return PLC_E_FRAME;","description":"exact length check relaxed"},
+    {"id":"C5","function":"plc_request","file":"src/plc_session.c","find":"attempt <= PLC_MAX_RETRIES","replace":"attempt < PLC_MAX_RETRIES","description":"one fewer attempt"},
+    {"id":"C6","function":"plc_request","file":"src/plc_session.c","find":"if (ctx->last_rx_seq == (int16_t)resp->seq) return PLC_E_DUP;","replace":"","description":"duplicate detection removed"},
+    {"id":"C7","function":"plc_request","file":"src/plc_session.c","find":"ctx->consecutive_failures >= FAIL_LIMIT_LINK_DOWN","replace":"ctx->consecutive_failures > FAIL_LIMIT_LINK_DOWN","description":"link-down threshold off by one"},
+    {"id":"C8","function":"plc_connect","file":"src/plc_session.c","find":"if (ctx->link == LINK_UP) return PLC_E_STATE;","replace":"","description":"connect while already up allowed"}
+  ]
+}

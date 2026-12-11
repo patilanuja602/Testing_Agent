@@ -1,0 +1,30 @@
+{
+  "status": "PATH_MICROBENCHMARK_ONLY_NOT_CLANG_ANALYSIS",
+  "workload_calls": 26137,
+  "distinct_paths": 61,
+  "actual_realpath_calls_with_cache": 61,
+  "iterations": 5,
+  "uncached_seconds": [
+    0.1701844710005389,
+    0.1762741989996357,
+    0.2227917410000373,
+    0.1617301240003144,
+    0.16127349599992158
+  ],
+  "cached_seconds": [
+    0.003154050000375719,
+    0.003361357999892789,
+    0.0029180629999245866,
+    0.0031949129997883574,
+    0.003158320000693493
+  ],
+  "median_uncached_s": 0.1701844710005389,
+  "median_cached_s": 0.003158320000693493,
+  "outputs_identical": true,
+  "modbus_c_sha256": "839a86e4e5b7ea4e8b67b50d2165a71fed662a9b9bca2177bb907086a7653020",
+  "clang_cli_syntax_check_exit_code": 1,
+  "clang_cli_diagnostic": "/tmp/tmpuzv88mwx/libmodbus/src/modbus.c:21:10: fatal error: 'config.h' file not found\n   21 | #include <config.h>\n      |          ^~~~~~~~~~\n1 error generated.\n",
+  "input_zip_has_config_h": false,
+  "input_zip_has_compile_commands": false,
+  "input_zip_has_generated_version_header": false
+}

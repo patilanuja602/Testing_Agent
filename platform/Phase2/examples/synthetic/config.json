@@ -1,0 +1,1 @@
+{"attempts":1,"batch_size":3,"corpus_manifest":"corpus.json","max_cases":6,"model":{"backend":"fixture","context_size":24000,"max_output":1500,"responses":"responses.json"},"oracle_manifest":"oracles.json","retrieval_mode":"lexical","top_k":3,"version":"1.0"}

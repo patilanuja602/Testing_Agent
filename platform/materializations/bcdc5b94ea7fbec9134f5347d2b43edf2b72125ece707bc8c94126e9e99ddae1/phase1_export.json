@@ -1,0 +1,712 @@
+{
+  "schema_version": "1.0.0",
+  "project_name": "ref_math_test",
+  "origin": "source",
+  "engine": "Clang AST complexity analyzer",
+  "engine_version": "2.0.0 (libclang 18.1.1)",
+  "created_at": "2026-12-11T12:22:11.396567",
+  "selected_languages": [
+    "C",
+    "C++"
+  ],
+  "files_uploaded": 1,
+  "files_analyzed": 1,
+  "files_failed": 0,
+  "duration_s": 0.090112,
+  "threshold": {
+    "value": 1,
+    "rule": "Exceeds Threshold when complexity >= 1"
+  },
+  "summary": {
+    "functions_total": 1,
+    "exceeds_threshold": 1,
+    "within_threshold": 0,
+    "not_analyzed": 0,
+    "analysis_warning": 0,
+    "average_complexity": 3.0
+  },
+  "notes": [
+    "No build configuration supplied: files are analysed in the default configuration; files with conditional compilation also get explored alternative configurations (not the real build)"
+  ],
+  "errors": [],
+  "details": {
+    "metadata_stage": "SELECTIVE_MATERIALIZATION",
+    "metadata_target_count": 1
+  },
+  "file_results": [
+    {
+      "path": "ref_math.c",
+      "language": "C",
+      "status": "Successful",
+      "function_count": 1,
+      "warnings": [],
+      "error": null,
+      "duration_s": 0.08533493899994937,
+      "build_basis": "unknown build configuration (default configuration, not build-specific)",
+      "configurations": [
+        "default (no -D)"
+      ],
+      "source_sha256": "d2c1df89028dcbfe9ff61ec321d870e0d2bdc2422f39c201d3f2a02863a4ec03"
+    }
+  ],
+  "skipped": [],
+  "functions": [
+    {
+      "file": "ref_math.c",
+      "function": "clamp_int",
+      "ccn": 3,
+      "language": "C",
+      "engine": "Clang AST complexity analyzer",
+      "analysis_status": "Successful",
+      "start_line": 1,
+      "end_line": 9,
+      "nloc": 9,
+      "parameters": 3,
+      "token_count": 39,
+      "long_name": "clamp_int(int, int, int)",
+      "warnings": [],
+      "threshold_status": "Exceeds Threshold",
+      "signature": "clamp_int(int, int, int)",
+      "function_id": "ref_math.c|C|clamp_int(int, int, int)",
+      "configuration": "default (no -D)",
+      "kind": "function",
+      "notes": [],
+      "origin": "source",
+      "original_data": {},
+      "imported_threshold": null,
+      "usr": "c:@F@clamp_int",
+      "usr_availability": "available",
+      "usr_reason": null,
+      "parameters_info": [
+        {
+          "index": 0,
+          "name": "x",
+          "type_spelling": "int",
+          "canonical_type": "int",
+          "type_category": "builtin",
+          "is_pointer": false,
+          "is_lvalue_reference": false,
+          "is_rvalue_reference": false,
+          "is_array": false,
+          "is_function_pointer": false,
+          "is_const": false,
+          "is_volatile": false,
+          "is_restrict": false,
+          "pointee_const": false,
+          "pointee_volatile": false,
+          "pointee_restrict": false,
+          "has_default_argument": false,
+          "default_argument": null,
+          "source_range": {
+            "file": "ref_math.c",
+            "start_line": 1,
+            "end_line": 1,
+            "start_col": 15,
+            "end_col": 20,
+            "start_offset": 14,
+            "end_offset": 19,
+            "availability": "available",
+            "reason": null
+          },
+          "availability": "available",
+          "reason": null
+        },
+        {
+          "index": 1,
+          "name": "lo",
+          "type_spelling": "int",
+          "canonical_type": "int",
+          "type_category": "builtin",
+          "is_pointer": false,
+          "is_lvalue_reference": false,
+          "is_rvalue_reference": false,
+          "is_array": false,
+          "is_function_pointer": false,
+          "is_const": false,
+          "is_volatile": false,
+          "is_restrict": false,
+          "pointee_const": false,
+          "pointee_volatile": false,
+          "pointee_restrict": false,
+          "has_default_argument": false,
+          "default_argument": null,
+          "source_range": {
+            "file": "ref_math.c",
+            "start_line": 1,
+            "end_line": 1,
+            "start_col": 22,
+            "end_col": 28,
+            "start_offset": 21,
+            "end_offset": 27,
+            "availability": "available",
+            "reason": null
+          },
+          "availability": "available",
+          "reason": null
+        },
+        {
+          "index": 2,
+          "name": "hi",
+          "type_spelling": "int",
+          "canonical_type": "int",
+          "type_category": "builtin",
+          "is_pointer": false,
+          "is_lvalue_reference": false,
+          "is_rvalue_reference": false,
+          "is_array": false,
+          "is_function_pointer": false,
+          "is_const": false,
+          "is_volatile": false,
+          "is_restrict": false,
+          "pointee_const": false,
+          "pointee_volatile": false,
+          "pointee_restrict": false,
+          "has_default_argument": false,
+          "default_argument": null,
+          "source_range": {
+            "file": "ref_math.c",
+            "start_line": 1,
+            "end_line": 1,
+            "start_col": 30,
+            "end_col": 36,
+            "start_offset": 29,
+            "end_offset": 35,
+            "availability": "available",
+            "reason": null
+          },
+          "availability": "available",
+          "reason": null
+        }
+      ],
+      "parameters_availability": "available",
+      "parameters_reason": null,
+      "return_type_info": {
+        "type_spelling": "int",
+        "canonical_type": "int",
+        "type_category": "builtin",
+        "is_pointer": false,
+        "is_lvalue_reference": false,
+        "is_rvalue_reference": false,
+        "is_const": false,
+        "is_volatile": false,
+        "is_restrict": false,
+        "pointee_const": false,
+        "pointee_volatile": false,
+        "pointee_restrict": false,
+        "availability": "available",
+        "reason": null
+      },
+      "source_metadata": {
+        "file_sha256": "d2c1df89028dcbfe9ff61ec321d870e0d2bdc2422f39c201d3f2a02863a4ec03",
+        "declaration_range": {
+          "file": "ref_math.c",
+          "start_line": 1,
+          "end_line": 9,
+          "start_col": 1,
+          "end_col": 2,
+          "start_offset": 0,
+          "end_offset": 140,
+          "availability": "available",
+          "reason": null
+        },
+        "body_range": {
+          "file": "ref_math.c",
+          "start_line": 1,
+          "end_line": 9,
+          "start_col": 38,
+          "end_col": 2,
+          "start_offset": 37,
+          "end_offset": 140,
+          "availability": "available",
+          "reason": null
+        },
+        "source_body": "{\n    if (x < lo) {\n        return lo;\n    }\n    if (x > hi) {\n        return hi;\n    }\n    return x;\n}",
+        "has_body": true,
+        "is_macro_expanded": false,
+        "body_availability": "available",
+        "body_reason": null,
+        "sha256_availability": "available",
+        "sha256_reason": null
+      },
+      "configuration_metadata": {},
+      "branch_facts": [
+        {
+          "fact_id": "br-0001",
+          "construct_kind": "if",
+          "function_id": "ref_math.c|C|clamp_int(int, int, int)",
+          "condition": {
+            "text": "x < lo",
+            "source_range": {
+              "file": "ref_math.c",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 9,
+              "end_col": 15,
+              "start_offset": 47,
+              "end_offset": 53,
+              "availability": "available",
+              "reason": null
+            },
+            "is_macro_expanded": false,
+            "origin": "main_source",
+            "macro_provenance": null,
+            "availability": "available",
+            "reason": null
+          },
+          "source_range": {
+            "file": "ref_math.c",
+            "start_line": 2,
+            "end_line": 4,
+            "start_col": 5,
+            "end_col": 6,
+            "start_offset": 43,
+            "end_offset": 81,
+            "availability": "available",
+            "reason": null
+          },
+          "body_range": {
+            "file": "ref_math.c",
+            "start_line": 2,
+            "end_line": 4,
+            "start_col": 17,
+            "end_col": 6,
+            "start_offset": 55,
+            "end_offset": 81,
+            "availability": "available",
+            "reason": null
+          },
+          "parent_fact_id": null,
+          "child_fact_ids": [],
+          "associated_info": null,
+          "configuration": "default (no -D)",
+          "origin": "main_source",
+          "macro_provenance": null,
+          "case_range": null,
+          "ccn_status": "counted",
+          "is_compile_time": false,
+          "counts_as_ccn_decision": true,
+          "excluded_from_ccn": false,
+          "exclusion_reason": null,
+          "availability": "available",
+          "reason": null
+        },
+        {
+          "fact_id": "br-0002",
+          "construct_kind": "if",
+          "function_id": "ref_math.c|C|clamp_int(int, int, int)",
+          "condition": {
+            "text": "x > hi",
+            "source_range": {
+              "file": "ref_math.c",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 9,
+              "end_col": 15,
+              "start_offset": 90,
+              "end_offset": 96,
+              "availability": "available",
+              "reason": null
+            },
+            "is_macro_expanded": false,
+            "origin": "main_source",
+            "macro_provenance": null,
+            "availability": "available",
+            "reason": null
+          },
+          "source_range": {
+            "file": "ref_math.c",
+            "start_line": 5,
+            "end_line": 7,
+            "start_col": 5,
+            "end_col": 6,
+            "start_offset": 86,
+            "end_offset": 124,
+            "availability": "available",
+            "reason": null
+          },
+          "body_range": {
+            "file": "ref_math.c",
+            "start_line": 5,
+            "end_line": 7,
+            "start_col": 17,
+            "end_col": 6,
+            "start_offset": 98,
+            "end_offset": 124,
+            "availability": "available",
+            "reason": null
+          },
+          "parent_fact_id": null,
+          "child_fact_ids": [],
+          "associated_info": null,
+          "configuration": "default (no -D)",
+          "origin": "main_source",
+          "macro_provenance": null,
+          "case_range": null,
+          "ccn_status": "counted",
+          "is_compile_time": false,
+          "counts_as_ccn_decision": true,
+          "excluded_from_ccn": false,
+          "exclusion_reason": null,
+          "availability": "available",
+          "reason": null
+        }
+      ],
+      "branch_facts_availability": "available",
+      "branch_facts_reason": null,
+      "call_dependencies": [],
+      "call_dependencies_availability": "available",
+      "call_dependencies_reason": null,
+      "variable_dependencies": [
+        {
+          "dependency_id": "var-0001",
+          "declaration": {
+            "name": "x",
+            "usr": "c:ref_math.c@14@F@clamp_int@x",
+            "decl_kind": "PARM_DECL",
+            "type_spelling": "int",
+            "canonical_type": "int",
+            "scope": "parameter",
+            "storage_class": "NONE",
+            "is_array": false,
+            "is_pointer": false,
+            "is_reference": false,
+            "is_typedef": false,
+            "is_auto": false,
+            "ownership": "project",
+            "declaration_range": {
+              "file": "ref_math.c",
+              "start_line": 1,
+              "end_line": 1,
+              "start_col": 15,
+              "end_col": 20,
+              "start_offset": 14,
+              "end_offset": 19,
+              "availability": "available",
+              "reason": null
+            }
+          },
+          "function_id": "ref_math.c|C|clamp_int(int, int, int)",
+          "references": [
+            {
+              "usage_kind": "declaration",
+              "used_in_condition": false,
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 1,
+                "end_line": 1,
+                "start_col": 15,
+                "end_col": 20,
+                "start_offset": 14,
+                "end_offset": 19,
+                "availability": "available",
+                "reason": null
+              },
+              "is_macro_expanded": false
+            },
+            {
+              "usage_kind": "condition_use",
+              "used_in_condition": true,
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 2,
+                "end_line": 2,
+                "start_col": 9,
+                "end_col": 10,
+                "start_offset": 47,
+                "end_offset": 48,
+                "availability": "available",
+                "reason": null
+              },
+              "is_macro_expanded": false
+            },
+            {
+              "usage_kind": "condition_use",
+              "used_in_condition": true,
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 5,
+                "end_line": 5,
+                "start_col": 9,
+                "end_col": 10,
+                "start_offset": 90,
+                "end_offset": 91,
+                "availability": "available",
+                "reason": null
+              },
+              "is_macro_expanded": false
+            },
+            {
+              "usage_kind": "read",
+              "used_in_condition": false,
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 8,
+                "end_line": 8,
+                "start_col": 12,
+                "end_col": 13,
+                "start_offset": 136,
+                "end_offset": 137,
+                "availability": "available",
+                "reason": null
+              },
+              "is_macro_expanded": false
+            }
+          ],
+          "configuration": "default (no -D)",
+          "resolution_status": "available",
+          "availability": "available",
+          "reason": null
+        },
+        {
+          "dependency_id": "var-0002",
+          "declaration": {
+            "name": "lo",
+            "usr": "c:ref_math.c@21@F@clamp_int@lo",
+            "decl_kind": "PARM_DECL",
+            "type_spelling": "int",
+            "canonical_type": "int",
+            "scope": "parameter",
+            "storage_class": "NONE",
+            "is_array": false,
+            "is_pointer": false,
+            "is_reference": false,
+            "is_typedef": false,
+            "is_auto": false,
+            "ownership": "project",
+            "declaration_range": {
+              "file": "ref_math.c",
+              "start_line": 1,
+              "end_line": 1,
+              "start_col": 22,
+              "end_col": 28,
+              "start_offset": 21,
+              "end_offset": 27,
+              "availability": "available",
+              "reason": null
+            }
+          },
+          "function_id": "ref_math.c|C|clamp_int(int, int, int)",
+          "references": [
+            {
+              "usage_kind": "declaration",
+              "used_in_condition": false,
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 1,
+                "end_line": 1,
+                "start_col": 22,
+                "end_col": 28,
+                "start_offset": 21,
+                "end_offset": 27,
+                "availability": "available",
+                "reason": null
+              },
+              "is_macro_expanded": false
+            },
+            {
+              "usage_kind": "condition_use",
+              "used_in_condition": true,
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 2,
+                "end_line": 2,
+                "start_col": 13,
+                "end_col": 15,
+                "start_offset": 51,
+                "end_offset": 53,
+                "availability": "available",
+                "reason": null
+              },
+              "is_macro_expanded": false
+            },
+            {
+              "usage_kind": "read",
+              "used_in_condition": false,
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 3,
+                "end_line": 3,
+                "start_col": 16,
+                "end_col": 18,
+                "start_offset": 72,
+                "end_offset": 74,
+                "availability": "available",
+                "reason": null
+              },
+              "is_macro_expanded": false
+            }
+          ],
+          "configuration": "default (no -D)",
+          "resolution_status": "available",
+          "availability": "available",
+          "reason": null
+        },
+        {
+          "dependency_id": "var-0003",
+          "declaration": {
+            "name": "hi",
+            "usr": "c:ref_math.c@29@F@clamp_int@hi",
+            "decl_kind": "PARM_DECL",
+            "type_spelling": "int",
+            "canonical_type": "int",
+            "scope": "parameter",
+            "storage_class": "NONE",
+            "is_array": false,
+            "is_pointer": false,
+            "is_reference": false,
+            "is_typedef": false,
+            "is_auto": false,
+            "ownership": "project",
+            "declaration_range": {
+              "file": "ref_math.c",
+              "start_line": 1,
+              "end_line": 1,
+              "start_col": 30,
+              "end_col": 36,
+              "start_offset": 29,
+              "end_offset": 35,
+              "availability": "available",
+              "reason": null
+            }
+          },
+          "function_id": "ref_math.c|C|clamp_int(int, int, int)",
+          "references": [
+            {
+              "usage_kind": "declaration",
+              "used_in_condition": false,
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 1,
+                "end_line": 1,
+                "start_col": 30,
+                "end_col": 36,
+                "start_offset": 29,
+                "end_offset": 35,
+                "availability": "available",
+                "reason": null
+              },
+              "is_macro_expanded": false
+            },
+            {
+              "usage_kind": "condition_use",
+              "used_in_condition": true,
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 5,
+                "end_line": 5,
+                "start_col": 13,
+                "end_col": 15,
+                "start_offset": 94,
+                "end_offset": 96,
+                "availability": "available",
+                "reason": null
+              },
+              "is_macro_expanded": false
+            },
+            {
+              "usage_kind": "read",
+              "used_in_condition": false,
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 6,
+                "end_line": 6,
+                "start_col": 16,
+                "end_col": 18,
+                "start_offset": 115,
+                "end_offset": 117,
+                "availability": "available",
+                "reason": null
+              },
+              "is_macro_expanded": false
+            }
+          ],
+          "configuration": "default (no -D)",
+          "resolution_status": "available",
+          "availability": "available",
+          "reason": null
+        }
+      ],
+      "variable_dependencies_availability": "available",
+      "variable_dependencies_reason": null,
+      "type_dependencies": [
+        {
+          "dependency_id": "type-0001",
+          "type_spelling": "int",
+          "function_id": "ref_math.c|C|clamp_int(int, int, int)",
+          "canonical_type": "int",
+          "type_category": "builtin",
+          "decl_name": null,
+          "decl_usr": null,
+          "is_typedef": false,
+          "underlying_type": null,
+          "pointer_depth": 0,
+          "reference_kind": null,
+          "is_const": false,
+          "is_volatile": false,
+          "is_restrict": false,
+          "is_array": false,
+          "array_size": null,
+          "template_arguments": [],
+          "base_classes": [],
+          "is_incomplete": false,
+          "declaration_range": null,
+          "references": [
+            {
+              "context_kind": "return_type",
+              "source_range": null
+            },
+            {
+              "context_kind": "parameter",
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 1,
+                "end_line": 1,
+                "start_col": 15,
+                "end_col": 20,
+                "start_offset": 14,
+                "end_offset": 19,
+                "availability": "available",
+                "reason": null
+              }
+            },
+            {
+              "context_kind": "parameter",
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 1,
+                "end_line": 1,
+                "start_col": 22,
+                "end_col": 28,
+                "start_offset": 21,
+                "end_offset": 27,
+                "availability": "available",
+                "reason": null
+              }
+            },
+            {
+              "context_kind": "parameter",
+              "source_range": {
+                "file": "ref_math.c",
+                "start_line": 1,
+                "end_line": 1,
+                "start_col": 30,
+                "end_col": 36,
+                "start_offset": 29,
+                "end_offset": 35,
+                "availability": "available",
+                "reason": null
+              }
+            }
+          ],
+          "ownership": "unknown",
+          "configuration": "default (no -D)",
+          "resolution_status": "available",
+          "availability": "available",
+          "reason": null
+        }
+      ],
+      "type_dependencies_availability": "available",
+      "type_dependencies_reason": null
+    }
+  ]
+}

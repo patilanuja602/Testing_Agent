@@ -1,0 +1,5 @@
+Banking module notes.
+- Amounts are integer minor units (cents). Floating point is deliberately avoided.
+- Transaction ids must be unique across the ledger; a failed transaction does not consume its id.
+- Rollback semantics for a deposit whose funds were already spent are not fully specified.
+- The module is NOT thread-safe; concurrent use is a documented concern, not a feature.

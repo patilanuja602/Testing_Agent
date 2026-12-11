@@ -1,0 +1,10 @@
+{
+  "note": "Merge the dense object into a real config and set retrieval_mode to dense or hybrid. Candidate only; no model or threshold approved.",
+  "dense": {
+    "model_dir": "/REPLACE_WITH_LOCAL_SAFETENSORS_EMBEDDING_SNAPSHOT",
+    "snapshot_sha256": "REPLACE_WITH_VERIFIED_SHA256",
+    "device": "cpu",
+    "min_score": 0.0,
+    "cache_path": "/REPLACE_WITH_PRIVATE_RUN_DIR/embeddings.sqlite"
+  }
+}

@@ -1,0 +1,6 @@
+Configuration library notes.
+- Format: "key = value", '#' comments, blank lines ignored.
+- device_name is required. A missing file therefore fails validation (no device name), not just "uses defaults".
+- With CFG_STRICT_KEYS defined, unknown keys are errors; otherwise they are silently ignored.
+- shutdown() persists pending changes. If saving fails, the manager is still marked uninitialised.
+- Behaviour for duplicate keys is not specified (last one wins in the current implementation).

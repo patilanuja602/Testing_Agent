@@ -1,0 +1,3 @@
+# Local weights (not included)
+Reuse the authorized Qwen2.5-Coder-7B-Instruct Q4_K_M GGUF from the original audit.
+Do not copy client code here or download it through a model API. Use your company's approved model acquisition process. Vocab-only GGUF files from the legacy archive are not inference weights. `configure-model` hashes an existing file and checks its magic header, but operator attestation and independently trusted source provenance are still required. For embedding candidates, use complete approved local SentenceTransformer safetensors snapshots and `configure-embedding`. No runtime model downloads are permitted.

@@ -1,0 +1,17 @@
+llama.cpp Runtime Compatibility Information
+===========================================
+Pinned source commit: abca6920035ed77c1d80eaf23d066e9d3a7c5b23 (1.0.0-dev, build 1)
+Source location in archive: historical_evidence/legacy_model_audit/local_unit_test_evaluator/third_party/llama.cpp
+
+Required server endpoints (loopback 127.0.0.1 only):
+  - GET  /health
+  - GET  /props  (must expose default_generation_settings.n_ctx)
+  - GET  /v1/models
+  - POST /apply-template
+  - POST /tokenize
+  - POST /v1/chat/completions (schema-constrained JSON grammar)
+
+CPU build flags:
+  cmake -S <llama.cpp> -B <build> -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF
+CUDA GPU build flags:
+  cmake -S <llama.cpp> -B <build> -DGGML_CUDA=ON -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF

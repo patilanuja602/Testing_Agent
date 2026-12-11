@@ -1,0 +1,487 @@
+tests/test_app_smoke.py::test_app_starts_without_exceptions
+tests/test_app_smoke.py::test_navigation_has_exactly_two_pages_and_no_settings
+tests/test_app_smoke.py::test_main_page_headings_and_labels
+tests/test_app_smoke.py::test_sidebar_has_one_threshold_input_default_one_and_nothing_else
+tests/test_app_smoke.py::test_zip_upload_default_threshold_flags_every_function
+tests/test_app_smoke.py::test_dashboard_flags_values_equal_to_or_above_the_threshold[1]
+tests/test_app_smoke.py::test_dashboard_flags_values_equal_to_or_above_the_threshold[2]
+tests/test_app_smoke.py::test_dashboard_flags_values_equal_to_or_above_the_threshold[3]
+tests/test_app_smoke.py::test_dashboard_flags_values_equal_to_or_above_the_threshold[4]
+tests/test_app_smoke.py::test_dashboard_flags_values_equal_to_or_above_the_threshold[8]
+tests/test_app_smoke.py::test_dashboard_flags_values_equal_to_or_above_the_threshold[9]
+tests/test_app_smoke.py::test_dashboard_flags_values_equal_to_or_above_the_threshold[10]
+tests/test_app_smoke.py::test_dashboard_flags_values_equal_to_or_above_the_threshold[11]
+tests/test_app_smoke.py::test_python_file_in_a_zip_is_reported_as_unsupported
+tests/test_app_smoke.py::test_excel_import_uses_the_same_threshold_rule
+tests/test_app_smoke.py::test_python_is_not_mentioned_or_offered_anywhere_in_the_ui
+tests/test_clang_oracle_outputs.py::test_oracle_directs_the_analyzer_output_into_a_temporary_directory_that_is_removed
+tests/test_clang_oracle_outputs.py::test_oracle_keeps_the_callers_working_directory_and_passes_flags_unchanged
+tests/test_clang_oracle_outputs.py::test_oracle_removes_its_temporary_directory_when_the_subprocess_raises
+tests/test_clang_oracle_outputs.py::test_running_the_clang_oracle_creates_no_plist_in_the_project_tree
+tests/test_clang_oracle_outputs.py::test_the_clang_oracle_still_returns_numbers
+tests/test_clang_oracle_outputs.py::test_clang_oracle_resolves_relative_include_flags_against_the_callers_directory
+tests/test_distribution.py::test_built_zip_verifies_and_excludes_development_files
+tests/test_distribution.py::test_verifier_rejects_a_zip_with_venv_missing_licence_and_tampered_vendor_file
+tests/test_distribution.py::test_build_excludes_plist_files_anywhere_in_the_tree
+tests/test_distribution.py::test_verifier_rejects_unexpected_plist_files
+tests/test_excel_import.py::test_header_row_detected_below_title_rows
+tests/test_excel_import.py::test_automatic_mapping_of_unusual_names
+tests/test_excel_import.py::test_import_normalises_records_and_preserves_original_data
+tests/test_excel_import.py::test_manual_mapping_when_headers_are_unrecognisable
+tests/test_excel_import.py::test_missing_complexity_column_gives_clear_explanation
+tests/test_excel_import.py::test_threshold_column_is_not_mistaken_for_complexity
+tests/test_excel_import.py::test_bad_values_become_visible_warnings_not_successes
+tests/test_excel_import.py::test_duplicates_are_flagged_not_removed
+tests/test_excel_import.py::test_multiple_sheets_listed
+tests/test_excel_import.py::test_invalid_inputs_rejected
+tests/test_excel_import.py::test_empty_sheet_rejected
+tests/test_excel_import.py::test_repository_sample_reports_import
+tests/test_language_detector.py::test_detects_supported[a.c-C]
+tests/test_language_detector.py::test_detects_supported[A.C-C]
+tests/test_language_detector.py::test_detects_supported[a.cpp-C++]
+tests/test_language_detector.py::test_detects_supported[x/y/a.cc-C++]
+tests/test_language_detector.py::test_detects_supported[a.hpp-C++]
+tests/test_language_detector.py::test_detects_supported[a.h-C]
+tests/test_language_detector.py::test_detects_supported[a.hxx-C++]
+tests/test_language_detector.py::test_detects_supported[a.cxx-C++]
+tests/test_language_detector.py::test_unsupported_is_none[a.txt]
+tests/test_language_detector.py::test_unsupported_is_none[a.java]
+tests/test_language_detector.py::test_unsupported_is_none[Makefile]
+tests/test_language_detector.py::test_unsupported_is_none[a.exe]
+tests/test_language_detector.py::test_unsupported_is_none[a.xlsx]
+tests/test_language_detector.py::test_unsupported_is_none[a.js]
+tests/test_language_detector.py::test_unsupported_is_none[a.py]
+tests/test_language_detector.py::test_unsupported_is_none[A.PY]
+tests/test_language_detector.py::test_unsupported_is_none[dir/tool.py]
+tests/test_language_detector.py::test_only_c_and_cpp_are_offered
+tests/test_language_detector.py::test_binary_empty_size_and_header_checks
+tests/test_licensing.py::test_repository_passes_the_licence_checks
+tests/test_licensing.py::test_tampered_unmodified_file_is_detected
+tests/test_licensing.py::test_missing_modification_notice_and_missing_licence_are_detected
+tests/test_licensing.py::test_new_python_file_outside_the_manifest_is_detected
+tests/test_licensing.py::test_notices_file_must_reproduce_the_licence_verbatim
+tests/test_reports.py::test_workbook_has_required_sheets
+tests/test_reports.py::test_summary_values_match_classification_at_each_threshold
+tests/test_reports.py::test_a_value_equal_to_the_threshold_is_flagged_in_every_export
+tests/test_reports.py::test_violations_sorted_and_unavailable_values_marked
+tests/test_reports.py::test_warnings_skipped_and_configuration_sheets
+tests/test_reports.py::test_formula_strings_stay_text_in_excel_and_are_neutralised_in_csv
+tests/test_reports.py::test_csv_contents
+tests/test_reports.py::test_excel_origin_includes_original_data_sheet
+tests/test_reports.py::test_empty_run_exports_without_error
+tests/test_thresholds.py::test_specification_example_threshold_5[3-False]
+tests/test_thresholds.py::test_specification_example_threshold_5[4-False]
+tests/test_thresholds.py::test_specification_example_threshold_5[5-True]
+tests/test_thresholds.py::test_specification_example_threshold_5[6-True]
+tests/test_thresholds.py::test_specification_example_threshold_5[8-True]
+tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[1]
+tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[2]
+tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[5]
+tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[10]
+tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[11]
+tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[50]
+tests/test_thresholds.py::test_value_equal_to_threshold_is_flagged[1000]
+tests/test_thresholds.py::test_default_threshold_is_one_and_flags_every_function
+tests/test_thresholds.py::test_removed_threshold_modes_no_longer_exist
+tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[0]
+tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[-1]
+tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[-10]
+tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[1.5]
+tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[5]
+tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[None]
+tests/test_thresholds.py::test_threshold_must_be_a_positive_integer[True]
+tests/test_thresholds.py::test_rule_text_states_the_fixed_rule
+tests/test_thresholds.py::test_missing_values_are_never_classified_as_within
+tests/test_thresholds.py::test_warning_status_does_not_change_score_classification
+tests/test_thresholds.py::test_apply_does_not_mutate_and_reclassifies_on_threshold_change
+tests/test_ui_flow.py::test_end_to_end_c_project_threshold_range_inspection_and_export
+tests/test_ui_flow.py::test_status_filter_and_search_narrow_the_function_table
+tests/test_ui_flow.py::test_threshold_boundary_is_greater_or_equal[1-5]
+tests/test_ui_flow.py::test_threshold_boundary_is_greater_or_equal[2-4]
+tests/test_ui_flow.py::test_threshold_boundary_is_greater_or_equal[3-3]
+tests/test_ui_flow.py::test_threshold_boundary_is_greater_or_equal[5-2]
+tests/test_ui_flow.py::test_threshold_boundary_is_greater_or_equal[7-1]
+tests/test_ui_flow.py::test_threshold_boundary_is_greater_or_equal[8-0]
+tests/test_ui_flow.py::test_ambiguous_header_is_labelled_and_follows_the_language_selection
+tests/test_ui_flow.py::test_analysis_respects_ambiguous_header_language_and_unchecked_rows_are_not_analysed
+tests/test_ui_flow.py::test_no_candidate_files_for_the_selected_language_shows_a_warning
+tests/test_ui_flow.py::test_failed_file_is_reported_not_hidden_and_other_files_still_analysed
+tests/test_ui_flow.py::test_file_without_functions_is_flagged_and_build_dependence_is_visible
+tests/test_ui_flow.py::test_unsupported_and_oversize_uploads_do_not_break_the_page
+tests/test_ui_flow.py::test_compiler_flags_box_selects_one_configuration_and_the_table_says_so
+tests/test_ui_flow.py::test_compile_commands_json_in_the_upload_is_announced_and_used
+tests/test_ui_flow.py::test_withheld_value_is_shown_as_empty_with_analysis_warning_status_not_as_a_number
+tests/test_ui_flow.py::test_missing_compiler_frontend_gives_a_clear_error_and_no_fake_analysis
+tests/test_ui_flow.py::test_files_with_several_configurations_offer_a_picker_and_default_to_analysing_all_separately
+tests/test_ui_flow.py::test_selecting_one_configuration_analyses_only_it_and_the_table_names_it
+tests/test_ui_flow.py::test_ambiguous_compile_commands_entry_is_warned_in_the_ui_and_applied_to_nothing
+tests/test_ui_flow.py::test_tester_can_assign_an_ambiguous_command_to_one_candidate_in_the_ui
+tests/test_upload_security.py::test_unsafe_names_rejected[../evil.c]
+tests/test_upload_security.py::test_unsafe_names_rejected[a/../../evil.c]
+tests/test_upload_security.py::test_unsafe_names_rejected[/etc/evil.c]
+tests/test_upload_security.py::test_unsafe_names_rejected[C:/evil.c]
+tests/test_upload_security.py::test_unsafe_names_rejected[..\\evil.c]
+tests/test_upload_security.py::test_unsafe_names_rejected[a\\..\\..\\evil.c]
+tests/test_upload_security.py::test_unsafe_names_rejected[a\x00b.c]
+tests/test_upload_security.py::test_unsafe_names_rejected[]
+tests/test_upload_security.py::test_unsafe_names_rejected[./]
+tests/test_upload_security.py::test_unsafe_names_rejected[..]
+tests/test_upload_security.py::test_safe_names_normalised
+tests/test_upload_security.py::test_zip_path_traversal_is_not_extracted
+tests/test_upload_security.py::test_directory_structure_and_duplicate_names_preserved
+tests/test_upload_security.py::test_duplicate_filenames_from_separate_uploads_get_unique_display_names
+tests/test_upload_security.py::test_symlink_and_nested_zip_and_ignored_dir_skipped
+tests/test_upload_security.py::test_zip_bomb_ratio_and_size_limits
+tests/test_upload_security.py::test_too_many_members_rejected
+tests/test_upload_security.py::test_extracted_total_limit
+tests/test_upload_security.py::test_invalid_zip_reports_error
+tests/test_upload_security.py::test_truncated_zip_reports_error
+tests/test_upload_security.py::test_empty_upload_and_empty_project_and_no_sources
+tests/test_upload_security.py::test_unsupported_and_binary_single_files
+tests/test_upload_security.py::test_upload_over_limit_rejected
+tests/test_upload_security.py::test_uploaded_code_is_never_executed
+tests/test_upload_security.py::test_cleanup_removes_workspace
+tests/test_upload_security.py::test_ordinary_oversized_source_file_is_not_written
+tests/test_upload_security.py::test_oversized_compile_db_in_zip_is_not_written
+tests/test_upload_security.py::test_highly_compressed_compile_db_is_rejected_by_the_ratio_limit
+tests/test_upload_security.py::test_compile_db_larger_than_the_cumulative_limit_is_not_written_scaled_poc
+tests/test_upload_security.py::test_compile_db_counts_towards_the_cumulative_limit
+tests/test_upload_security.py::test_cumulative_overflow_across_several_zips_includes_compile_dbs
+tests/test_upload_security.py::test_multiple_compile_dbs_in_a_zip_only_the_first_is_written
+tests/test_upload_security.py::test_multiple_separately_uploaded_compile_dbs_only_the_first_is_written
+tests/test_upload_security.py::test_valid_compile_db_in_a_zip_is_still_staged_with_its_sources
+tests/test_upload_security.py::test_valid_single_compile_db_upload_is_still_staged
+tests/test_upload_security.py::test_compile_db_path_traversal_and_absolute_names_are_not_extracted
+tests/test_upload_security.py::test_compile_db_symlink_entry_is_not_extracted
+tests/test_upload_security.py::test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs0-file]
+tests/test_upload_security.py::test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs1-total]
+tests/test_upload_security.py::test_streaming_counts_real_bytes_stops_at_once_and_removes_the_partial_file[kwargs2-ratio]
+tests/test_upload_security.py::test_streaming_never_writes_a_byte_beyond_the_limit
+tests/test_upload_security.py::test_unexpected_failure_while_staging_removes_the_workspace
+tests/test_upload_security.py::test_m1_duplicate_identical_names_preserve_first_and_reject_second
+tests/test_upload_security.py::test_m1_valid_first_followed_by_corrupt_crc_duplicate_does_not_delete_first
+tests/test_upload_security.py::test_m1_normalized_path_collisions_rejected
+tests/test_upload_security.py::test_m1_case_only_and_unicode_collisions_rejected
+tests/test_upload_security.py::test_m2_multiple_crc_failing_members_exhaust_cumulative_budget
+tests/test_upload_security.py::test_m2_mixed_successful_and_failed_members_charge_failed_bytes
+tests/test_upload_security.py::test_m2_failed_member_followed_by_member_within_remaining_budget
+tests/test_upload_security.py::test_m2_exact_cumulative_limit_and_one_byte_over_limit_cleanup
+tests/test_zz_project_tree_clean.py::test_the_suite_leaves_no_plist_files_in_the_project_tree
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/test_compile_db_findings.py ______________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_compile_db_findings.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_compile_db_findings.py:14: in <module>
+    from core.complexity import build_config as bc
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+_______________ ERROR collecting tests/test_complexity_engine.py _______________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_complexity_engine.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_complexity_engine.py:15: in <module>
+    from core.complexity import ENGINE_NAME, ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+____________ ERROR collecting tests/test_complexity_integration.py _____________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_complexity_integration.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_complexity_integration.py:19: in <module>
+    from core.complexity import ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+_____________ ERROR collecting tests/test_convention_comparison.py _____________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_convention_comparison.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_convention_comparison.py:12: in <module>
+    from core.complexity import BuildSettings, ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+____________________ ERROR collecting tests/test_corpus.py _____________________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_corpus.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_corpus.py:11: in <module>
+    from core.complexity import BuildSettings, ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+______________ ERROR collecting tests/test_counting_convention.py ______________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_counting_convention.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_counting_convention.py:12: in <module>
+    from core.complexity import BuildSettings, ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+_________________ ERROR collecting tests/test_embedded_demo.py _________________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_embedded_demo.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_embedded_demo.py:8: in <module>
+    from services.project_processor import run_source_analysis
+services/project_processor.py:8: in <module>
+    from core.complexity import ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+__________________ ERROR collecting tests/test_gcc_oracle.py ___________________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_gcc_oracle.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_gcc_oracle.py:16: in <module>
+    from core.complexity.backend import AppBackend
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+_______________ ERROR collecting tests/test_header_resolution.py _______________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_header_resolution.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_header_resolution.py:4: in <module>
+    from core.complexity import ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+___________________ ERROR collecting tests/test_pipeline.py ____________________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_pipeline.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_pipeline.py:7: in <module>
+    from services.project_processor import run_source_analysis
+services/project_processor.py:8: in <module>
+    from core.complexity import ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+__________ ERROR collecting tests/test_preprocessor_configurations.py __________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_preprocessor_configurations.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_preprocessor_configurations.py:14: in <module>
+    from core.complexity import BuildSettings, ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+_______________ ERROR collecting tests/test_project_accuracy.py ________________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_project_accuracy.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_project_accuracy.py:10: in <module>
+    from services.project_processor import run_source_analysis
+services/project_processor.py:8: in <module>
+    from core.complexity import ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+________________ ERROR collecting tests/test_runtime_options.py ________________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_runtime_options.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_runtime_options.py:7: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+________________ ERROR collecting tests/test_stage2_metadata.py ________________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_stage2_metadata.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_stage2_metadata.py:7: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+_____________ ERROR collecting tests/test_stage3_branches_calls.py _____________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_stage3_branches_calls.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_stage3_branches_calls.py:7: in <module>
+    from core.complexity import BuildSettings, ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+______________ ERROR collecting tests/test_stage3b_remediation.py ______________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_stage3b_remediation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_stage3b_remediation.py:7: in <module>
+    from core.complexity import BuildSettings, ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+_______________ ERROR collecting tests/test_stage4_vars_types.py _______________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_stage4_vars_types.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_stage4_vars_types.py:7: in <module>
+    from core.complexity import BuildSettings, ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+_______________ ERROR collecting tests/test_stage5_ui_exports.py _______________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_stage5_ui_exports.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_stage5_ui_exports.py:11: in <module>
+    from streamlit.testing.v1 import AppTest
+E   ModuleNotFoundError: No module named 'streamlit'
+__________________ ERROR collecting tests/test_strictness.py ___________________
+ImportError while importing test module '/tmp/v043/AI_Testing_Platform_Integrated_v0.4.2/Phase1/tests/test_strictness.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_strictness.py:10: in <module>
+    from services.project_processor import run_source_analysis
+services/project_processor.py:8: in <module>
+    from core.complexity import ComplexityEngine
+core/complexity/__init__.py:5: in <module>
+    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError
+core/complexity/engine.py:32: in <module>
+    from core.complexity.metadata_collector import compute_file_sha256
+core/complexity/metadata_collector.py:17: in <module>
+    import clang.cindex as ci
+E   ModuleNotFoundError: No module named 'clang'
+=========================== short test summary info ============================
+ERROR tests/test_compile_db_findings.py
+ERROR tests/test_complexity_engine.py
+ERROR tests/test_complexity_integration.py
+ERROR tests/test_convention_comparison.py
+ERROR tests/test_corpus.py
+ERROR tests/test_counting_convention.py
+ERROR tests/test_embedded_demo.py
+ERROR tests/test_gcc_oracle.py
+ERROR tests/test_header_resolution.py
+ERROR tests/test_pipeline.py
+ERROR tests/test_preprocessor_configurations.py
+ERROR tests/test_project_accuracy.py
+ERROR tests/test_runtime_options.py
+ERROR tests/test_stage2_metadata.py
+ERROR tests/test_stage3_branches_calls.py
+ERROR tests/test_stage3b_remediation.py
+ERROR tests/test_stage4_vars_types.py
+ERROR tests/test_stage5_ui_exports.py
+ERROR tests/test_strictness.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 19 errors during collection !!!!!!!!!!!!!!!!!!!
+169 tests collected, 19 errors in 2.00s

@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "corpus_manifest": "corpus.json",
+  "oracle_manifest": "oracles.json",
+  "retrieval_mode": "lexical",
+  "top_k": 5,
+  "batch_size": 3,
+  "attempts": 2,
+  "max_cases": 6,
+  "model": {
+    "backend": "llama.cpp",
+    "url": "http://127.0.0.1:8080",
+    "alias": "qwen-local",
+    "gguf_path": "/REPLACE_WITH_ABSOLUTE_PATH/model.gguf",
+    "gguf_sha256": "REPLACE_WITH_VERIFIED_SHA256",
+    "context_size": 4096,
+    "max_output": 1200,
+    "timeout": 180,
+    "seed": 42,
+    "operator_attestation": "REPLACE_WITH_APPROVED_LOCAL_SERVER_BUILD_AND_MODEL_DEPLOYMENT_RECORD"
+  }
+}

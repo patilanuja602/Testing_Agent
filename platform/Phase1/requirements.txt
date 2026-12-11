@@ -1,0 +1,13 @@
+# Cyclomatic-complexity analysis: the compiler front-end (Clang/libclang) runs locally inside the application.
+# Exact version pinned: it is the version the verification corpus was run against (LLVM 18.1.1).
+# The wheel contains the native libclang.so; licence: Apache-2.0 with LLVM Exceptions (see LICENSES.md).
+libclang==18.1.1
+
+# Application stack (ranges; run `pip freeze > requirements.lock` after the first
+# successful install if you need fully reproducible environments)
+streamlit>=1.40,<2.0
+pandas>=2.2,<4.0
+openpyxl>=3.1,<4.0
+
+# Tests
+pytest>=8.0,<10.0

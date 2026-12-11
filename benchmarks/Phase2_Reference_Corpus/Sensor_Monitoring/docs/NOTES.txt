@@ -1,0 +1,5 @@
+Sensor monitor notes (incomplete on purpose).
+- Raw values outside [raw_min, raw_max] are invalid.
+- Three consecutive invalid samples latch a fault alarm (see sensor_submit).
+- Timeout behaviour for a channel that never received a sample is not specified.
+- Behaviour of hysteresis at exactly the threshold is not specified.

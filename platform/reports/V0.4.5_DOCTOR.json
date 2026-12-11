@@ -1,0 +1,49 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "modules": {
+    "clang": {
+      "available": false,
+      "version": null
+    },
+    "streamlit": {
+      "available": false,
+      "version": null
+    },
+    "pandas": {
+      "available": true,
+      "version": "2.2.3"
+    },
+    "openpyxl": {
+      "available": true,
+      "version": "3.1.5"
+    },
+    "pytest": {
+      "available": true,
+      "version": "9.0.2"
+    },
+    "pypdf": {
+      "available": true,
+      "version": "5.9.0"
+    },
+    "docx": {
+      "available": true,
+      "version": "1.2.0"
+    },
+    "sentence_transformers": {
+      "available": false,
+      "version": null
+    }
+  },
+  "phase1_runtime_probe": {
+    "passed": false,
+    "detail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from core.complexity import ComplexityEngine; print(ComplexityEngine().version)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/v045/AI_Testing_Platform_Integrated_v0.4.4/Phase1/core/complexity/__init__.py\", line 5, in <module>\n    from core.complexity.engine import ENGINE_NAME, ComplexityEngine, EngineUnavailableError\n  File \"/tmp/v045/AI_Testing_Platform_Integrated_v0.4.4/Phase1/core/complexity/engine.py\", line 32, in <module>\n    from core.complexity.metadata_collector import compute_file_sha256\n  File \"/tmp/v045/AI_Testing_Platform_Integrated_v0.4.4/Phase1/core/complexity/metadata_collector.py\", line 17, in <module>\n    import clang.cindex as ci\nModuleNotFoundError: No module named 'clang'"
+  },
+  "core_ready": false,
+  "llama_server_on_path": null,
+  "model_and_embedding_status": "NOT_PROBED_USE_PROJECT_CONFIG",
+  "notes": [
+    "No network or package install performed.",
+    "A ready runtime is not a production approval."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "configuration_manager_cpp",
+  "title": "Configuration and State Management Library",
+  "language": "cpp",
+  "framework": "gtest",
+  "include_dirs": ["include"],
+  "sources": ["src/config_parser.cpp", "src/config_manager.cpp"],
+  "notes_files": ["docs/NOTES.txt"],
+  "golden_tests": ["golden_tests/test_config.cpp"],
+  "mutants": [
+    {"id":"F1","function":"validate","file":"src/config_parser.cpp","find":"s.poll_interval_ms < 10 ||","replace":"s.poll_interval_ms < 11 ||","description":"lower poll bound shifted"},
+    {"id":"F2","function":"validate","file":"src/config_parser.cpp","find":"if (s.device_name.empty()) return Status::MissingRequired;","replace":"","description":"required device_name check removed"},
+    {"id":"F3","function":"validate","file":"src/config_parser.cpp","find":"if (!(s.scale > 0.0)) return Status::OutOfRange;","replace":"if (s.scale < 0.0) return Status::OutOfRange;","description":"zero scale accepted"},
+    {"id":"F4","function":"parse_bool","file":"src/config_parser.cpp","find":"v == \"false\" || v == \"0\" || v == \"no\"","replace":"v == \"false\" || v == \"0\"","description":"'no' no longer recognised as false"},
+    {"id":"F5","function":"parse_int","file":"src/config_parser.cpp","find":"if (errno != 0 || *end != '\\0') return false;","replace":"if (errno != 0) return false;","description":"trailing garbage after integer accepted"},
+    {"id":"F6","function":"parse_text","file":"src/config_parser.cpp","find":"if (hash != std::string::npos) raw.erase(hash);","replace":"","description":"comment stripping removed"},
+    {"id":"F7","function":"ConfigManager::init","file":"src/config_manager.cpp","find":"if (initialised_) return Status::AlreadyInitialised;","replace":"","description":"double initialisation allowed"},
+    {"id":"F8","function":"ConfigManager::shutdown","file":"src/config_manager.cpp","find":"if (dirty_) s = save();","replace":"","description":"pending changes not persisted on shutdown"},
+    {"id":"F9","function":"ConfigManager::set_poll_interval","file":"src/config_manager.cpp","find":"ms > 60000","replace":"ms >= 60000","description":"upper poll bound shifted"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "release": "0.4.0",
+  "phase1_source_files_hash_verified": 155,
+  "phase2_regression_tests_passed": 113,
+  "integration_tests_passed": 22,
+  "fresh_real_clang_parse": false,
+  "real_qwen_inference": false,
+  "real_dense_benchmark": false,
+  "approved_historical_runtime_docs": 0,
+  "synthetic_smoke": "PASS",
+  "mock_protocol": "PASS",
+  "production_approval": false
+}

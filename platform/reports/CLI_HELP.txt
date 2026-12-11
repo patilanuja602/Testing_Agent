@@ -1,0 +1,10 @@
+usage: ai-testing [-h]
+                  {new-job,analyze,select,preflight,generate,init-knowledge,draft-document,validate-knowledge,compare-retrieval,compare-cases,configure-model,configure-embedding,probe-model,serve,prepare-pilot,doctor} ...
+
+Run the two-phase workflow from a local terminal or from the integrated UI.
+
+positional arguments:
+  {new-job,analyze,select,preflight,generate,init-knowledge,draft-document,validate-knowledge,compare-retrieval,compare-cases,configure-model,configure-embedding,probe-model,serve,prepare-pilot,doctor}
+
+options:
+  -h, --help            show this help message and exit
