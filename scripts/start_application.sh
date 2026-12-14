@@ -10,11 +10,11 @@ PY="$ROOT_DIR/platform/.venv/bin/python"
 [[ -f "$CONFIG_PATH" ]] || { echo "Missing config: $CONFIG_PATH (run scripts/setup_portable.sh first)" >&2; exit 2; }
 
 if curl -fsS "http://127.0.0.1:${PORT}" >/dev/null 2>&1; then
-  echo "Streamlit UI is already running on http://127.0.0.1:${PORT}."
-  exit 0
+  echo "Port ${PORT} already serves an application. Stop the old instance before starting this package."
+  exit 2
 fi
 
-echo "Starting AI Testing Platform v0.4.6 on http://127.0.0.1:${PORT}..."
+echo "Starting AI Testing Platform — cumulative simplified frontend on http://127.0.0.1:${PORT}..."
 cd "$ROOT_DIR/platform"
 export PYTHONPATH=""
 export HF_HUB_OFFLINE=1

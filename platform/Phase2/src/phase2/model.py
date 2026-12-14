@@ -4,7 +4,7 @@ import urllib.request
 import urllib.error
 from urllib.parse import urlsplit
 from .common import *
-from .contracts import RESPONSE_SCHEMA
+from .contracts import response_schema, scoped_response_schema
 
 class InferenceTimeout(ContractError):
     """A local request timed out; server completion is unknown."""
@@ -15,12 +15,13 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise ContractError("HTTP redirect prohibited")
 
 class LocalLlama:
-    def __init__(self, url, model, model_file: Path, expected_sha, context_size=4096, max_output=1200, timeout=180, seed=42):
+    def __init__(self, url, model, model_file: Path, expected_sha, context_size=4096, max_output=1200, timeout=180, seed=42, *, max_cases=6):
         u=urlsplit(url)
         require(u.scheme=="http" and u.hostname in {"127.0.0.1","::1"} and u.port is not None and not u.username and not u.password and u.path in {"","/"} and not u.query and not u.fragment,"literal loopback HTTP endpoint required")
         self.url=url.rstrip("/"); self.model=string(model,"model alias",300)
         self.context_size=integer(context_size,"context size",1024,131072); self.max_output=integer(max_output,"output budget",256,self.context_size-256)
         self.seed=integer(seed,"seed",0,2**31-1); self.timeout=integer(timeout,"timeout",1,1800)
+        self.response_schema=response_schema(max_cases)
         require(model_file.is_file() and model_file.suffix.lower()==".gguf","local GGUF model file required")
         require(file_sha(model_file)==digest(expected_sha,"model SHA-256"),"model file hash mismatch")
         self.opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
@@ -50,14 +51,18 @@ class LocalLlama:
                 raise InferenceTimeout("local inference request failed: TimeoutError") from e
             raise ContractError(f"local inference request failed: {type(e).__name__}") from e
     def count(self,messages):
+        key=identity(messages)
+        cached=getattr(self,"_last_prompt_count",None)
+        if cached is not None and cached[0]==key:return cached[1]
         prompt=self._request("/apply-template",{"messages":messages}).get("prompt")
         require(isinstance(prompt,str),"server template API unavailable")
         tokens=self._request("/tokenize",{"content":prompt,"add_special":True,"parse_special":True}).get("tokens")
         require(isinstance(tokens,list) and all(type(t) is int for t in tokens),"server tokenizer API unavailable")
+        self._last_prompt_count=(key,len(tokens))
         return len(tokens)
     def generate(self,messages):
         n=self.count(messages); require(n+self.max_output+32<=self.context_size,"prompt exceeds exact token budget")
-        response=self._request("/v1/chat/completions",{"model":self.model,"messages":messages,"stream":False,"temperature":0.0,"seed":self.seed,"max_tokens":self.max_output,"response_format":{"type":"json_object","schema":RESPONSE_SCHEMA}})
+        response=self._request("/v1/chat/completions",{"model":self.model,"messages":messages,"stream":False,"temperature":0.0,"seed":self.seed,"max_tokens":self.max_output,"response_format":{"type":"json_object","schema":scoped_response_schema(self.response_schema,messages)}})
         choices=response.get("choices"); require(isinstance(choices,list) and len(choices)==1,"invalid generation choices")
         choice=choices[0]
         require(isinstance(choice,dict) and isinstance(choice.get("message"),dict),"invalid generation message")

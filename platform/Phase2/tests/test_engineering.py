@@ -152,6 +152,92 @@ class ContractOracleTests(unittest.TestCase):
     def test_short_circuit(self):self.assertEqual(evaluate(op('and',con(0),op('div',con(1),con(0))),[],[-100,100]),0)
     def test_unsupported_expression(self):
         with self.assertRaises(ContractError):evaluate({'op':'exec','left':con(1),'right':con(2)},[],[-100,100])
+    def test_prompt_observation_target_rules(self):
+        from phase2.context import make_messages
+        sys_prompt=make_messages(self.ctx,self.ctx['obligations'],self.hits)[0]['content']
+        for needle in ('case.target_ids','kind="return"','must be exactly "return"','param:<index>','zero-based call index','Structural JSON example:'):
+            self.assertIn(needle,sys_prompt)
+    def test_return_observation_target_validation(self):
+        good,errs,_=self.parse(self.rs[0])
+        self.assertEqual(len(good),3); self.assertEqual(errs,[])
+        bad=copy.deepcopy(self.rs[0])
+        bad['cases'][0]['expected'][0]['target']='general:normal'
+        accepted,errs,_=self.parse(bad)
+        self.assertEqual(len(accepted),2)
+        self.assertEqual(errs,[{'index':0,'error':'return observation must use target="return"; place coverage target IDs in case.target_ids'}])
+        void_ctx=copy.deepcopy(self.ctx)
+        void_ctx['function']['return_type_info']={'canonical_type':'void','spelling':'void','availability':'available'}
+        _,void_errs,_=validate_response(self.rs[0],void_ctx,void_ctx['obligations'],self.hits)
+        self.assertTrue(any('return observation invalid for void function' in e['error'] for e in void_errs))
+    def test_dynamic_oracle_metadata_and_scope_filtering(self):
+        from phase2.context import make_messages
+        msgs=make_messages(self.ctx,self.ctx['obligations'][:2],self.hits,oracles=self.reg)
+        payload=json.loads(msgs[1]['content'])
+        self.assertEqual(len(payload['applicable_oracles']),1)
+        meta=payload['applicable_oracles'][0]
+        self.assertEqual(meta['rule_id'],self.o['rules'][0]['rule_id'])
+        self.assertEqual(meta['oracle_class'],'DERIVED')
+        self.assertEqual(meta['evidence_ids'],self.o['rules'][0]['evidence_ids'])
+        self.assertIn('bounds',meta['applicability'])
+        self.assertNotIn('expression',meta)
+        self.assertNotIn('expected',meta)
+        # Scope filtering: snapshot mismatch, function_id mismatch, configuration mismatch, missing supplied evidence
+        bad_snap=copy.deepcopy(self.ctx); bad_snap['function_snapshot_sha256']='a'*64
+        self.assertEqual(json.loads(make_messages(bad_snap,self.ctx['obligations'][:1],self.hits,oracles=self.reg)[1]['content'])['applicable_oracles'],[])
+        bad_fn=copy.deepcopy(self.ctx); bad_fn['function']['function_id']='other.c|C|other()'
+        self.assertEqual(json.loads(make_messages(bad_fn,self.ctx['obligations'][:1],self.hits,oracles=self.reg)[1]['content'])['applicable_oracles'],[])
+        bad_cfg=copy.deepcopy(self.ctx); bad_cfg['function']['configuration']='other flags'
+        self.assertEqual(json.loads(make_messages(bad_cfg,self.ctx['obligations'][:1],self.hits,oracles=self.reg)[1]['content'])['applicable_oracles'],[])
+        self.assertEqual(json.loads(make_messages(self.ctx,self.ctx['obligations'][:1],[],oracles=self.reg)[1]['content'])['applicable_oracles'],[])
+    def test_exploratory_source_only_prompt_grounding(self):
+        from phase2.context import make_messages
+        batch=self.ctx['obligations'][:2]
+        msgs=make_messages(self.ctx,batch,[],oracles=self.reg)
+        sys_prompt=msgs[0]['content']
+        payload=json.loads(msgs[1]['content'])
+        self.assertEqual(payload['permitted_evidence_ids'],[self.ctx['source_id']])
+        self.assertEqual(payload['current_batch_target_ids'],[t['id'] for t in batch])
+        self.assertEqual(payload['applicable_oracles'],[])
+        self.assertIn('permitted_evidence_ids',sys_prompt)
+        self.assertIn('current_batch_target_ids',sys_prompt)
+        self.assertIn('oracle_class="CHARACTERIZATION"',sys_prompt)
+    def test_classification_mismatch_retry_feedback(self):
+        bad_resp=copy.deepcopy(self.rs[0])
+        bad_resp['cases']=[copy.deepcopy(self.rs[0]['cases'][1])]
+        bad_resp['cases'][0]['oracle_class']='SPECIFIED'
+        seen_feedback=[]
+        class SpyModel(FixtureModel):
+            def generate(self,m):
+                seen_feedback.append(json.loads(m[1]['content'])['review_feedback'])
+                return super().generate(m)
+        run_function(self.row,self.s['phase1_export_sha256'],self.project,self.retriever,SpyModel([bad_resp,self.rs[0]],24000),self.reg,attempts=2,batch_size=3)
+        self.assertTrue(any('CLASSIFICATION_MISMATCH (got SPECIFIED; permitted oracle_class: DERIVED)' in fb for fbs in seen_feedback[1:] for fb in fbs))
+    def test_exploratory_unverified_characterization_does_not_retry(self):
+        unver=copy.deepcopy(self.rs[0])
+        unver['cases']=[copy.deepcopy(self.rs[0]['cases'][1])]
+        c=unver['cases'][0]
+        c['oracle_class']='CHARACTERIZATION'
+        c['calls'][0]['arguments'][0]['value']['value']=101
+        c['target_ids']=[t['id'] for t in self.ctx['obligations'][:3]]
+        c['evidence_ids']=[self.ctx['source_id']]
+        calls=[]
+        class CountModel(FixtureModel):
+            def generate(self,m):
+                calls.append(1)
+                return super().generate(m)
+        res=run_function(self.row,self.s['phase1_export_sha256'],self.project,self.retriever,CountModel([unver],24000),self.reg,attempts=2,batch_size=3)
+        # Only batch 0 should run once without retrying UNVERIFIED CHARACTERIZATION (remaining batch 1 is requirement target)
+        batch0_attempts=[a for a in res['attempts'] if a['batch']==0]
+        self.assertEqual(len(batch0_attempts),1)
+        self.assertEqual(len(res['cases']),1)
+    def test_value_schema_enforces_int_and_prompt_guides_multi_target(self):
+        from phase2.contracts import VALUE_SCHEMA
+        from phase2.context import make_messages
+        int_branch=next(b for b in VALUE_SCHEMA['oneOf'] if b['properties']['kind'].get('const')=='int')
+        self.assertEqual(int_branch['properties']['value'],{'type':'integer'})
+        sys_prompt=make_messages(self.ctx,self.ctx['obligations'][:2],self.hits)[0]['content']
+        self.assertIn('unquoted JSON integers',sys_prompt)
+        self.assertIn('multiple relevant target IDs',sys_prompt)
 
 class PipelineStoreTests(unittest.TestCase):
     def setUp(self):self.s,self.row,self.ctx,self.project,self.m,self.chunks,self.o,self.rs=load();self.retriever=Retriever(self.chunks);self.reg=OracleRegistry(self.o,self.project,self.chunks)
@@ -206,6 +292,13 @@ class PipelineStoreTests(unittest.TestCase):
 class LocalModelTests(unittest.TestCase):
     def test_reject_non_loopback(self):
         with self.assertRaises(ContractError):LocalLlama('http://example.com:80','q',Path('/no'), 'a'*64)
+    def test_request_case_limit_schema(self):
+        from phase2.contracts import RESPONSE_SCHEMA, response_schema
+        self.assertEqual(response_schema(2)["properties"]["cases"]["maxItems"],2)
+        self.assertEqual(response_schema(1)["properties"]["cases"]["maxItems"],1)
+        self.assertNotIn("maxItems",RESPONSE_SCHEMA["properties"]["cases"])
+        with self.assertRaises(ContractError): response_schema(0)
+
     def test_mock_loopback_api(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'model.gguf';p.write_bytes(b'FAKE TEST MODEL')
@@ -218,15 +311,18 @@ class LocalModelTests(unittest.TestCase):
                     elif self.path=='/props':self.send_obj({'default_generation_settings':{'n_ctx':4096},'model_path':str(p),'chat_template':'fixture','build_info':'MOCK'})
                     else:self.send_error(404)
                 def do_POST(self):
-                    self.rfile.read(int(self.headers['Content-Length']))
+                    payload=loads(self.rfile.read(int(self.headers['Content-Length'])))
                     if self.path=='/apply-template':self.send_obj({'prompt':'template'})
                     elif self.path=='/tokenize':self.send_obj({'tokens':[1,2,3]})
-                    elif self.path=='/v1/chat/completions':self.send_obj({'choices':[{'message':{'content':'{"cases":[],"unresolved":[]}'},'finish_reason':'stop'}]})
+                    elif self.path=='/v1/chat/completions':
+                        if payload["response_format"]["schema"]["properties"]["cases"]["maxItems"] != 2:
+                            self.send_error(400); return
+                        self.send_obj({'choices':[{'message':{'content':'{"cases":[],"unresolved":[]}'},'finish_reason':'stop'}]})
                     else:self.send_error(404)
             with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
                 t=threading.Thread(target=server.serve_forever,daemon=True);t.start()
                 try:
-                    m=LocalLlama(f'http://127.0.0.1:{server.server_port}','q',p,file_sha(p));self.assertEqual(m.count([]),3);self.assertEqual(m.generate([])['finish_reason'],'stop')
+                    m=LocalLlama(f'http://127.0.0.1:{server.server_port}','q',p,file_sha(p),max_cases=2);self.assertEqual(m.count([]),3);self.assertEqual(m.generate([])['finish_reason'],'stop')
                 finally:server.shutdown();t.join()
 
 class SourceVerificationTests(unittest.TestCase):

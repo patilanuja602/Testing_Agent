@@ -18,11 +18,5 @@
     "timeout": 1800,
     "seed": 42,
     "operator_attestation": "PORTABLE_TEMPLATE_CPU_CTX4096: run scripts/setup_portable.sh on destination host to bind absolute path"
-  },
-  "portable_runtime_defaults": {
-    "execution_mode": "cpu",
-    "recommended_gpu_layers": 0,
-    "host": "127.0.0.1",
-    "port": 8080
   }
 }

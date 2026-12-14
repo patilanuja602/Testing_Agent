@@ -56,7 +56,7 @@ def readiness(selection, source_root: Path, retriever, oracles, config, *, fixtu
         # This byte count is diagnostic only; exact tokens require the real tokenizer.
         if not requirements: entry['reasons'].append('NO_APPROVED_PROJECT_REQUIREMENTS')
         if not rules: entry['reasons'].append('NO_SNAPSHOT_MATCHED_INDEPENDENT_ORACLE')
-        entry['state'] = 'READY_FOR_MODEL_PROBE' if requirements and rules else 'EVIDENCE_GAPS'
+        entry['state'] = 'READY_FOR_MODEL_PROBE' if requirements and rules and not row['reasons'] else 'EVIDENCE_GAPS'
         rows.append(entry)
     states = dict(Counter(r.get('state',r['selection'].upper()) for r in rows))
     if not selection['counts']['selected']: blockers.append('NO_SELECTED_FUNCTIONS')

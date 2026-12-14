@@ -22,6 +22,7 @@ def review_package(run, review):
         targets=strings(d["verified_target_ids"],"reviewed targets")
         require(set(targets)<={t for p in [c]+c.get("additional_checked_proposals",[]) for t in p["case"]["target_ids"]},"reviewed target was not proposed")
         if d["decision"]=="APPROVE":
+            require(not r.get("reasons"),"cannot release a function with unresolved source review reasons")
             require(c["expectation_check"]["status"]=="EXPECTATION_VERIFIED","cannot release unverified expectation")
             require(r.get("source_verification",{}).get("status")=="FILE_AND_BODY_BYTES_VERIFIED","cannot release without verified source bytes")
             require(not c["case"]["questions"],"cannot release unresolved question")
@@ -40,7 +41,8 @@ def review_package(run, review):
     for d in review.get("target_decisions",[]):
         obj_keys(d,{"function_id","target_id","decision","reason","evidence_ids"})
         fid=d["function_id"]; require(fid in rows_by_fid,"unknown target function")
-        rr=rows_by_fid[fid]; require(rr.get("source_verification",{}).get("status")=="FILE_AND_BODY_BYTES_VERIFIED","unverified source for target closure")
+        rr=rows_by_fid[fid]; require(not rr.get("reasons"),"cannot close targets with unresolved source review reasons")
+        require(rr.get("source_verification",{}).get("status")=="FILE_AND_BODY_BYTES_VERIFIED","unverified source for target closure")
         require(d["target_id"] in {t["id"] for t in rr.get("intent_targets",[])},"unknown target")
         require(d["decision"] in {"NOT_APPLICABLE","UNREACHABLE"},"unsupported target disposition")
         string(d["reason"],"target closure rationale",4000)

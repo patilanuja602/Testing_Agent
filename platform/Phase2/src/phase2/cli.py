@@ -18,6 +18,7 @@ from .output import review_template, export_matrix
 from .extraction import extract_draft,audit_allowlist
 from .preflight import readiness
 from .coverage_intent import normalize_criteria
+from .dispatch_scope import partition, save_blocked, NoDispatchModel
 
 
 def code_digest():
@@ -51,15 +52,20 @@ def load_config(path):
 
 def run(args, *, emit_summary=True):
     cfg=load_config(args.config); root=args.root.resolve(strict=True)
-    sel=build_selection(read_bytes(args.report,MAX_BYTES),mode=args.mode,threshold=args.threshold,upper_threshold=getattr(args,"upper_threshold",None))
+    exploratory=getattr(args,"exploratory",False)
+    sel=build_selection(read_bytes(args.report,MAX_BYTES),mode=args.mode,threshold=args.threshold,upper_threshold=getattr(args,"upper_threshold",None),allow_warning_candidates=exploratory)
     retriever,manifest=retrieval(root,cfg,sel["project_name"])
     oracle_manifest=read_json(confined(root,cfg["oracle_manifest"])); oracles=OracleRegistry(oracle_manifest,sel["project_name"],retriever.chunks)
     source_verification=None
     if not args.fixture:
         require(args.source_root is not None,"real model runs require --source-root for independent source verification")
         source_verification=verify_selection(sel,args.source_root)
+    pre=getattr(args,"preflight_report",None)
+    eligible,blocked=partition(sel,pre,source_verification,exploratory=exploratory) if pre is not None else (None,[])
     m=cfg["model"]
-    if args.fixture:
+    if eligible==[] and not args.fixture:
+        model=NoDispatchModel()
+    elif args.fixture:
         obj_keys(m,{"backend","responses","context_size","max_output"}); require(m["backend"]=="fixture","fixture config required")
         responses=read_json(confined(root,m["responses"])); model=FixtureModel(responses,m["context_size"],m["max_output"])
     else:
@@ -70,7 +76,7 @@ def run(args, *, emit_summary=True):
         require(not any(d["approval_id"]=="FIXTURE-ONLY" for d in manifest["documents"]),"synthetic fixture approvals are not real runtime approvals")
         require(not any(d["approval_id"]=="FIXTURE-ONLY" for d in oracle_manifest["rules"]),"synthetic fixture oracle approvals are not real runtime approvals")
         model_path=Path(m["gguf_path"]); model_path=model_path if model_path.is_absolute() else root/model_path
-        model=LocalLlama(m["url"],m["alias"],model_path,m["gguf_sha256"],m["context_size"],m["max_output"],m["timeout"],m["seed"])
+        model=LocalLlama(m["url"],m["alias"],model_path,m["gguf_sha256"],m["context_size"],m["max_output"],m["timeout"],m["seed"],max_cases=cfg["max_cases"])
     metadata=sel["phase1_report_metadata"]
     source_scope={"files_failed":metadata.get("files_failed"),"errors":metadata.get("errors",[]),"skipped":metadata.get("skipped",[]),"file_results":[{"path":f.get("path"),"status":f.get("status"),"build_basis":f.get("build_basis")} for f in metadata.get("file_results",[]) if isinstance(f,dict)]}
     snap={"source_scope":source_scope,"source_verification_sha256":identity(source_verification),"version":__version__,"code_sha256":code_digest(),"selection_sha256":identity(sel),"phase1_export_sha256":sel["phase1_export_sha256"],"project":sel["project_name"],"selection_counts":sel["counts"],"selection_policy":sel["selection_policy"],"config_sha256":identity(cfg),"corpus_manifest_sha256":identity(manifest),"oracle_manifest_sha256":identity(oracle_manifest),"approved_evidence_ids":[c.evidence_id for c in retriever.chunks],"model":model.snapshot}
@@ -79,6 +85,7 @@ def run(args, *, emit_summary=True):
     # Fixture streams have positional responses; deliberately no partial-resume claim.
     if args.fixture: require(not args.db.exists(),"fixture runs require a new database")
     with Store(args.db,snap) as store:
+        save_blocked(store,blocked)
         result=run_selection(sel,retriever,model,oracles,store,mode=cfg["retrieval_mode"],top_k=cfg["top_k"],batch_size=cfg["batch_size"],attempts=cfg["attempts"],max_cases=cfg["max_cases"],source_verification=source_verification,coverage_criteria=cfg.get("coverage_criteria"))
     write_new(args.output,result)
     counts={}

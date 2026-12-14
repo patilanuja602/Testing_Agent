@@ -36,7 +36,7 @@ def _positive_integer(value: Any) -> bool:
     return type(value) is int and value >= 1
 
 
-def build_selection(raw: bytes, *, mode: str, threshold: int | None = None, upper_threshold: int | None = None) -> dict[str, Any]:
+def build_selection(raw: bytes, *, mode: str, threshold: int | None = None, upper_threshold: int | None = None, allow_warning_candidates: bool = False) -> dict[str, Any]:
     """Select source rows; never overwrite, repair or drop Phase 1 facts."""
     if mode not in {"all", "gt", "ge", "range"}:
         raise InputError("Mode must be all, gt, ge or range")
@@ -134,7 +134,13 @@ def build_selection(raw: bytes, *, mode: str, threshold: int | None = None, uppe
                 # Even a one-key snapshot may contain more than one translation unit.
                 # A later explicit variant policy is needed before any LLM dispatch.
                 reasons.append("CONFIGURATION_SNAPSHOT_REVIEW_REQUIRED")
-            readiness = "needs_review" if reasons else "ready_for_context"
+            # A compiler warning is not itself a missing fact. Only an explicit
+            # exploratory run may dispatch a warning-only row with complete metadata.
+            # Retain the original warning and all source/configuration checks.
+            warning_only = (allow_warning_candidates and
+                            function.get("analysis_status") in {"Successful", "Warning"} and
+                            bool(reasons) and set(reasons) <= {"ANALYSIS_REVIEW_REQUIRED"})
+            readiness = "ready_for_context" if not reasons or warning_only else "needs_review"
             counts[readiness] += 1
         rows.append({"row_index": index, "function_id": fid, "ccn": ccn, "selection": decision,
                      "readiness": readiness, "reasons": reasons, "phase1_function": function})

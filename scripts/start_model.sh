@@ -28,13 +28,13 @@ fi
 [[ -x "$LLAMA_BIN" ]] || { echo "Missing llama-server: $LLAMA_BIN (run scripts/setup_portable.sh first)" >&2; exit 2; }
 
 if curl -fsS "http://127.0.0.1:${PORT}/v1/models" >/dev/null 2>&1; then
-  echo "llama-server is already running on http://127.0.0.1:${PORT}."
-  exit 0
+  echo "Port ${PORT} already serves a model. Stop the old server before starting this package."
+  exit 2
 fi
 
 if pgrep -x llama-server >/dev/null 2>&1 || ss -ltn 2>/dev/null | grep -q ":${PORT} "; then
   echo "llama-server or port ${PORT} is already in use."
-  exit 0
+  exit 2
 fi
 
 echo "Starting llama-server (${MODE}, gpu-layers=${GPU_LAYERS}, threads=${THREADS}) on 127.0.0.1:${PORT}..."

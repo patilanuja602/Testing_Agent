@@ -39,6 +39,7 @@ __pycache__/
 platform/runs/
 runs/
 configs/model_config.local.json
+configs/historical/
 
 # API keys, credentials, and secrets
 .env
@@ -48,13 +49,14 @@ configs/model_config.local.json
 *credentials*
 *secret*
 
-# Confidential / generated reports and large archives
+# Confidential / generated reports, historical dumps, and large archives
 *.zip
 *.tar.gz
 *.tar.bz2
 *.7z
 ARCHIVE_INVENTORY_AND_SHA256.txt
 documentation/
+historical_evidence/
 benchmarks/industrial_cpp_benchmark/
 platform/knowledge_base/quarantine/
 platform/knowledge_base/projects/

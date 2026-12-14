@@ -47,15 +47,11 @@ fi
 
 # 3. Build llama-server if missing
 LLAMA_BIN="$ROOT_DIR/runtime/llama.cpp/bin/llama-server"
-if [[ ! -x "$LLAMA_BIN" ]]; then
-  LLAMA_SRC="${LLAMA_CPP_SRC:-/tmp/llama_cpp_src}"
-  if [[ ! -d "$LLAMA_SRC" ]]; then
-    echo "Cloning llama.cpp (commit abca692) into $LLAMA_SRC..."
-    git clone https://github.com/ggml-org/llama.cpp.git "$LLAMA_SRC"
-    git -C "$LLAMA_SRC" checkout abca692
-  fi
+LLAMA_SRC="$ROOT_DIR/historical_evidence/legacy_model_audit/local_unit_test_evaluator/third_party/llama.cpp"
+MODE_FILE="$ROOT_DIR/runtime/llama.cpp/build-mode.txt"
+if [[ ! -x "$LLAMA_BIN" || ! -f "$MODE_FILE" || "$(cat "$MODE_FILE")" != "$MODE" ]]; then
   echo "Building llama-server (${MODE})..."
-  BUILD_DIR="/tmp/llama_build_${MODE}"
+  BUILD_DIR="$ROOT_DIR/runtime/build_${MODE}"
   CMAKE_FLAGS=(-DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF)
   if [[ "$MODE" == "gpu" ]]; then
     CMAKE_FLAGS+=(-DGGML_CUDA=ON)
@@ -65,15 +61,18 @@ if [[ ! -x "$LLAMA_BIN" ]]; then
   mkdir -p "$ROOT_DIR/runtime/llama.cpp/bin"
   cp "$BUILD_DIR/bin/llama-server" "$LLAMA_BIN"
   chmod +x "$LLAMA_BIN"
+  printf "%s\n" "$MODE" > "$MODE_FILE"
 fi
 
 # 4. Bind local model_config.local.json
 if [[ "$MODE" == "gpu" ]]; then
+  TPL="$ROOT_DIR/configs/model_config.gpu_${CONTEXT}.portable.json"
   TIMEOUT=600
 else
+  TPL="$ROOT_DIR/configs/model_config.cpu_${CONTEXT}.portable.json"
   TIMEOUT=1800
 fi
-TPL="$ROOT_DIR/platform/Phase2/config/local_config.template.json"
+[[ -f "$TPL" ]] || TPL="$ROOT_DIR/platform/Phase2/config/local_config.template.json"
 
 OUT_CFG="$ROOT_DIR/configs/model_config.local.json"
 rm -f "$OUT_CFG"

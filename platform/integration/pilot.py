@@ -14,10 +14,10 @@ from phase2.knowledge import load_corpus
 
 PROJECT='INTEGRATION_PILOT_NOT_CLIENT'
 
-def prepare(runs:Path, authorization:str):
+def prepare(runs:Path, authorization:str, report_threshold:int=3):
     require(bool(string(authorization,'pilot authorization',1000).strip()) and not authorization.startswith('REPLACE_'),'pilot authorization required')
     src=ROOT/'Phase2/examples/synthetic';job=create_job(runs)
-    analyze_job(job,[src/'bounded_add.c'],PROJECT,['C'],3,'-std=c11')
+    analyze_job(job,[src/'bounded_add.c'],PROJECT,['C'],report_threshold,'-std=c11')
     sel=select(job);require(sel['counts']['selected']==1 and sel['counts']['ready_for_context']==1,'pilot source requires review; inspect report')
     row=sel['rows'][0];require(verify_selection(sel,job/'sources')['0']['status']=='FILE_AND_BODY_BYTES_VERIFIED','pilot bytes not verified')
     ctx=function_context(row,sel['phase1_export_sha256']);f=ctx['function']

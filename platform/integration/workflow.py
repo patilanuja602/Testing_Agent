@@ -22,13 +22,13 @@ def select(job, mode='all', threshold=None, upper_threshold=None):
     return build_selection(read_bytes(job/'phase1_export.json',MAX_BYTES),mode=mode,threshold=threshold,upper_threshold=upper_threshold)
 
 
-def preflight(job, knowledge_root, config, mode='all', threshold=None, upper_threshold=None):
+def preflight(job, knowledge_root, config, mode='all', threshold=None, upper_threshold=None, *, exploratory=False):
     report=materialize_selection(job,mode,threshold,upper_threshold)
-    return _preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold)
+    return _preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold,exploratory=exploratory)
 
 
-def _preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold):
-    sel=build_selection(read_bytes(report,MAX_BYTES),mode=mode,threshold=threshold,upper_threshold=upper_threshold)
+def _preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold,*,exploratory=False):
+    sel=build_selection(read_bytes(report,MAX_BYTES),mode=mode,threshold=threshold,upper_threshold=upper_threshold,allow_warning_candidates=exploratory)
     cfg=load_config(config)
     validate_manifest(knowledge_root,confined(knowledge_root,cfg["corpus_manifest"]),confined(knowledge_root,cfg["oracle_manifest"]))
     ret,manifest=retrieval(knowledge_root,cfg,sel['project_name'],load_dense=False)
@@ -37,21 +37,22 @@ def _preflight_report(job,report,knowledge_root,config,mode,threshold,upper_thre
     return readiness(sel,job/'sources',ret,OracleRegistry(om,sel['project_name'],ret.chunks),cfg)
 
 
-def generate(job, knowledge_root, config, mode='all', threshold=None, upper_threshold=None, *, exploratory=False, resume=False, trial="trial-001", readiness_output=None):
+def _generate_unlocked(job, knowledge_root, config, mode='all', threshold=None, upper_threshold=None, *, exploratory=False, resume=False, trial="trial-001", readiness_output=None):
     require(isinstance(trial,str) and re.fullmatch(r"[A-Za-z0-9_-]{1,40}",trial), "invalid trial identifier")
     job=job.resolve(strict=True); knowledge_root=knowledge_root.resolve(strict=True); config=config.resolve(strict=True)
     report=materialize_selection(job,mode,threshold,upper_threshold)
-    pre=_preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold)
+    pre=_preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold,exploratory=exploratory)
     if readiness_output is not None:
         readiness_output=Path(readiness_output).resolve()
         require(readiness_output.is_relative_to((job/'preflight_attempts').resolve()),'readiness output must be in job preflight_attempts')
         write_new(readiness_output,pre)
     require(file_sha(report)==pre['export_sha256'],'source report changed after preflight')
-    # Missing behavior/oracle evidence may be explored explicitly, but never released automatically.
-    hard=[b for b in pre['blockers'] if b.startswith('MODEL_FILE') or b=='NO_SELECTED_FUNCTIONS']
+    # Per-function gates, not a whole-selection veto. A source/evidence gap
+    # remains a terminal diagnostic row; it must not suppress a valid neighbor.
+    dispatch_count=pre['state_counts'].get('READY_FOR_MODEL_PROBE',0)+(pre['state_counts'].get('EVIDENCE_GAPS',0) if exploratory else 0)
+    hard=[b for b in pre['blockers'] if b=='NO_SELECTED_FUNCTIONS' or
+          (dispatch_count and b.startswith('MODEL_FILE'))]
     require(not hard,'preflight blocked: '+', '.join(hard))
-    require(exploratory or not pre['blockers'],'preflight blockers: '+', '.join(pre['blockers'])+'; resolve or explicitly choose exploratory generation')
-    require(pre['state_counts'].get('READY_FOR_MODEL_PROBE',0)+pre['state_counts'].get('EVIDENCE_GAPS',0)>0,'no source-verified functions eligible for generation')
     d=selection_dir(job,mode,threshold,upper_threshold); d.mkdir(mode=0o700,parents=True,exist_ok=True)
     # Bind resume to exact config and knowledge manifest content. Store also binds model/selection/code.
     cfg=load_config(config)
@@ -63,7 +64,13 @@ def generate(job, knowledge_root, config, mode='all', threshold=None, upper_thre
         result=read_json(output);verify_export(result);ensure_exports(d);return d
     if db.exists(): require(resume,'interrupted run exists; explicitly request resume')
     write_new(d/f'preflight_{uuid.uuid4().hex}.json',pre)
-    phase2_run(Namespace(report=report, root=knowledge_root, source_root=job/'sources',config=config, db=db, output=output,mode=mode,threshold=threshold,upper_threshold=upper_threshold,fixture=False), emit_summary=False)
+    phase2_run(Namespace(report=report, root=knowledge_root, source_root=job/'sources',config=config, db=db, output=output,mode=mode,threshold=threshold,upper_threshold=upper_threshold,fixture=False,exploratory=exploratory,preflight_report=pre), emit_summary=False)
     result=read_json(output);verify_export(result)
     ensure_exports(d)
     return d
+
+def generate(job, knowledge_root, config, mode='all', threshold=None, upper_threshold=None, *, exploratory=False, resume=False, trial="trial-001", readiness_output=None):
+    from .simple_frontend import generation_lock
+    with generation_lock():
+        return _generate_unlocked(job,knowledge_root,config,mode,threshold,upper_threshold,
+            exploratory=exploratory,resume=resume,trial=trial,readiness_output=readiness_output)

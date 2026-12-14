@@ -114,13 +114,13 @@ def materialize_selection(job, mode, threshold, upper_threshold, *, _builder=Non
     path=job/'phase1_export.json'
     if manifest.get('metadata_stage')!=PREVIEW:return path
     s=build_selection(read_bytes(path,MAX_BYTES),mode=mode,threshold=threshold,upper_threshold=upper_threshold)
-    # Do not spend semantic analysis time on source rows already blocked by
-    # compiler warnings or unknown CCN. Keep all original rows in final report.
-    rows=[r['phase1_function'] for r in s['rows'] if r['selection']=='selected' and
-          r['ccn'] is not None and 'ANALYSIS_REVIEW_REQUIRED' not in r['reasons'] and
-          'CONFIGURATION_SNAPSHOT_REVIEW_REQUIRED' not in r['reasons']]
-    require(bool(rows),'no selected functions have reliable complexity/configuration; provide complete headers and authentic build flags')
-    return materialize(job,targets_for(rows),_builder=_builder)
+    # Enrich every identifiable selected function, including warning-marked
+    # functions. A warning cannot establish that metadata will be unavailable.
+    # Do not invent an identity for malformed rows; retain them for diagnostics.
+    rows=[r['phase1_function'] for r in s['rows'] if r['selection']=='selected'
+          and all(isinstance(r['phase1_function'].get(k),str) and r['phase1_function'][k].strip()
+                  for k in ('file','language','signature'))]
+    return materialize(job,targets_for(rows),_builder=_builder) if rows else path
 
 
 def inspect_function(job, row_index, *, _builder=None):
@@ -140,10 +140,10 @@ def preview_readiness(report, mode, threshold=None, upper_threshold=None):
     for row in sel['rows']:
         if row['selection']!='selected':continue
         f=row['phase1_function'];reasons=list(row['reasons'])
-        hard=[r for r in reasons if r in ('CCN_UNKNOWN','FUNCTION_ID_MISSING','UNSUPPORTED_FUNCTION_ORIGIN_OR_LANGUAGE','MISSING_FILE','MISSING_SIGNATURE','MISSING_CONFIGURATION','ANALYSIS_REVIEW_REQUIRED','CONFIGURATION_METADATA_INVALID','CONFIGURATION_SNAPSHOT_REVIEW_REQUIRED')]
+        hard=[r for r in reasons if r in ('CCN_UNKNOWN','FUNCTION_ID_MISSING','UNSUPPORTED_FUNCTION_ORIGIN_OR_LANGUAGE','MISSING_FILE','MISSING_SIGNATURE','MISSING_CONFIGURATION','CONFIGURATION_METADATA_INVALID','CONFIGURATION_SNAPSHOT_REVIEW_REQUIRED')]
         state='SOURCE_FACTS_READY_FOR_PREFLIGHT' if not reasons else 'BLOCKED'
         if deferred and not hard:state='SEMANTIC_ENRICHMENT_REQUIRED'
         items.append({'function':f.get('function'), 'file':f.get('file'),'ccn':row['ccn'],'state':state,
-                      'reasons':hard if state=='SEMANTIC_ENRICHMENT_REQUIRED' else reasons,
+                      'reasons':[r for r in reasons if r=='ANALYSIS_REVIEW_REQUIRED'] if state=='SEMANTIC_ENRICHMENT_REQUIRED' else reasons,
                       'warnings':f.get('warnings',[])})
     return {'rows':items,'counts':dict(Counter(r['state'] for r in items))}

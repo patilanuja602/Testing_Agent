@@ -21,7 +21,7 @@ def main(argv=None):
     a=sub.add_parser('inspect-function');pa(a,'job');a.add_argument('--row',type=int,required=True);pa(a,'--output',required=True)
     a=sub.add_parser('materialize');pa(a,'job');selection(a)
     a=sub.add_parser('select');pa(a,'job');selection(a);pa(a,'--output')
-    a=sub.add_parser('preflight');pa(a,'job');selection(a);knowledge(a);pa(a,'--output')
+    a=sub.add_parser('preflight');pa(a,'job');selection(a);knowledge(a);a.add_argument('--exploratory',action='store_true');pa(a,'--output')
     a=sub.add_parser('generate');pa(a,'job');selection(a);knowledge(a);a.add_argument('--exploratory',action='store_true');a.add_argument('--resume',action='store_true');a.add_argument('--trial',default='trial-001');pa(a,'--readiness-output')
     a=sub.add_parser('init-knowledge');pa(a,'root');a.add_argument('--project',required=True)
     a=sub.add_parser('draft-document');pa(a,'root');pa(a,'source');a.add_argument('--document-id',required=True);a.add_argument('--authorization',required=True);a.add_argument('--remediation',default='')
@@ -32,7 +32,7 @@ def main(argv=None):
     a=sub.add_parser('configure-embedding');pa(a,'--config',required=True);pa(a,'--output',required=True);pa(a,'--model-dir',required=True);a.add_argument('--device',choices=['cpu','cuda'],default='cpu');a.add_argument('--cutoff',type=float,default=0.0);pa(a,'--cache')
     a=sub.add_parser('probe-model');pa(a,'--config',required=True);pa(a,'--output')
     a=sub.add_parser('serve');pa(a,'--config',required=True);pa(a,'--binary',required=True);a.add_argument('--gpu-layers',type=int,default=0);a.add_argument('--threads',type=int,default=4)
-    a=sub.add_parser('prepare-pilot');pa(a,'--runs',default=ROOT/'runs');a.add_argument('--authorization',required=True)
+    a=sub.add_parser('prepare-pilot');pa(a,'--runs',default=ROOT/'runs');a.add_argument('--authorization',required=True);a.add_argument('--report-threshold',type=int,default=3)
     a=sub.add_parser('doctor');a.add_argument('--require-runtime',action='store_true')
     args=p.parse_args(argv)
     try:
@@ -50,7 +50,7 @@ def main(argv=None):
             from .progressive import materialize_selection
             r={'report':str(materialize_selection(args.job,args.mode,args.threshold,args.upper_threshold))}
         elif c=='select':r=workflow.select(args.job,args.mode,args.threshold,args.upper_threshold)
-        elif c=='preflight':r=workflow.preflight(args.job,args.knowledge,args.config,args.mode,args.threshold,args.upper_threshold)
+        elif c=='preflight':r=workflow.preflight(args.job,args.knowledge,args.config,args.mode,args.threshold,args.upper_threshold,exploratory=args.exploratory)
         elif c=='generate':r={'result_directory':str(workflow.generate(args.job,args.knowledge,args.config,args.mode,args.threshold,args.upper_threshold,exploratory=args.exploratory,resume=args.resume,trial=args.trial,readiness_output=args.readiness_output))}
         elif c=='init-knowledge':
             from .knowledge_admin import initialize
@@ -81,7 +81,7 @@ def main(argv=None):
             return serve(args.config,args.binary,args.gpu_layers,args.threads)
         elif c=='prepare-pilot':
             from .pilot import prepare
-            r=prepare(args.runs,args.authorization)
+            r=prepare(args.runs,args.authorization,args.report_threshold)
         elif c=='doctor':
             from .doctor import doctor
             r=doctor();print(json.dumps(r,indent=2));return 2 if args.require_runtime and not r['core_ready'] else 0

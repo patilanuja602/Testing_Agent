@@ -1,11 +1,18 @@
 """Strict structured output contracts. No model-generated verification flags accepted."""
 from .common import *
+from copy import deepcopy
 BASES = {"EXPLICIT","LOGICAL_INVARIANT","INDUSTRY_EXPECTATION","ASSUMPTION"}
 ORACLES = {"SPECIFIED","DERIVED","CHARACTERIZATION","ASSUMPTION","UNKNOWN"}
 OBSERVATIONS = {"return","out_parameter","state","dependency_call","error","no_return"}
 
 # Restricted shape for llama.cpp grammar; Python validator below is authoritative.
-VALUE_SCHEMA = {"type":"object","properties":{"kind":{"enum":["int","bool","float","null","bytes","text","object_ref","symbol","unknown"]},"value":{}},"required":["kind","value"],"additionalProperties":False}
+VALUE_SCHEMA = {"oneOf":[
+    {"type":"object","properties":{"kind":{"const":"int"},"value":{"type":"integer"}},"required":["kind","value"],"additionalProperties":False},
+    {"type":"object","properties":{"kind":{"const":"bool"},"value":{"type":"boolean"}},"required":["kind","value"],"additionalProperties":False},
+    {"type":"object","properties":{"kind":{"enum":["float","text","object_ref","symbol"]},"value":{"type":"string"}},"required":["kind","value"],"additionalProperties":False},
+    {"type":"object","properties":{"kind":{"enum":["null","unknown"]},"value":{"type":"null"}},"required":["kind","value"],"additionalProperties":False},
+    {"type":"object","properties":{"kind":{"const":"bytes"},"value":{"type":"array","items":{"type":"integer"}}},"required":["kind","value"],"additionalProperties":False}
+]}
 ARG_SCHEMA = {"type":"object","properties":{"index":{"type":"integer"},"value":VALUE_SCHEMA},"required":["index","value"],"additionalProperties":False}
 SETUP_SCHEMA = {"type":"object","properties":{"target":{"type":"string"},"value":VALUE_SCHEMA},"required":["target","value"],"additionalProperties":False}
 CALL_SCHEMA = {"type":"object","properties":{"arguments":{"type":"array","items":ARG_SCHEMA}},"required":["arguments"],"additionalProperties":False}
@@ -13,6 +20,42 @@ OBS_SCHEMA = {"type":"object","properties":{"step":{"type":"integer"},"kind":{"e
 CASE_SCHEMA = {"type":"object","properties":{"title":{"type":"string"},"scenario_basis":{"enum":sorted(BASES)},"oracle_class":{"enum":sorted(ORACLES)},"target_ids":{"type":"array","items":{"type":"string"}},"evidence_ids":{"type":"array","items":{"type":"string"}},"setup":{"type":"array","items":SETUP_SCHEMA},"calls":{"type":"array","items":CALL_SCHEMA},"expected":{"type":"array","items":OBS_SCHEMA},"questions":{"type":"array","items":{"type":"string"}}},"required":["title","scenario_basis","oracle_class","target_ids","evidence_ids","setup","calls","expected","questions"],"additionalProperties":False}
 DISPOSITION_SCHEMA={"type":"object","properties":{"target_id":{"type":"string"},"status":{"enum":["NOT_APPLICABLE_PROPOSED","UNREACHABLE_PROPOSED","INSUFFICIENT_EVIDENCE"]},"reason":{"type":"string"},"evidence_ids":{"type":"array","items":{"type":"string"}}},"required":["target_id","status","reason","evidence_ids"],"additionalProperties":False}
 RESPONSE_SCHEMA = {"type":"object","properties":{"cases":{"type":"array","items":CASE_SCHEMA},"unresolved":{"type":"array","items":{"type":"string"}},"target_dispositions":{"type":"array","items":DISPOSITION_SCHEMA}},"required":["cases","unresolved"],"additionalProperties":False}
+
+
+def response_schema(max_cases=6):
+    """Bind the decoder grammar to the same per-request case limit as validation."""
+    cap=integer(max_cases,"maximum cases",1,20)
+    schema=deepcopy(RESPONSE_SCHEMA)
+    schema["properties"]["cases"]["maxItems"]=cap
+    return schema
+
+
+def scoped_response_schema(base, messages):
+    """Constrain generated IDs to the supplied batch/evidence, not model guesses.
+    Probe requests without a Phase 2 payload keep their original schema.
+    Python validation and the independent oracle remain authoritative.
+    """
+    if len(messages)!=2 or messages[1].get("role")!="user":
+        return base
+    try:
+        payload=loads(messages[1]["content"])
+    except (KeyError,TypeError,ContractError):
+        return base
+    if not isinstance(payload,dict) or "prompt_version" not in payload:
+        return base
+    targets=strings(payload["current_batch_target_ids"],"batch target IDs",10000)
+    evidence=strings(payload["permitted_evidence_ids"],"permitted evidence IDs",10000)
+    require(bool(targets) and bool(evidence),"generation schema needs scoped target and evidence IDs")
+    scoped=deepcopy(base)
+    props=scoped["properties"]
+    fields=props["cases"]["items"]["properties"]
+    fields["target_ids"].update(items={"enum":targets},minItems=1,maxItems=len(targets))
+    fields["evidence_ids"].update(items={"enum":evidence},minItems=1,maxItems=len(evidence))
+    dispositions=props["target_dispositions"]
+    dispositions["maxItems"]=len(targets)
+    dispositions["items"]["properties"]["target_id"]={"enum":targets}
+    dispositions["items"]["properties"]["evidence_ids"].update(items={"enum":evidence},maxItems=len(evidence))
+    return scoped
 
 
 def value_check(v):
@@ -82,7 +125,8 @@ def validate_response(raw, ctx, targets, hits, max_cases=6):
                 require(e["kind"] in OBSERVATIONS,"invalid observation kind"); string(e["target"],"observation target",300); value_check(e["value"])
                 key=(e["step"],e["kind"],e["target"]); require(key not in observed,"duplicate expected observation"); observed.add(key)
                 if e["kind"]=="return":
-                    require(e["target"]=="return" and ctx["function"]["return_type_info"].get("canonical_type")!="void","invalid return observation")
+                    require(ctx["function"]["return_type_info"].get("canonical_type")!="void","return observation invalid for void function")
+                    require(e["target"]=="return",'return observation must use target="return"; place coverage target IDs in case.target_ids')
                     typed_compatibility(e["value"],ctx["function"]["return_type_info"])
                 if e["kind"]=="out_parameter":
                     require(e["target"].startswith("param:") and e["target"][6:].isdigit(),"out_parameter target must be param:<index>")

@@ -23,6 +23,10 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
     try: ctx=function_context(row,export_hash,coverage_criteria)
     except ContractError as exc: return {**base,"status":"SOURCE_REVIEW_REQUIRED","reasons":base["reasons"]+[str(exc)]}
     f=ctx["function"]; targets=list(ctx["obligations"]); base["source_snapshot"]=ctx
+    warning_review="ANALYSIS_REVIEW_REQUIRED" in row["reasons"]
+    if warning_review:
+        base["source_readiness"]="PROVISIONAL_COMPILER_WARNING"
+        base["unresolved"].append({"reason":"COMPILER_WARNING_REVIEW_REQUIRED","warnings":f.get("warnings",[])})
     mandatory=[c for c in retriever.chunks if c.category=="PROJECT_REQUIREMENT" and applicable(c,f,project)]
     for c in mandatory:
         targets.append({"id":"requirement:"+c.evidence_id,"description":"Evaluate applicable approved requirement: "+c.section,"required_evidence_id":c.evidence_id})
@@ -49,11 +53,11 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
         # Prefer behavioral requirements over methodology when fitting context.
         hits=sorted(hits,key=lambda h: (h["evidence"]["evidence_id"] not in required,h["evidence"]["category"]!="PROJECT_REQUIREMENT"))
         for a in range(attempts):
-            record={}; sent=list(hits); messages=make_messages(ctx,batch,sent,feedback,max_cases)
+            record={}; sent=list(hits); messages=make_messages(ctx,batch,sent,feedback,max_cases,oracles=oracles)
             try:
                 prompt_tokens=model.count(messages)
                 while prompt_tokens>max_prompt and sent and sent[-1]["evidence"]["evidence_id"] not in required:
-                    sent.pop(); messages=make_messages(ctx,batch,sent,feedback,max_cases)
+                    sent.pop(); messages=make_messages(ctx,batch,sent,feedback,max_cases,oracles=oracles)
                     prompt_tokens=model.count(messages)
                 if prompt_tokens>max_prompt:
                     # A large set of intent targets may fit as two smaller prompts.
@@ -96,7 +100,12 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
                                 prev=candidates.get(corrected["case_id"])
                                 if prev is None: candidates[corrected["case_id"]]=corrected
                                 else: prev.setdefault("additional_checked_proposals",[]).append({"case":fixed,"attempt_ref":[i,a],"evidence_packet":sent,"expectation_check":corrected_verdict})
-                    if verdict["status"]!="EXPECTATION_VERIFIED" and not c.get("superseded_by"):
+                    if verdict["status"]=="CLASSIFICATION_MISMATCH":
+                        allowed=", ".join(verdict.get("oracle_classes",[]))
+                        feedback.append(f"{case['title']}: CLASSIFICATION_MISMATCH (got {case['oracle_class']}; permitted oracle_class: {allowed}).")
+                    elif verdict["status"]=="UNVERIFIED" and case["oracle_class"]=="CHARACTERIZATION":
+                        pass
+                    elif verdict["status"]!="EXPECTATION_VERIFIED" and not c.get("superseded_by"):
                         feedback.append(f"{case['title']}: {verdict['status']}. Review evidence; do not invent an expectation.")
                     old=candidates.get(c["case_id"])
                     if old is None or (old["expectation_check"]["status"]!="EXPECTATION_VERIFIED" and verdict["status"]=="EXPECTATION_VERIFIED"):
@@ -142,6 +151,10 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
             for c in group:
                 c["conflicting_candidate_ids"]=[g["case_id"] for g in group if g is not c]
                 c["semantic_review"]="CONFLICT_REVIEW_REQUIRED"
+    if warning_review:
+        for candidate in cases:
+            if candidate.get("semantic_review")!="CONFLICT_REVIEW_REQUIRED":
+                candidate["semantic_review"]="SOURCE_ANALYSIS_WARNING_REVIEW_REQUIRED"
     base["cases"]=cases; base["intent_targets"]=targets; base["proposed_target_dispositions"]=[d for a in base["attempts"] for d in a.get("target_dispositions",[])]
     for attempt in base["attempts"]:
         if attempt.get("unresolved"):

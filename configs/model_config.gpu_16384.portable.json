@@ -18,11 +18,5 @@
     "timeout": 600,
     "seed": 42,
     "operator_attestation": "PORTABLE_TEMPLATE_CUDA_GPU_CTX16384: run scripts/setup_portable.sh on destination host to bind absolute path"
-  },
-  "portable_runtime_defaults": {
-    "execution_mode": "cuda_gpu",
-    "recommended_gpu_layers": 35,
-    "host": "127.0.0.1",
-    "port": 8080
   }
 }
