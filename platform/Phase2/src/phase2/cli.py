@@ -11,7 +11,7 @@ from .oracles import OracleRegistry
 from .model import LocalLlama,FixtureModel
 from .store import Store
 from .pipeline import run_selection
-from .benchmark import retrieval_metrics,case_metrics
+from .benchmark import retrieval_metrics,case_metrics,generation_audit
 from .review import review_package
 from .source_verify import verify_selection
 from .output import review_template, export_matrix
@@ -130,7 +130,10 @@ def main(argv=None):
         elif args.cmd=="audit-allowlist": write_new(args.output,audit_allowlist(args.csv,args.root))
         elif args.cmd=="benchmark-retrieval":
             cfg=load_config(args.config); retriever,_=retrieval(args.root,cfg,args.project); write_new(args.output,retrieval_metrics(retriever,read_json(args.gold),args.project,cfg["retrieval_mode"],args.k))
-        elif args.cmd=="benchmark-cases": write_new(args.output,case_metrics(read_json(args.run),read_json(args.gold)))
+        elif args.cmd=="benchmark-cases":
+            run,gold=read_json(args.run),read_json(args.gold)
+            report=case_metrics(run,gold);report["generation_audit"]=generation_audit(run,gold)
+            write_new(args.output,report)
         elif args.cmd=="review-handoff": write_new(args.output,review_package(read_json(args.run),read_json(args.review)))
         elif args.cmd=="prepare-review": write_new(args.output,review_template(read_json(args.run)))
         elif args.cmd=="export-cases": export_matrix(read_json(args.run),args.output)

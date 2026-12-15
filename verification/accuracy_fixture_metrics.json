@@ -1,0 +1,91 @@
+{
+  "raw_model": {
+    "proposals_on_gold_functions": 4,
+    "matched": 4,
+    "correct_matches": 3,
+    "malformed": 0,
+    "unmatched": 0,
+    "matched_expectation_accuracy": 0.75,
+    "gold_recall": 1.0
+  },
+  "final_active_candidates": {
+    "gold_function_count": 1,
+    "complete_on_gold_functions": 1,
+    "function_success_on_gold": 1.0,
+    "required_gold_cases": 3,
+    "correct_gold_cases": 3,
+    "gold_recall": 1.0,
+    "all_proposals_on_gold_functions": 3,
+    "matched_proposals": 3,
+    "wrong_matched_expectations": 0,
+    "matched_expectation_accuracy": 1.0,
+    "unmatched_proposals": 0,
+    "oracle_checked_subset": {
+      "proposals": 3,
+      "matched": 3,
+      "wrong": 0,
+      "gold_recall": 1.0,
+      "matched_expectation_accuracy": 1.0,
+      "function_success_on_gold": 1.0,
+      "unmatched": 0
+    },
+    "selected_functions_without_gold": [],
+    "rows": [
+      {
+        "function_id": "bounded_add.c|C|bounded_add(int, int)",
+        "required_gold_cases": 3,
+        "gold_cases_matched": 3,
+        "wrong_matched_expectations": 0,
+        "proposals": 3,
+        "complete_on_gold": true
+      }
+    ],
+    "limitation": "Exact finite gold only; not execution, coverage or semantic equivalence."
+  },
+  "historical_all_proposals": {
+    "gold_function_count": 1,
+    "complete_on_gold_functions": 0,
+    "function_success_on_gold": 0.0,
+    "required_gold_cases": 3,
+    "correct_gold_cases": 3,
+    "gold_recall": 1.0,
+    "all_proposals_on_gold_functions": 4,
+    "matched_proposals": 4,
+    "wrong_matched_expectations": 1,
+    "matched_expectation_accuracy": 0.75,
+    "unmatched_proposals": 0,
+    "oracle_checked_subset": {
+      "proposals": 3,
+      "matched": 3,
+      "wrong": 0,
+      "gold_recall": 1.0,
+      "matched_expectation_accuracy": 1.0,
+      "function_success_on_gold": 1.0,
+      "unmatched": 0
+    },
+    "selected_functions_without_gold": [],
+    "rows": [
+      {
+        "function_id": "bounded_add.c|C|bounded_add(int, int)",
+        "required_gold_cases": 3,
+        "gold_cases_matched": 3,
+        "wrong_matched_expectations": 1,
+        "proposals": 4,
+        "complete_on_gold": false
+      }
+    ],
+    "limitation": "Exact finite gold only; not execution, coverage or semantic equivalence."
+  },
+  "inference": {
+    "requests": 2,
+    "complete_responses": 2,
+    "failed_responses": 0,
+    "timed_requests": 2,
+    "total_inference_seconds": 7.9e-05,
+    "usage_records": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "limitation": "Raw exact gold matching is not semantic validity; corrected candidates are not original model accuracy. Fixture responses never measure a real model. No execution coverage.",
+  "evaluation_type": "SYNTHETIC_PREWRITTEN_RESPONSES_NOT_QWEN"
+}

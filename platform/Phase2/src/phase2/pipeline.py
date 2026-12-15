@@ -5,6 +5,7 @@ from .context import function_context, make_messages, PROMPT_VERSION
 from .knowledge import function_query, applicable
 from .contracts import validate_response, stimulus
 from copy import deepcopy
+from time import perf_counter
 from . import __version__
 from .model import InferenceTimeout
 
@@ -53,7 +54,7 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
         # Prefer behavioral requirements over methodology when fitting context.
         hits=sorted(hits,key=lambda h: (h["evidence"]["evidence_id"] not in required,h["evidence"]["category"]!="PROJECT_REQUIREMENT"))
         for a in range(attempts):
-            record={}; sent=list(hits); messages=make_messages(ctx,batch,sent,feedback,max_cases,oracles=oracles)
+            record={}; started=perf_counter(); sent=list(hits); messages=make_messages(ctx,batch,sent,feedback,max_cases,oracles=oracles)
             try:
                 prompt_tokens=model.count(messages)
                 while prompt_tokens>max_prompt and sent and sent[-1]["evidence"]["evidence_id"] not in required:
@@ -76,7 +77,10 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
                 ids=[h["evidence"]["evidence_id"] for h in sent]
                 record={"batch":i,"attempt":a,"prompt_sha256":identity(messages),"retrieved_ids":retrieved_ids,"supplied_ids":ids,"omitted_ids":[x for x in retrieved_ids if x not in ids],"target_ids":[t["id"] for t in batch],"prompt_tokens":prompt_tokens}
                 if store: store.event("GENERATION_STARTED",{"row_index":row["row_index"],**record})
-                response=model.generate(messages); record["response"]=response
+                inference_started=perf_counter()
+                try: response=model.generate(messages)
+                finally: record["inference_seconds"]=round(perf_counter()-inference_started,6)
+                record["response"]=response
                 if response["finish_reason"]!="stop": raise ContractError("generation incomplete or truncated")
                 raw=loads(response["text"]); parsed, errors, questions=validate_response(raw,ctx,batch,sent,max_cases)
                 feedback=[e["error"] for e in errors]; record["schema_errors"]=errors; record["unresolved"]=questions; record["target_dispositions"]=raw.get("target_dispositions",[])
@@ -116,9 +120,14 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
                         # Unique stimulus remains one case; target intent is not measured coverage.
                         old.setdefault("additional_checked_proposals",[]).append({"case":case,"attempt_ref":[i,a],"evidence_packet":sent,"expectation_check":verdict})
                     # No union of model-claimed target coverage across distinct generations.
+                record["attempt_seconds"]=round(perf_counter()-started,6)
                 base["attempts"].append(record)
                 if store: store.event("GENERATION_FINISHED",{"row_index":row["row_index"],"batch":i,"attempt":a,"response_sha256":identity(response),"schema_errors":len(errors)})
-                planned={t for c in parsed for t in c["case"]["target_ids"]}
+                # Retries complement earlier valid proposals; do not forget them.
+                planned={t for c in candidates.values() if not c.get("superseded_by")
+                         for p in [c]+c.get("additional_checked_proposals",[])
+                         if p["expectation_check"]["status"] in {"EXPECTATION_VERIFIED","UNVERIFIED","REVIEW_REQUIRED"}
+                         for t in p["case"]["target_ids"]}
                 missing=[t["id"] for t in batch if t["id"] not in planned and t["id"] not in {d["target_id"] for d in record["target_dispositions"]}]
                 if missing: feedback.append("Unaddressed intent targets: "+", ".join(missing))
                 for t in batch:
@@ -133,7 +142,7 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
                 if not feedback and not questions: break
                 feedback=(feedback+questions)[:20]
             except ContractError as exc:
-                base["attempts"].append({"batch":i,"attempt":a,"error":str(exc),"partial_record":record})
+                base["attempts"].append({"batch":i,"attempt":a,"error":str(exc),"partial_record":record,"attempt_seconds":round(perf_counter()-started,6)})
                 if store: store.event("GENERATION_FAILED",{"row_index":row["row_index"],"batch":i,"attempt":a,"reason":str(exc)})
                 if isinstance(exc, InferenceTimeout):
                     # A timed-out request may still occupy the server. Do not
@@ -145,7 +154,8 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
                 feedback=[str(exc)]
     # Multiple expectations for identical stimulus are visible and never silently accepted.
     cases=list(candidates.values()); grouped={}
-    for c in cases: grouped.setdefault(identity(stimulus(c["case"])),[]).append(c)
+    for c in cases:
+        if not c.get("superseded_by"): grouped.setdefault(identity(stimulus(c["case"])),[]).append(c)
     for group in grouped.values():
         if len({identity(c["case"]["expected"]) for c in group})>1:
             for c in group:
@@ -159,7 +169,7 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
     for attempt in base["attempts"]:
         if attempt.get("unresolved"):
             base["unresolved"].append({"batch":attempt["batch"],"reason":"MODEL_REPORTED_QUESTIONS","questions":attempt["unresolved"]})
-    planned={t for c in cases for p in [c]+c.get("additional_checked_proposals",[]) for t in p["case"]["target_ids"]}
+    planned={t for c in cases if not c.get("superseded_by") for p in [c]+c.get("additional_checked_proposals",[]) for t in p["case"]["target_ids"]}
     base["target_accounting"]={"planned_only":sorted(planned),"not_planned":sorted({t["id"] for t in targets}-planned)}
     if coverage_criteria is not None:
         # Count distinct proposed stimuli only; neither outcome nor independent
@@ -171,7 +181,7 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
                     for p in [c]+c.get('additional_checked_proposals',[]) if t['id'] in p['case']['target_ids']}
             mcdc[t['id']] = {'distinct_proposed_stimuli':len(seen),'status':'PAIR_REVIEW_REQUIRED' if len(seen)>=2 else 'PAIR_MISSING_OR_INCOMPLETE'}
         base['coverage_design']={'criteria':ctx['coverage_criteria'],'measurement':'NOT_MEASURED_PHASE3','mcdc_pair_candidates':mcdc}
-    base["recommended_case_ids"]=[c["case_id"] for c in cases if c["expectation_check"]["status"]=="EXPECTATION_VERIFIED"]
+    base["recommended_case_ids"]=[c["case_id"] for c in cases if c["expectation_check"]["status"]=="EXPECTATION_VERIFIED" and not c.get("superseded_by") and c.get("semantic_review")=="PENDING"]
     base["expectation_verified_count"]=sum(c["expectation_check"]["status"]=="EXPECTATION_VERIFIED" for c in cases)
     base["status"]="CANDIDATES_REVIEW_REQUIRED" if cases else "NO_VALID_CANDIDATES"
     return base

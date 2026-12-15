@@ -59,3 +59,63 @@ def case_metrics(run,gold):
         success=len(hit)==len(expected) and bad==0;complete+=success
         rows.append({"function_id":fid,"required_gold_cases":len(expected),"gold_cases_matched":len(hit),"wrong_matched_expectations":bad,"proposals":len(candidates),"complete_on_gold":success})
     return {"gold_function_count":len(seen),"complete_on_gold_functions":complete,"function_success_on_gold":complete/len(seen),"required_gold_cases":total,"correct_gold_cases":correct,"gold_recall":correct/total,"all_proposals_on_gold_functions":proposed,"matched_proposals":matched_proposals,"wrong_matched_expectations":wrong,"matched_expectation_accuracy":(matched_proposals-wrong)/matched_proposals if matched_proposals else None,"unmatched_proposals":proposed-matched_proposals,"oracle_checked_subset":{"proposals":rec_total,"matched":rec_matched,"wrong":rec_wrong,"gold_recall":rec_correct/total,"matched_expectation_accuracy":(rec_matched-rec_wrong)/rec_matched if rec_matched else None,"function_success_on_gold":rec_complete/len(seen),"unmatched":rec_total-rec_matched},"selected_functions_without_gold":sorted(set(results)-seen),"rows":rows,"limitation":"Exact finite gold only; not execution, coverage or semantic equivalence."}
+
+
+def generation_audit(run, gold):
+    """Separate original model predictions, final candidates and reviewed-oracle subset.
+
+    Raw metrics use exact stimulus matches from complete responses (including failed
+    validation attempts); malformed and unmatched proposals are reported separately.
+    These finite gold metrics cannot establish industrial correctness or coverage.
+    """
+    historical=case_metrics(run,gold)
+    active={**run,"results":[{**r,"cases":[c for c in r.get("cases",[]) if not c.get("superseded_by")]} for r in run["results"]]}
+    final=case_metrics(active,gold)
+    gold_map={r["function_id"]:{identity(stimulus(c)):identity(c["expected"]) for c in r["cases"]} for r in gold["functions"]}
+    raw_total=raw_matched=raw_correct=malformed=complete_responses=failed_responses=0
+    seen_correct=set(); requests=prompt_tokens=completion_tokens=timed_requests=0; seconds=0.0
+    usage_records=0
+    for row in run["results"]:
+        if row.get("selection")!="selected":continue
+        for attempt in row.get("attempts",[]):
+            rec=attempt.get("partial_record",attempt)
+            response=rec.get("response")
+            if "inference_seconds" in rec:
+                timed_requests+=1;seconds+=rec["inference_seconds"]
+            if response is None:
+                if "inference_seconds" in rec:requests+=1;failed_responses+=1
+                continue
+            requests+=1
+            usage=response.get("usage",{})
+            if isinstance(usage,dict) and type(usage.get("prompt_tokens")) is int and type(usage.get("completion_tokens")) is int:
+                usage_records+=1;prompt_tokens+=usage["prompt_tokens"];completion_tokens+=usage["completion_tokens"]
+            if response.get("finish_reason")!="stop":
+                failed_responses+=1;continue
+            try:
+                data=loads(response["text"])
+                require(isinstance(data,dict) and isinstance(data.get("cases"),list),"invalid cases")
+            except (ContractError,KeyError,TypeError):
+                failed_responses+=1;continue
+            complete_responses+=1
+            fid=row["function_id"]
+            if fid not in gold_map:continue
+            for case in data["cases"]:
+                raw_total+=1
+                try:
+                    require(isinstance(case,dict) and all(isinstance(case.get(k),list) for k in ("setup","calls","expected")),"invalid case")
+                    key=identity(stimulus(case)); value=identity(case["expected"])
+                except (ContractError,KeyError,TypeError,ValueError):
+                    malformed+=1;continue
+                if key not in gold_map[fid]:continue
+                raw_matched+=1
+                if value==gold_map[fid][key]:raw_correct+=1;seen_correct.add((fid,key))
+    total=historical["required_gold_cases"]
+    return {"raw_model":{"proposals_on_gold_functions":raw_total,"matched":raw_matched,"correct_matches":raw_correct,
+                        "malformed":malformed,"unmatched":raw_total-malformed-raw_matched,
+                        "matched_expectation_accuracy":raw_correct/raw_matched if raw_matched else None,
+                        "gold_recall":len(seen_correct)/total},
+            "final_active_candidates":final,"historical_all_proposals":historical,
+            "inference":{"requests":requests,"complete_responses":complete_responses,"failed_responses":failed_responses,
+                         "timed_requests":timed_requests,"total_inference_seconds":round(seconds,6),
+                         "usage_records":usage_records,"prompt_tokens":prompt_tokens,"completion_tokens":completion_tokens},
+            "limitation":"Raw exact gold matching is not semantic validity; corrected candidates are not original model accuracy. Fixture responses never measure a real model. No execution coverage."}

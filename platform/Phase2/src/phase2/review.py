@@ -22,6 +22,7 @@ def review_package(run, review):
         targets=strings(d["verified_target_ids"],"reviewed targets")
         require(set(targets)<={t for p in [c]+c.get("additional_checked_proposals",[]) for t in p["case"]["target_ids"]},"reviewed target was not proposed")
         if d["decision"]=="APPROVE":
+            require(not c.get("superseded_by"),"cannot release superseded prediction")
             require(not r.get("reasons"),"cannot release a function with unresolved source review reasons")
             require(c["expectation_check"]["status"]=="EXPECTATION_VERIFIED","cannot release unverified expectation")
             require(r.get("source_verification",{}).get("status")=="FILE_AND_BODY_BYTES_VERIFIED","cannot release without verified source bytes")

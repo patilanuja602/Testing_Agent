@@ -117,6 +117,7 @@ def validate_response(raw, ctx, targets, hits, max_cases=6):
                 for j,a in enumerate(args):
                     obj_keys(a,{"index","value"}); require(type(a["index"]) is int and a["index"]==j,"argument index mismatch"); value_check(a["value"])
                     typed_compatibility(a["value"],params[j])
+                    require(a["value"]["kind"]!="unknown","unknown argument is not a concrete test stimulus; report an unresolved question instead")
             require(isinstance(c["expected"],list) and len(c["expected"])<=64,"invalid expected outcomes")
             if c["oracle_class"] in {"SPECIFIED","DERIVED"}: require(bool(c["expected"]),"claimed oracle without expectation")
             observed=set()
@@ -131,6 +132,7 @@ def validate_response(raw, ctx, targets, hits, max_cases=6):
                 if e["kind"]=="out_parameter":
                     require(e["target"].startswith("param:") and e["target"][6:].isdigit(),"out_parameter target must be param:<index>")
                     idx=int(e["target"][6:]); require(idx<len(params) and (params[idx].get("is_pointer") or params[idx].get("is_lvalue_reference") or params[idx].get("is_array")) and not params[idx].get("pointee_const"),"not a writable output parameter")
+                    require(c["calls"][e["step"]]["arguments"][idx]["value"]["kind"]!="null","cannot observe an output object through a null argument")
             # ID independent of title/evidence/target labels: duplicate stimulus and expectation are not extra tests.
             case_id="case:"+identity([ctx["function_snapshot_sha256"],c["setup"],c["calls"],c["expected"]])
             out.append({"case_id":case_id,"case":c})
