@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from .common import *
 from . import __version__
-from .phase1_ingestion import build_selection, MAX_BYTES
+from .phase1_ingestion import build_selection, filter_selection_by_function_ids, MAX_BYTES
 from .knowledge import load_corpus, Retriever
 from .oracles import OracleRegistry
 from .model import LocalLlama,FixtureModel
@@ -54,6 +54,7 @@ def run(args, *, emit_summary=True):
     cfg=load_config(args.config); root=args.root.resolve(strict=True)
     exploratory=getattr(args,"exploratory",False)
     sel=build_selection(read_bytes(args.report,MAX_BYTES),mode=args.mode,threshold=args.threshold,upper_threshold=getattr(args,"upper_threshold",None),allow_warning_candidates=exploratory)
+    sel=filter_selection_by_function_ids(sel,getattr(args,"function_id",None))
     retriever,manifest=retrieval(root,cfg,sel["project_name"])
     oracle_manifest=read_json(confined(root,cfg["oracle_manifest"])); oracles=OracleRegistry(oracle_manifest,sel["project_name"],retriever.chunks)
     source_verification=None
@@ -86,7 +87,7 @@ def run(args, *, emit_summary=True):
     if args.fixture: require(not args.db.exists(),"fixture runs require a new database")
     with Store(args.db,snap) as store:
         save_blocked(store,blocked)
-        result=run_selection(sel,retriever,model,oracles,store,mode=cfg["retrieval_mode"],top_k=cfg["top_k"],batch_size=cfg["batch_size"],attempts=cfg["attempts"],max_cases=cfg["max_cases"],source_verification=source_verification,coverage_criteria=cfg.get("coverage_criteria"))
+        result=run_selection(sel,retriever,model,oracles,store,mode=cfg["retrieval_mode"],top_k=cfg["top_k"],batch_size=cfg["batch_size"],attempts=cfg["attempts"],max_cases=cfg["max_cases"],source_verification=source_verification,coverage_criteria=cfg.get("coverage_criteria"),multi_tick_manifest=getattr(args,"multi_tick_manifest",None))
     write_new(args.output,result)
     counts={}
     for r in result["results"]: counts[r["status"]]=counts.get(r["status"],0)+1
@@ -97,7 +98,7 @@ def main(argv=None):
     p=argparse.ArgumentParser(prog="phase2",description=__doc__); sub=p.add_subparsers(dest="cmd",required=True)
     def path(parser,name,**kw): parser.add_argument(name,type=Path,**kw)
     s=sub.add_parser("select"); path(s,"report"); s.add_argument("--mode",choices=["all","gt","ge","range"],required=True); s.add_argument("--threshold",type=int); s.add_argument("--upper-threshold",type=int); path(s,"--output",required=True)
-    r=sub.add_parser("run"); path(r,"report"); path(r,"--root",required=True); path(r,"--source-root"); path(r,"--config",required=True); path(r,"--db",required=True); path(r,"--output",required=True); r.add_argument("--mode",choices=["all","gt","ge","range"],required=True); r.add_argument("--threshold",type=int); r.add_argument("--upper-threshold",type=int); r.add_argument("--fixture",action="store_true")
+    r=sub.add_parser("run"); path(r,"report"); path(r,"--root",required=True); path(r,"--source-root"); path(r,"--config",required=True); path(r,"--db",required=True); path(r,"--output",required=True); r.add_argument("--mode",choices=["all","gt","ge","range"],required=True); r.add_argument("--threshold",type=int); r.add_argument("--upper-threshold",type=int); r.add_argument("--fixture",action="store_true"); r.add_argument("--exploratory",action="store_true"); path(r,"--multi-tick-manifest",default=None); r.add_argument("--function-id",action="append",default=None)
     f=sub.add_parser("preflight"); path(f,"report"); path(f,"--root",required=True); path(f,"--source-root",required=True); path(f,"--config",required=True); path(f,"--output",required=True); f.add_argument("--mode",choices=["all","gt","ge","range"],required=True); f.add_argument("--threshold",type=int); f.add_argument("--upper-threshold",type=int); f.add_argument("--fixture",action="store_true")
     e=sub.add_parser("extract-draft"); path(e,"source"); path(e,"--text",required=True); path(e,"--report",required=True)
     a=sub.add_parser("audit-allowlist"); path(a,"csv"); path(a,"--root",required=True); path(a,"--output",required=True)
@@ -131,8 +132,8 @@ def main(argv=None):
         elif args.cmd=="benchmark-retrieval":
             cfg=load_config(args.config); retriever,_=retrieval(args.root,cfg,args.project); write_new(args.output,retrieval_metrics(retriever,read_json(args.gold),args.project,cfg["retrieval_mode"],args.k))
         elif args.cmd=="benchmark-cases":
-            run,gold=read_json(args.run),read_json(args.gold)
-            report=case_metrics(run,gold);report["generation_audit"]=generation_audit(run,gold)
+            run_data,gold=read_json(args.run),read_json(args.gold)
+            report=case_metrics(run_data,gold);report["generation_audit"]=generation_audit(run_data,gold)
             write_new(args.output,report)
         elif args.cmd=="review-handoff": write_new(args.output,review_package(read_json(args.run),read_json(args.review)))
         elif args.cmd=="prepare-review": write_new(args.output,review_template(read_json(args.run)))

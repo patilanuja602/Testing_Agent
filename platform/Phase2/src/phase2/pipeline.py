@@ -1,5 +1,7 @@
 """Bounded, sequential generation with evidence checks, retry lineage and no silent drops."""
 from __future__ import annotations
+from . import sequence_contract
+from . import multi_tick_constructor
 from .common import *
 from .context import function_context, make_messages, PROMPT_VERSION
 from .knowledge import function_query, applicable
@@ -10,7 +12,7 @@ from . import __version__
 from .model import InferenceTimeout
 
 
-def run_function(row, export_hash, project, retriever, model, oracles, *, mode="lexical", top_k=5, batch_size=3, attempts=2, max_cases=6, store=None, source_verification=None, coverage_criteria=None):
+def run_function(row, export_hash, project, retriever, model, oracles, *, mode="lexical", top_k=5, batch_size=3, attempts=2, max_cases=6, store=None, source_verification=None, coverage_criteria=None, multi_tick_manifest=None):
     base={"row_index":row["row_index"],"function_id":row["function_id"],"selection":row["selection"],"ccn":row["ccn"],"reasons":row["reasons"],"cases":[],"attempts":[],"unresolved":[]}
     if row["selection"]!="selected": return {**base,"status":row["selection"].upper()}
     if source_verification is not None:
@@ -24,6 +26,23 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
     try: ctx=function_context(row,export_hash,coverage_criteria)
     except ContractError as exc: return {**base,"status":"SOURCE_REVIEW_REQUIRED","reasons":base["reasons"]+[str(exc)]}
     f=ctx["function"]; targets=list(ctx["obligations"]); base["source_snapshot"]=ctx
+    if multi_tick_manifest is not None:
+        mt_supported, mt_res = multi_tick_constructor.run_multi_tick_if_supported(row["function_id"], multi_tick_manifest)
+        if mt_supported:
+            return {
+                **base,
+                "status": "SYSTEM_CONSTRUCTED",
+                "origin": "SYSTEM_CONSTRUCTED",
+                "multi_tick_status": "EXECUTED",
+                "multi_tick": mt_res,
+            }
+        base["multi_tick_status"] = mt_res["multi_tick_status"]
+    sequence_trial = sequence_contract.applies(f)
+    if sequence_trial:
+        # Exercise each reviewed stimulus independently and retain existing obligations.
+        targets = sequence_contract.targets() + targets
+        batch_size = 1
+        max_cases = min(max_cases, 2)
     warning_review="ANALYSIS_REVIEW_REQUIRED" in row["reasons"]
     if warning_review:
         base["source_readiness"]="PROVISIONAL_COMPILER_WARNING"
@@ -60,6 +79,11 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
                 while prompt_tokens>max_prompt and sent and sent[-1]["evidence"]["evidence_id"] not in required:
                     sent.pop(); messages=make_messages(ctx,batch,sent,feedback,max_cases,oracles=oracles)
                     prompt_tokens=model.count(messages)
+                projection = "full"
+                if prompt_tokens > max_prompt:
+                    messages = make_messages(ctx, batch, sent, feedback, max_cases, oracles=oracles, focused=True)
+                    prompt_tokens = model.count(messages)
+                    projection = "target_focused"
                 if prompt_tokens>max_prompt:
                     # A large set of intent targets may fit as two smaller prompts.
                     # Preserve the complete source snapshot and each mandatory passage.
@@ -75,7 +99,7 @@ def run_function(row, export_hash, project, retriever, model, oracles, *, mode="
                         base["unresolved"].append({"batch":i,"reason":"CONTEXT_BUDGET_EXCEEDED","target_ids":[t["id"] for t in batch]})
                     break
                 ids=[h["evidence"]["evidence_id"] for h in sent]
-                record={"batch":i,"attempt":a,"prompt_sha256":identity(messages),"retrieved_ids":retrieved_ids,"supplied_ids":ids,"omitted_ids":[x for x in retrieved_ids if x not in ids],"target_ids":[t["id"] for t in batch],"prompt_tokens":prompt_tokens}
+                record={"batch":i,"attempt":a,"prompt_sha256":identity(messages),"retrieved_ids":retrieved_ids,"supplied_ids":ids,"omitted_ids":[x for x in retrieved_ids if x not in ids],"target_ids":[t["id"] for t in batch],"prompt_tokens":prompt_tokens,"prompt_projection":projection}
                 if store: store.event("GENERATION_STARTED",{"row_index":row["row_index"],**record})
                 inference_started=perf_counter()
                 try: response=model.generate(messages)

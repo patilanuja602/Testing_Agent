@@ -172,5 +172,22 @@ def main() -> int:
     return 0
 
 
+def filter_selection_by_function_ids(selection, function_ids):
+    """Filter a built selection to exact function_id(s) while preserving row indexing and counts."""
+    if not function_ids:
+        return selection
+    wanted = set(function_ids)
+    for row in selection["rows"]:
+        if row["function_id"] not in wanted and row["selection"] == "selected":
+            row["selection"] = "excluded"
+            row["reasons"] = list(row.get("reasons", [])) + ["FUNCTION_FILTERED_OUT"]
+    selection["counts"] = {
+        "selected": sum(r["selection"] == "selected" for r in selection["rows"]),
+        "excluded": sum(r["selection"] == "excluded" for r in selection["rows"]),
+        "unclassified": sum(r["selection"] == "unclassified" for r in selection["rows"]),
+    }
+    return selection
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -1,6 +1,7 @@
 """Human release gate for Phase 3 handoff. Hash-bound reviews are not signatures."""
 from .common import *
 from .store import verify_export
+from .contracts import stimulus
 
 
 def review_package(run, review):
@@ -22,10 +23,13 @@ def review_package(run, review):
         targets=strings(d["verified_target_ids"],"reviewed targets")
         require(set(targets)<={t for p in [c]+c.get("additional_checked_proposals",[]) for t in p["case"]["target_ids"]},"reviewed target was not proposed")
         if d["decision"]=="APPROVE":
+            require(r["selection"]=="selected","cannot approve a case outside the selected scope")
             require(not c.get("superseded_by"),"cannot release superseded prediction")
             require(not r.get("reasons"),"cannot release a function with unresolved source review reasons")
             require(c["expectation_check"]["status"]=="EXPECTATION_VERIFIED","cannot release unverified expectation")
             require(r.get("source_verification",{}).get("status")=="FILE_AND_BODY_BYTES_VERIFIED","cannot release without verified source bytes")
+            require(c["case"]["expected"] and all(e["value"]["kind"]!="unknown" for e in c["case"]["expected"]),
+                    "cannot release a case without concrete expected observations")
             require(not c["case"]["questions"],"cannot release unresolved question")
             require(not any(a["value"]["kind"]=="unknown" for call in c["case"]["calls"] for a in call["arguments"]),"unknown argument")
             require(not any(s["value"]["kind"]=="unknown" for s in c["case"]["setup"]),"unknown setup")
@@ -33,7 +37,9 @@ def review_package(run, review):
         else: rejected.append(d)
     by_row={}
     for a in accepted:
-        fid=a["function_id"]; by_row.setdefault(fid,set()).update(a["review"]["verified_target_ids"])
+        for target in a["review"]["verified_target_ids"]:
+            by_row.setdefault(a["function_id"],{}).setdefault(target,set()).add(
+                identity(stimulus(a["candidate"]["case"])))
     rejected_ids={d["case_id"] for d in rejected if d["decision"]=="REJECT"}
     for a in accepted:
         for cid in a["candidate"].get("conflicting_candidate_ids",[]):
@@ -51,14 +57,33 @@ def review_package(run, review):
         ids=strings(d["evidence_ids"],"closure evidence"); require(ids and set(ids)<=allowed,"unknown closure evidence")
         require(d["target_id"] not in closed.setdefault(fid,set()),"duplicate target closure");closed[fid].add(d["target_id"])
     gaps=[]
+    if not rows_by_fid:
+        gaps.append({"reason":"NO_SELECTED_FUNCTIONS"})
     scope=run["snapshot"].get("source_scope",{})
     if scope.get("files_failed") or scope.get("errors") or scope.get("skipped") or any(f.get("status") not in {"Successful"} for f in scope.get("file_results",[])):
         gaps.append({"reason":"PHASE1_SOURCE_SCOPE_REVIEW_REQUIRED"})
     for r in run["results"]:
         if r["selection"]=="unclassified": gaps.append({"function_id":r["function_id"],"reason":"UNCLASSIFIED"})
         if r["selection"]!="selected": continue
-        target_ids={x["id"] for x in r.get("intent_targets",[])}
-        missing=target_ids-by_row.get(r["function_id"],set())-closed.get(r["function_id"],set())
-        if not target_ids or missing or r["function_id"] not in by_row or r.get("unresolved"):
-            gaps.append({"function_id":r["function_id"],"reason":r["status"],"unreviewed_targets":sorted(missing),"unresolved":r.get("unresolved",[])})
-    return {"version":"0.2-interim","run_sha256":identity(run),"review_sha256":identity(review),"reviewer":review["reviewer"],"approval_id":review["approval_id"],"status":"PARTIAL_REVIEWED_HANDOFF" if gaps or len(seen)!=len(cases) or any(d["decision"]=="DEFER" for d in rejected) else "REVIEWED_HANDOFF","approved_cases":accepted,"rejected_or_deferred":rejected,"unreviewed_case_ids":sorted(set(cases)-seen),"function_gaps":gaps,"reviewed_target_dispositions":review.get("target_decisions",[]),"execution_coverage":"NOT_MEASURED_PHASE3"}
+        approved_targets=by_row.get(r["function_id"],{})
+        dispositions=closed.get(r["function_id"],set())
+        missing=[]
+        for target in r.get("intent_targets",[]):
+            needed=2 if target.get("requires_pair") else 1
+            if target["id"] not in dispositions and len(approved_targets.get(target["id"],set()))<needed:
+                missing.append(target["id"])
+        if not r.get("intent_targets") or missing or not approved_targets or r.get("unresolved"):
+            gaps.append({"function_id":r["function_id"],"reason":r["status"],
+                         "unreviewed_targets":sorted(missing),"unresolved":r.get("unresolved",[])})
+    unreviewed=sorted(set(cases)-seen)
+    deferred=any(d["decision"]=="DEFER" for d in rejected)
+    ready=bool(accepted) and not (gaps or unreviewed or deferred)
+    return {"version":"0.3-strict-design-handoff","run_sha256":identity(run),
+            "review_sha256":identity(review),"reviewer":review["reviewer"],
+            "approval_id":review["approval_id"],
+            "status":"REVIEWED_HANDOFF" if ready else "BLOCKED_INCOMPLETE_HANDOFF",
+            "approved_cases":accepted if ready else [],
+            "withheld_approved_case_ids":[] if ready else [a["candidate"]["case_id"] for a in accepted],
+            "rejected_or_deferred":rejected,"unreviewed_case_ids":unreviewed,
+            "function_gaps":gaps,"reviewed_target_dispositions":review.get("target_decisions",[]),
+            "execution_coverage":"NOT_MEASURED_PHASE3"}

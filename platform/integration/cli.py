@@ -22,7 +22,7 @@ def main(argv=None):
     a=sub.add_parser('materialize');pa(a,'job');selection(a)
     a=sub.add_parser('select');pa(a,'job');selection(a);pa(a,'--output')
     a=sub.add_parser('preflight');pa(a,'job');selection(a);knowledge(a);a.add_argument('--exploratory',action='store_true');pa(a,'--output')
-    a=sub.add_parser('generate');pa(a,'job');selection(a);knowledge(a);a.add_argument('--exploratory',action='store_true');a.add_argument('--resume',action='store_true');a.add_argument('--trial',default='trial-001');pa(a,'--readiness-output')
+    a=sub.add_parser('generate');pa(a,'job');selection(a);knowledge(a);a.add_argument('--exploratory',action='store_true');a.add_argument('--resume',action='store_true');a.add_argument('--trial',default='trial-001');pa(a,'--readiness-output');a.add_argument('--multi-tick-manifest',type=Path,default=None);a.add_argument('--function-id',action='append',default=None)
     a=sub.add_parser('init-knowledge');pa(a,'root');a.add_argument('--project',required=True)
     a=sub.add_parser('draft-document');pa(a,'root');pa(a,'source');a.add_argument('--document-id',required=True);a.add_argument('--authorization',required=True);a.add_argument('--remediation',default='')
     a=sub.add_parser('validate-knowledge');pa(a,'root');pa(a,'--manifest',required=True);pa(a,'--oracles',required=True);pa(a,'--output')
@@ -51,7 +51,7 @@ def main(argv=None):
             r={'report':str(materialize_selection(args.job,args.mode,args.threshold,args.upper_threshold))}
         elif c=='select':r=workflow.select(args.job,args.mode,args.threshold,args.upper_threshold)
         elif c=='preflight':r=workflow.preflight(args.job,args.knowledge,args.config,args.mode,args.threshold,args.upper_threshold,exploratory=args.exploratory)
-        elif c=='generate':r={'result_directory':str(workflow.generate(args.job,args.knowledge,args.config,args.mode,args.threshold,args.upper_threshold,exploratory=args.exploratory,resume=args.resume,trial=args.trial,readiness_output=args.readiness_output))}
+        elif c=='generate':r={'result_directory':str(workflow.generate(args.job,args.knowledge,args.config,args.mode,args.threshold,args.upper_threshold,exploratory=args.exploratory,resume=args.resume,trial=args.trial,readiness_output=args.readiness_output,multi_tick_manifest=args.multi_tick_manifest,function_id=args.function_id))}
         elif c=='init-knowledge':
             from .knowledge_admin import initialize
             initialize(args.root,args.project);r={'status':'EMPTY_CORPUS_CREATED_NO_INGESTION_APPROVAL','root':str(args.root)}

@@ -164,13 +164,20 @@ def render_generation(job,report):
             upper=int(b.number_input('To',min_value=lo,max_value=hi,value=lo,step=1,key=f'hi_{job.name}'))
         if upper<lower:st.error('To must be greater than or equal to From.');return
     preview=preview_selection(report,mode,lower,upper)
-    count=len(preview['selected'])
+    selected_fids=list(dict.fromkeys(f['function_id'] for _,f in preview['selected'] if f.get('function_id')))
+    target_fid='All selected functions'
+    if selected_fids:
+        target_fid=st.selectbox('Function scope',['All selected functions']+selected_fids,key=f'fid_{job.name}')
+    count=1 if target_fid!='All selected functions' else len(preview['selected'])
     st.caption(f'{count} of {preview["total"]} functions selected · highest complexity first')
     if preview['unknown']:st.caption(f'{preview["unknown"]} function(s) have unknown complexity; use All functions to include them for review.')
+    mt_manifests={'Disabled':None,'Baseline adapters':ROOT.parent/'configs'/'multi_tick_manifest.json','Defective variants':ROOT.parent/'configs'/'multi_tick_manifest_variant.json','Empty (no compatible adapters)':ROOT.parent/'configs'/'multi_tick_manifest_empty.json'}
+    mt_choice=st.selectbox('Multi-tick scenario workflow',list(mt_manifests.keys()),key=f'mt_{job.name}')
+    mt_manifest=mt_manifests[mt_choice]
     cols=st.columns(3)
     criteria=[k for col,k in zip(cols,CRITERIA) if col.checkbox(LABELS[k],value=(k=='statement'),key=f'cov_{k}_{job.name}')]
     st.caption('Coverage is a test-design objective; execution and measured coverage are Phase 3.')
-    signature=(job.name,mode,lower,upper,tuple(criteria))
+    signature=(job.name,mode,lower,upper,target_fid,mt_choice,tuple(criteria))
     prior=st.session_state.get('active_generation')
     if st.button('Regenerate test cases' if prior and prior[0]==signature else 'Generate test cases',type='primary',disabled=not count or not criteria,key=f'generate_{job.name}'):
         st.session_state.pop('active_generation',None)
@@ -185,6 +192,8 @@ def render_generation(job,report):
             ready=job/'preflight_attempts'/f'{uuid.uuid4().hex}.json'
             args=['generate',job,'--knowledge',kn,'--config',cfg,'--mode',mode,'--resume','--trial',trial,'--readiness-output',ready,'--exploratory']
             if lower is not None:args+=['--threshold',lower,'--upper-threshold',upper]
+            if mt_manifest is not None:args+=['--multi-tick-manifest',mt_manifest]
+            if target_fid!='All selected functions':args+=['--function-id',target_fid]
             status=st.empty();bar=st.progress(0)
             status.info('Preparing selected functions…')
             def progress():
@@ -229,14 +238,23 @@ def render_results(path,job):
                        'Validation':r['expectation_status'],'Review':r['review']} for r in records],hide_index=True,use_container_width=True)
     st.markdown('**Function results**')
     st.dataframe([{'Function':r['function_id'],'CCN':r.get('ccn'),'Generation status':r['status'],
+                   'Origin':r.get('origin',''),'Multi-tick':r.get('multi_tick_status',''),
                    'Candidates':sum(not c.get('superseded_by') for c in r.get('cases',[])),
                    'Unplanned targets':len(r.get('target_accounting',{}).get('not_planned',[])),
                    'Reason':'; '.join(function_failures(r)),
-                   'Execution':'Not executed'} for r in selected],hide_index=True,use_container_width=True)
+                   'Execution':('PASS (SYSTEM_CONSTRUCTED)' if r['multi_tick'].get('passed') else 'FAIL (SYSTEM_CONSTRUCTED)') if r.get('multi_tick') else 'Not executed'} for r in selected],hide_index=True,use_container_width=True)
+    for r in selected:
+        if r.get('multi_tick_status')=='UNSUPPORTED_NO_COMPATIBLE_ADAPTER':
+            st.info(f"Multi-tick execution unsupported for {r['function_id']} (UNSUPPORTED_NO_COMPATIBLE_ADAPTER: no compatible adapter/scenario in selected manifest). Normal test-case generation ran instead.")
+        if r.get('multi_tick'):
+            mt=r['multi_tick']
+            st.markdown(f"**Multi-tick execution (`{mt['origin']}`): `{r['function_id']}` — {'PASS' if mt['passed'] else 'FAIL'}**")
+            st.json({'origin':mt['origin'],'passed':mt['passed'],'per_tick_observations':mt['per_tick_observations'],'assertion_outcomes':mt['assertion_outcomes']},expanded=True)
     with st.expander('Detailed failure reasons and unresolved targets'):
         st.json([{'function_id':r['function_id'],'reasons':function_failures(r),'unresolved':r.get('unresolved',[]),
                   'target_accounting':r.get('target_accounting',{}),'coverage_design':r.get('coverage_design',{})} for r in selected],expanded=False)
-    st.markdown('**View and download reports**')
+    st.markdown('**View and download candidate evidence**')
+    st.caption('These downloads contain draft cases for review. A complete reviewed handoff is produced separately.')
     fmt=st.selectbox('Report format',['Excel','CSV','JSON','Text'],key=f'format_{path}')
     text=copy_text(run,records) if fmt=='Text' else None
     filenames={'Excel':'test_cases.xlsx','CSV':'test_cases.csv','JSON':'run.json','Text':'test_cases.txt'}

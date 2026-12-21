@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "src/controls/while_do_else_node.cpp|C++|BT::WhileDoElseNode::tick()": {
+      "scenario": "path/to/scenarios/while_do_else_scenario.json",
+      "reference": "path/to/references/while_do_else_reference.json",
+      "adapter": "path/to/compiled/while_do_else_adapter",
+      "target_child_idx": 1
+    }
+  }
+}

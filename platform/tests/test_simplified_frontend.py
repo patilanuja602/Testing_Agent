@@ -114,5 +114,114 @@ class SimpleFrontendTests(unittest.TestCase):
         self.assertIn("st.button('Analyze'",source)
         self.assertIn("st.button('View '+fmt",source)
         self.assertIn("st.download_button('Download '+fmt",source)
+    def test_render_generation_multi_tick_widgets_and_exact_function_id(self):
+        import importlib
+        target_fid='while_do_else_node.cpp|C++|BT::WhileDoElseNode::tick()'
+        other_fid='reactive_sequence.cpp|C++|BT::ReactiveSequence::tick()'
+        report={'functions':[
+            {'function_id':target_fid,'ccn':10,'file':'while_do_else_node.cpp','function':'BT::WhileDoElseNode::tick','language':'C++'},
+            {'function_id':other_fid,'ccn':14,'file':'reactive_sequence.cpp','function':'BT::ReactiveSequence::tick','language':'C++'},
+        ]}
+        gen_dir=self.job/'generations/all/fake_run'
+        gen_dir.mkdir(parents=True)
+        run_json_path=gen_dir/'run.json'
+        # Minimal valid export structure for verify_export mock
+        write_new(run_json_path,{'snapshot':{'coverage_criteria':['statement'],'selection_counts':{'selected':1,'excluded':1,'unclassified':0}},'audit_head':'0'*64,'results':[],'events':[]})
+
+        labels=[]
+        captured_args=[]
+        class _Col:
+            def metric(self,*a,**k):pass
+            def number_input(self,*a,**k):return 1
+            def checkbox(self,label,value=False,**k):return value
+        class _Box:
+            def info(self,*a,**k):pass
+            def success(self,*a,**k):pass
+            def progress(self,*a,**k):pass
+        fake_st=types.SimpleNamespace(
+            session_state={'profile':{'project':'bt','languages':['C++'],'flags':'-std=c++17'},'trials':{}},
+            set_page_config=lambda **k:None,title=lambda *a:None,caption=lambda *a:None,
+            divider=lambda:None,subheader=lambda *a:None,file_uploader=lambda *a,**k:None,
+            markdown=lambda *a,**k:None,info=lambda *a,**k:None,warning=lambda *a,**k:None,
+            error=lambda *a,**k:None,dataframe=lambda *a,**k:None,json=lambda *a,**k:None,
+            empty=lambda:_Box(),progress=lambda *a:_Box(),columns=lambda n:[_Col() for _ in range(n)],
+            radio=lambda label,options,**k:(labels.append(label) or 'all'),
+            selectbox=lambda label,options,**k:(labels.append(label) or (target_fid if label=='Function scope' else ('Baseline adapters' if label=='Multi-tick scenario workflow' else options[0]))),
+            button=lambda label,**k:(label in ('Generate test cases','Regenerate test cases')),
+            file_name='',
+        )
+        with patch.dict(sys.modules,{'streamlit':fake_st}):
+            sys.modules.pop('app',None)
+            app_mod=importlib.import_module('app')
+            with patch.object(app_mod,'generation_settings',return_value=(self.job,self.cfg)), \
+                 patch.object(app_mod,'retained_request',return_value=False), \
+                 patch.object(app_mod,'verify_export',return_value=True), \
+                 patch.object(app_mod,'render_results',return_value=None), \
+                 patch.object(app_mod,'child',side_effect=lambda args,timeout,progress=None:(captured_args.append(list(args)) or json.dumps({'result_directory':str(gen_dir)}))):
+                app_mod.render_generation(self.job,report)
+        self.assertIn('Function scope',labels)
+        self.assertIn('Multi-tick scenario workflow',labels)
+        self.assertEqual(len(captured_args),1)
+        cli_args=captured_args[0]
+        self.assertIn('--function-id',cli_args)
+        self.assertEqual(cli_args[cli_args.index('--function-id')+1],target_fid)
+        self.assertIn('--multi-tick-manifest',cli_args)
+        self.assertTrue(str(cli_args[cli_args.index('--multi-tick-manifest')+1]).endswith('multi_tick_manifest.json'))
+    def test_range_with_exact_function_id_aligns_preflight_and_generation(self):
+        from integration import workflow
+        from integration.knowledge_admin import initialize
+        src_dir=self.job/'sources';(src_dir/'src/controls').mkdir(parents=True)
+        w_src='// while_do_else\nNodeStatus tick() { return NodeStatus::SUCCESS; }\n'
+        o_src='// other\nNodeStatus tick() { return NodeStatus::FAILURE; }\n'
+        (src_dir/'src/controls/while_do_else_node.cpp').write_text(w_src,encoding='utf-8')
+        (src_dir/'src/controls/other_node.cpp').write_text(o_src,encoding='utf-8')
+        w_fid='src/controls/while_do_else_node.cpp|C++|BT::WhileDoElseNode::tick()'
+        o_fid='src/controls/other_node.cpp|C++|BT::OtherNode::tick()'
+        import hashlib
+        def _fn(fid,frel,name,body,src):
+            pre=src.split(body)[0]
+            return {
+                'function_id':fid,'file':frel,'function':name,'language':'C++','ccn':11,'analysis_status':'Successful',
+                'origin':'source','configuration':'user flags','configuration_metadata':{},
+                'usr':'c:@N@BT@F@tick','usr_availability':'available',
+                'start_line':2,'end_line':2,'signature':name+'()','parameters':0,'parameters_info':[],
+                'parameters_availability':'available','return_type_info':{'type_spelling':'NodeStatus','canonical_type':'BT::NodeStatus','availability':'available'},
+                'type_dependencies_availability':'available','type_dependencies':[],
+                'branch_facts':[],'branch_facts_availability':'available',
+                'call_dependencies':[],'call_dependencies_availability':'available',
+                'variable_dependencies':[],'variable_dependencies_availability':'available',
+                'source_metadata':{'source_body':body,'has_body':True,'body_availability':'available','sha256_availability':'available','file_sha256':hashlib.sha256(src.encode()).hexdigest(),'declaration_range':{'file':frel,'start_line':2,'end_line':2,'start_col':1,'end_col':len(body)+1,'start_offset':len(pre),'end_offset':len(pre)+len(body),'availability':'available'},'body_range':{'file':frel,'start_line':2,'end_line':2,'start_col':1,'end_col':len(body)+1,'start_offset':len(pre),'end_offset':len(pre)+len(body),'availability':'available'}},
+            }
+        export_doc={
+            'project':'bt_test','project_name':'bt_test','schema_version':'1.0.0','origin':'source',
+            'summary':{'functions_total':2},
+            'metadata':{'project':'bt_test','files_failed':0,'errors':[],'skipped':[],'file_results':[]},
+            'functions':[
+                _fn(w_fid,'src/controls/while_do_else_node.cpp','BT::WhileDoElseNode::tick','NodeStatus tick() { return NodeStatus::SUCCESS; }',w_src),
+                _fn(o_fid,'src/controls/other_node.cpp','BT::OtherNode::tick','NodeStatus tick() { return NodeStatus::FAILURE; }',o_src),
+            ],
+        }
+        write_new(self.job/'phase1_export.json',export_doc)
+        kn=self.base/'kn';initialize(kn,'bt_test')
+        mt_manifest=self.base/'mt.json'
+        write_new(mt_manifest,{'functions':{w_fid:{'scenario':'s.json','reference':'r.json','adapter':'a.bin'}}})
+        fake_mt={'origin':'SYSTEM_CONSTRUCTED','multi_tick_status':'EXECUTED','passed':True,'per_tick_observations':{'tick1':{'return':'RUNNING'}},'assertion_outcomes':{'passed':True}}
+        gguf=self.base/'model.gguf';gguf.write_bytes(b'GGUF')
+        cfg_doc=read_json(self.cfg)
+        cfg_doc['model'].update(gguf_path=str(gguf),gguf_sha256=hashlib.sha256(b'GGUF').hexdigest(),operator_attestation='TEST_LOCAL')
+        cfg2=self.base/'cfg2.json';write_new(cfg2,cfg_doc)
+        ready_out=self.job/'preflight_attempts/check.json';ready_out.parent.mkdir(parents=True,exist_ok=True)
+        with patch('integration.workflow.materialize_selection',return_value=self.job/'phase1_export.json'), \
+             patch('phase2.cli.LocalLlama',return_value=types.SimpleNamespace(snapshot={'backend':'mock'})), \
+             patch('phase2.multi_tick_constructor.run_multi_tick_if_supported',side_effect=lambda fid,m:(fid==w_fid,fake_mt if fid==w_fid else {'multi_tick_status':'UNSUPPORTED_NO_COMPATIBLE_ADAPTER'})):
+            out_dir=workflow._generate_unlocked(self.job,kn,cfg2,mode='range',threshold=11,upper_threshold=11,exploratory=True,readiness_output=ready_out,multi_tick_manifest=mt_manifest,function_id=[w_fid])
+        pre_doc=read_json(ready_out)
+        run_doc=read_json(out_dir/'run.json')
+        pre_selected=[r['function_id'] for r in pre_doc['rows'] if r['selection']=='selected']
+        run_selected=[r['function_id'] for r in run_doc['results'] if r['selection']=='selected']
+        self.assertEqual(pre_selected,[w_fid])
+        self.assertEqual(run_selected,[w_fid])
+        self.assertEqual(run_doc['results'][0]['status'],'SYSTEM_CONSTRUCTED',run_doc['results'][0].get('reasons'))
+        self.assertTrue(run_doc['results'][0]['multi_tick']['passed'])
 
 if __name__=='__main__':unittest.main()
