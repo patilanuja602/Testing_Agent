@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from .common import *
 from . import __version__
-from .phase1_ingestion import build_selection, filter_selection_by_function_ids, MAX_BYTES
+from .phase1_ingestion import build_selection, build_selection_from_path, filter_selection_by_function_ids, MAX_BYTES
 from .knowledge import load_corpus, Retriever
 from .oracles import OracleRegistry
 from .model import LocalLlama,FixtureModel
@@ -50,10 +50,12 @@ def load_config(path):
     return cfg
 
 
-def run(args, *, emit_summary=True):
+def run(args, *, emit_summary=True, project_report=False):
     cfg=load_config(args.config); root=args.root.resolve(strict=True)
     exploratory=getattr(args,"exploratory",False)
-    sel=build_selection(read_bytes(args.report,MAX_BYTES),mode=args.mode,threshold=args.threshold,upper_threshold=getattr(args,"upper_threshold",None),allow_warning_candidates=exploratory)
+    policy=dict(mode=args.mode,threshold=args.threshold,upper_threshold=getattr(args,"upper_threshold",None),allow_warning_candidates=exploratory)
+    sel=(build_selection_from_path(args.report, **policy) if project_report else
+         build_selection(read_bytes(args.report,MAX_BYTES), **policy))
     sel=filter_selection_by_function_ids(sel,getattr(args,"function_id",None))
     retriever,manifest=retrieval(root,cfg,sel["project_name"])
     oracle_manifest=read_json(confined(root,cfg["oracle_manifest"])); oracles=OracleRegistry(oracle_manifest,sel["project_name"],retriever.chunks)

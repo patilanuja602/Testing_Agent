@@ -6,8 +6,8 @@ import re
 import uuid
 from .paths import verify_job, selection_dir
 from phase2.common import require, read_json, write_new, identity, file_sha, confined
-from phase2.phase1_ingestion import build_selection, filter_selection_by_function_ids, MAX_BYTES
-from phase2.common import read_bytes
+from phase2.phase1_ingestion import build_selection_from_path, filter_selection_by_function_ids
+from phase2.common import read_project_json
 from phase2.cli import load_config, retrieval, run as phase2_run
 from phase2.oracles import OracleRegistry
 from phase2.preflight import readiness
@@ -19,7 +19,7 @@ from .progressive import materialize_selection
 
 def select(job, mode='all', threshold=None, upper_threshold=None):
     verify_job(job)
-    return build_selection(read_bytes(job/'phase1_export.json',MAX_BYTES),mode=mode,threshold=threshold,upper_threshold=upper_threshold)
+    return build_selection_from_path(job/'phase1_export.json',mode=mode,threshold=threshold,upper_threshold=upper_threshold)
 
 
 def preflight(job, knowledge_root, config, mode='all', threshold=None, upper_threshold=None, *, exploratory=False):
@@ -28,7 +28,7 @@ def preflight(job, knowledge_root, config, mode='all', threshold=None, upper_thr
 
 
 def _preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold,*,exploratory=False,function_id=None):
-    sel=build_selection(read_bytes(report,MAX_BYTES),mode=mode,threshold=threshold,upper_threshold=upper_threshold,allow_warning_candidates=exploratory)
+    sel=build_selection_from_path(report,mode=mode,threshold=threshold,upper_threshold=upper_threshold,allow_warning_candidates=exploratory)
     sel=filter_selection_by_function_ids(sel,function_id)
     cfg=load_config(config)
     validate_manifest(knowledge_root,confined(knowledge_root,cfg["corpus_manifest"]),confined(knowledge_root,cfg["oracle_manifest"]))
@@ -41,7 +41,7 @@ def _preflight_report(job,report,knowledge_root,config,mode,threshold,upper_thre
 def _generate_unlocked(job, knowledge_root, config, mode='all', threshold=None, upper_threshold=None, *, exploratory=False, resume=False, trial="trial-001", readiness_output=None, multi_tick_manifest=None, function_id=None):
     require(isinstance(trial,str) and re.fullmatch(r"[A-Za-z0-9_-]{1,40}",trial), "invalid trial identifier")
     job=job.resolve(strict=True); knowledge_root=knowledge_root.resolve(strict=True); config=config.resolve(strict=True)
-    report=materialize_selection(job,mode,threshold,upper_threshold)
+    report=materialize_selection(job,mode,threshold,upper_threshold,function_ids=function_id)
     pre=_preflight_report(job,report,knowledge_root,config,mode,threshold,upper_threshold,exploratory=exploratory,function_id=function_id)
     if readiness_output is not None:
         readiness_output=Path(readiness_output).resolve()
@@ -62,11 +62,11 @@ def _generate_unlocked(job, knowledge_root, config, mode='all', threshold=None, 
     db=d/'run.sqlite';output=d/'run.json'
     if output.exists():
         require(resume,'completed run already exists; use resume to view')
-        result=read_json(output);verify_export(result);ensure_exports(d);return d
+        result=read_project_json(output);verify_export(result);ensure_exports(d);return d
     if db.exists(): require(resume,'interrupted run exists; explicitly request resume')
     write_new(d/f'preflight_{uuid.uuid4().hex}.json',pre)
-    phase2_run(Namespace(report=report, root=knowledge_root, source_root=job/'sources',config=config, db=db, output=output,mode=mode,threshold=threshold,upper_threshold=upper_threshold,fixture=False,exploratory=exploratory,preflight_report=pre,multi_tick_manifest=multi_tick_manifest,function_id=function_id), emit_summary=False)
-    result=read_json(output);verify_export(result)
+    phase2_run(Namespace(report=report, root=knowledge_root, source_root=job/'sources',config=config, db=db, output=output,mode=mode,threshold=threshold,upper_threshold=upper_threshold,fixture=False,exploratory=exploratory,preflight_report=pre,multi_tick_manifest=multi_tick_manifest,function_id=function_id), emit_summary=False, project_report=True)
+    result=read_project_json(output);verify_export(result)
     ensure_exports(d)
     return d
 

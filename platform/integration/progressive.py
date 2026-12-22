@@ -10,8 +10,8 @@ from collections import Counter
 import fcntl
 import shutil
 from .paths import verify_job, create_job
-from phase2.common import require, read_json, file_sha, identity, confined, write_new, read_bytes
-from phase2.phase1_ingestion import build_selection, MAX_BYTES
+from phase2.common import require, read_json, file_sha, identity, confined, write_new, read_project_json
+from phase2.phase1_ingestion import build_selection, build_selection_from_path, filter_selection_by_function_ids
 
 PREVIEW='DEFERRED_PREVIEW'
 # These fields are not dependent on semantic enrichment. Compare in source order
@@ -64,7 +64,7 @@ def materialize(job, targets, *, _builder=None):
     report_path=job/'phase1_export.json'
     if manifest.get('metadata_stage')!=PREVIEW:
         return report_path
-    preview=read_json(report_path)
+    preview=read_project_json(report_path)
     _verify_retained_preview(job,manifest)
     targets=sorted({tuple(t) for t in targets})
     require(set(targets)<=set(targets_for(preview['functions'])),'metadata target not in preview')
@@ -86,7 +86,7 @@ def materialize(job, targets, *, _builder=None):
                     manifest['configuration_selection'],manifest['command_assignments'],
                     fast_display=True,metadata_targets=targets)
                 require(m['files']==manifest['files'],'source snapshot differs during replay')
-                assert_replay(preview,read_json(staging/'phase1_export.json'))
+                assert_replay(preview,read_project_json(staging/'phase1_export.json'))
                 require(verify_job(job)==manifest,'parent analysis changed during replay')
                 _verified_inputs(job,manifest)
                 _verify_retained_preview(job,manifest)
@@ -103,17 +103,18 @@ def materialize(job, targets, *, _builder=None):
             from .retained_worker import verify_dependency_evidence
             verify_dependency_evidence(dest, job, m['retained_dependencies_sha256'])
         require(m.get('metadata_stage')=='SELECTIVE_MATERIALIZATION' and m['files']==manifest['files'],'materialization source identity mismatch')
-        assert_replay(preview,read_json(dest/'phase1_export.json'))
+        assert_replay(preview,read_project_json(dest/'phase1_export.json'))
         require(verify_job(job)==manifest,'parent analysis changed during materialization')
         _verify_retained_preview(job,manifest)
         return dest/'phase1_export.json'
 
 
-def materialize_selection(job, mode, threshold, upper_threshold, *, _builder=None):
+def materialize_selection(job, mode, threshold, upper_threshold, *, function_ids=None, _builder=None):
     manifest=verify_job(job)
     path=job/'phase1_export.json'
     if manifest.get('metadata_stage')!=PREVIEW:return path
-    s=build_selection(read_bytes(path,MAX_BYTES),mode=mode,threshold=threshold,upper_threshold=upper_threshold)
+    s=build_selection_from_path(path,mode=mode,threshold=threshold,upper_threshold=upper_threshold)
+    s=filter_selection_by_function_ids(s,function_ids)
     # Enrich every identifiable selected function, including warning-marked
     # functions. A warning cannot establish that metadata will be unavailable.
     # Do not invent an identity for malformed rows; retain them for diagnostics.
@@ -125,10 +126,10 @@ def materialize_selection(job, mode, threshold, upper_threshold, *, _builder=Non
 
 def inspect_function(job, row_index, *, _builder=None):
     path=job/'phase1_export.json';verify_job(job)
-    report=read_json(path)
+    report=read_project_json(path)
     require(type(row_index) is int and 0<=row_index<len(report['functions']),'invalid inspection row')
     path=materialize(job,targets_for([report['functions'][row_index]]),_builder=_builder)
-    return read_json(path)['functions'][row_index]
+    return read_project_json(path)['functions'][row_index]
 
 
 def preview_readiness(report, mode, threshold=None, upper_threshold=None):

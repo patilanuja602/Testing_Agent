@@ -114,4 +114,24 @@ class SelectionTests(unittest.TestCase):
         f = function(0, 1); f["source_metadata"]["file_sha256"] = "bad"
         self.assertIn("SOURCE_HASH_UNAVAILABLE_OR_INVALID", run(report(f))["rows"][0]["reasons"])
 
+    def test_cpp_constructor_not_applicable_return_type_accepted(self):
+        f = function(0, 2)
+        f["language"] = "C++"
+        f["kind"] = "constructor"
+        f["return_type_info"] = {"availability": "not_applicable", "type_category": "not_applicable"}
+        row = run(report(f))["rows"][0]
+        self.assertEqual(row["readiness"], "ready_for_context")
+        self.assertNotIn("REVIEW_RETURN_TYPE", row["reasons"])
+
+    def test_ordinary_function_missing_return_type_blocked(self):
+        for avail in ("not_applicable", "unavailable", "partial"):
+            with self.subTest(avail=avail):
+                f = function(0, 2)
+                f["language"] = "C++"
+                f["kind"] = "function"
+                f["return_type_info"] = {"availability": avail}
+                row = run(report(f))["rows"][0]
+                self.assertEqual(row["readiness"], "needs_review")
+                self.assertIn("REVIEW_RETURN_TYPE", row["reasons"])
+
 if __name__ == "__main__": unittest.main()

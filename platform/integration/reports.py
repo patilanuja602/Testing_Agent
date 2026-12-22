@@ -2,7 +2,7 @@
 from __future__ import annotations
 import csv
 from pathlib import Path
-from phase2.common import require, read_json
+from phase2.common import require, read_project_json
 from phase2.output import export_matrix, review_template
 from phase2.common import write_new
 from phase2.store import verify_export
@@ -34,7 +34,7 @@ def export_xlsx(csv_path: Path, output: Path):
 
 def ensure_exports(d: Path):
     """Recreate missing derived artifacts after interruption; authoritative run.json is immutable."""
-    result=read_json(d/'run.json');verify_export(result)
+    result=read_project_json(d/'run.json');verify_export(result)
     if not (d/'test_cases.csv').exists():export_matrix(result,d/'test_cases.csv')
     if not (d/'test_cases.xlsx').exists():export_xlsx(d/'test_cases.csv',d/'test_cases.xlsx')
     if not (d/'review_template.json').exists():write_new(d/'review_template.json',review_template(result))

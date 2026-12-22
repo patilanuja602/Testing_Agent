@@ -38,15 +38,6 @@ def _positive_integer(value: Any) -> bool:
 
 def build_selection(raw: bytes, *, mode: str, threshold: int | None = None, upper_threshold: int | None = None, allow_warning_candidates: bool = False) -> dict[str, Any]:
     """Select source rows; never overwrite, repair or drop Phase 1 facts."""
-    if mode not in {"all", "gt", "ge", "range"}:
-        raise InputError("Mode must be all, gt, ge or range")
-    if (mode == "all" and threshold is not None) or (mode != "all" and not _positive_integer(threshold)):
-        raise InputError("all takes no threshold; gt/ge/range require a positive integer")
-    if mode == "range":
-        if not _positive_integer(upper_threshold) or upper_threshold < threshold:
-            raise InputError("range requires ordered positive lower and upper bounds")
-    elif upper_threshold is not None:
-        raise InputError("upper threshold is only valid in range mode")
     if len(raw) > MAX_BYTES:
         raise InputError("Report exceeds pilot size limit; no truncation performed")
     try:
@@ -57,6 +48,33 @@ def build_selection(raw: bytes, *, mode: str, threshold: int | None = None, uppe
         json.dumps(report, ensure_ascii=False, allow_nan=False).encode("utf-8")
     except (ValueError, UnicodeError, RecursionError) as exc:
         raise InputError("Invalid JSON number or Unicode") from exc
+    return _select_report(report, hashlib.sha256(raw).hexdigest(), mode=mode,
+                          threshold=threshold, upper_threshold=upper_threshold,
+                          allow_warning_candidates=allow_warning_candidates)
+
+
+def build_selection_from_path(path, **policy):
+    """Keep the byte contract for standalone inputs and read large project artifacts by record."""
+    from .common import file_sha, read_bytes, read_project_json, require
+    if path.stat().st_size <= MAX_BYTES:
+        return build_selection(read_bytes(path, MAX_BYTES), **policy)
+    digest = file_sha(path)
+    report = read_project_json(path, record_limit=MAX_BYTES)
+    require(file_sha(path) == digest, "Phase 1 report changed while reading")
+    return _select_report(report, digest, **policy)
+
+
+def _select_report(report, digest, *, mode, threshold=None, upper_threshold=None,
+                   allow_warning_candidates=False):
+    if mode not in {"all", "gt", "ge", "range"}:
+        raise InputError("Mode must be all, gt, ge or range")
+    if (mode == "all" and threshold is not None) or (mode != "all" and not _positive_integer(threshold)):
+        raise InputError("all takes no threshold; gt/ge/range require a positive integer")
+    if mode == "range":
+        if not _positive_integer(upper_threshold) or upper_threshold < threshold:
+            raise InputError("range requires ordered positive lower and upper bounds")
+    elif upper_threshold is not None:
+        raise InputError("upper threshold is only valid in range mode")
     if not isinstance(report, dict) or report.get("schema_version") != "1.0.0":
         raise InputError("Expected Phase 1 export schema 1.0.0")
     if report.get("origin") != "source":
@@ -76,7 +94,6 @@ def build_selection(raw: bytes, *, mode: str, threshold: int | None = None, uppe
     seen = set()
     rows = []
     counts = {"selected": 0, "excluded": 0, "unclassified": 0, "ready_for_context": 0, "needs_review": 0}
-    digest = hashlib.sha256(raw).hexdigest()
     for index, function in enumerate(functions):
         if not isinstance(function, dict):
             raise InputError(f"functions[{index}] must be an object")
@@ -125,7 +142,14 @@ def build_selection(raw: bytes, *, mode: str, threshold: int | None = None, uppe
                 availability = "parameters_availability" if key == "parameters_info" else key + "_availability"
                 if not isinstance(function.get(key), list) or function.get(availability) not in {"available", "not_applicable"}:
                     reasons.append(f"REVIEW_{key.upper()}")
-            if not isinstance(function.get("return_type_info"), dict) or function["return_type_info"].get("availability") != "available":
+            rti = function.get("return_type_info")
+            is_cpp_ctor = (
+                function.get("language") == "C++"
+                and function.get("kind") == "constructor"
+                and isinstance(rti, dict)
+                and rti.get("availability") == "not_applicable"
+            )
+            if not isinstance(rti, dict) or (rti.get("availability") != "available" and not is_cpp_ctor):
                 reasons.append("REVIEW_RETURN_TYPE")
             variants = function.get("configuration_metadata")
             if not isinstance(variants, dict):

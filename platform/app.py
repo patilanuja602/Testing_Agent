@@ -7,7 +7,7 @@ import streamlit as st
 from integration.paths import ROOT, create_job, save_new_bytes, verify_job
 from integration.ui_support import active_job, case_records, copy_text, complexity_bounds, preview_selection
 from integration.simple_frontend import upload_profile, generation_settings, live_progress, preview_csv, excel_sheets, preview_excel, function_failures
-from phase2.common import read_json, require, loads
+from phase2.common import read_json, read_project_json, require, loads
 from phase2.coverage_intent import CRITERIA, LABELS, normalize_criteria
 from phase2.store import verify_export
 from integration.progressive import PREVIEW, inspect_function
@@ -86,7 +86,7 @@ def new_analysis():
                     if worker is not None:st.session_state['retained_worker']=worker
                     st.session_state['retained_status']=status
                 else:child(args,900)
-        manifest=verify_job(job);report=read_json(job/'phase1_export.json')
+        manifest=verify_job(job);report=read_project_json(job/'phase1_export.json')
         st.session_state['analysis_view']=(job.name,report,manifest,perf_counter()-begin)
         st.session_state['profile']=profile
         st.session_state['active_analysis']=job.name
@@ -118,6 +118,18 @@ def render_analysis(job):
     cols[0].metric('Functions',report['summary']['functions_total'])
     cols[1].metric('Files analyzed',report['files_analyzed'])
     cols[2].metric('Analysis time',f'{elapsed:.1f} s')
+    scope_path=job/'build_scope_report.json'
+    if scope_path.is_file():
+        scope=read_json(scope_path)
+        cpp_info=scope.get('project_cpp_definitions',{})
+        hdr_info=scope.get('first_party_header_definitions',{})
+        dep_info=scope.get('dependency_only_headers',{})
+        sc=st.columns(3)
+        sc[0].metric('Project .cpp definitions',f"{cpp_info.get('total',0)} ({cpp_info.get('in_real_build_context_count',0)} in build)")
+        sc[1].metric('First-party header definitions',f"{hdr_info.get('analyzed_in_real_build_context_count',0)} in build / {hdr_info.get('outside_analyzed_scope_count',0)} outside")
+        sc[2].metric('Dependency-only headers',f"{dep_info.get('total_files',0)} staged ({dep_info.get('excluded_from_selected_scope_count',0)} excluded)")
+        with st.expander('Build-aware scope report'):
+            st.json(scope,expanded=False)
     functions=report['functions']
     if report.get('errors') or report.get('skipped') or report['files_failed'] or any(f.get('warnings') or f.get('analysis_status')!='Successful' for f in functions):
         st.warning('Some source facts require review. All matching functions will be accounted for; missing facts are never invented.')
@@ -207,14 +219,14 @@ def render_generation(job,report):
                 result=loads(child(args,14400,progress))
             except Exception:
                 if ready.is_file():
-                    actual=read_json(ready)
+                    actual=read_project_json(ready)
                     st.caption('Generation could not finish. Source and evidence checks are listed below.')
                     with st.expander('Function diagnostics'):
                         st.json(actual['rows'],expanded=False)
                 raise
             path=Path(result['result_directory']).resolve()/'run.json'
             require(path.is_relative_to((job/'generations').resolve()),'unexpected generation directory')
-            run=read_json(path);verify_export(run)
+            run=read_project_json(path);verify_export(run)
             require(run['snapshot'].get('coverage_criteria')==normalize_criteria(criteria),'coverage configuration mismatch')
             st.session_state['active_generation']=(signature,str(path))
             bar.progress(1.0);status.success('Generation finished. Review results below.')
@@ -223,7 +235,7 @@ def render_generation(job,report):
     if result and result[0]==signature:safe_ui(lambda:render_results(Path(result[1]),job))
 
 def render_results(path,job):
-    run=read_json(path);verify_export(run)
+    run=read_project_json(path);verify_export(run)
     st.divider();st.subheader('4. Test case results')
     records=sorted(case_records(run),key=lambda r:(r.get('ccn') is None,-(r.get('ccn') or 0)))
     selected=[r for r in run['results'] if r.get('selection')=='selected']

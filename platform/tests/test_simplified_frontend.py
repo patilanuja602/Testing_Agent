@@ -224,4 +224,48 @@ class SimpleFrontendTests(unittest.TestCase):
         self.assertEqual(run_doc['results'][0]['status'],'SYSTEM_CONSTRUCTED',run_doc['results'][0].get('reasons'))
         self.assertTrue(run_doc['results'][0]['multi_tick']['passed'])
 
+    def test_oversized_project_all_functions_exports_and_resumes(self):
+        from integration import workflow
+        from integration.knowledge_admin import initialize
+        from phase2 import pipeline
+        from phase2.common import file_sha, read_project_json
+        from phase2.store import verify_export
+
+        report = self.job/'phase1_export.json'
+        rows = [
+            {'function_id': f'fixture.c|C|f{i}()', 'ccn': i + 1, 'notes': 'x' * 2048}
+            for i in range(20)
+        ]
+        write_new(report, {'schema_version': '1.0.0', 'origin': 'source', 'project_name': 'large_fixture',
+                           'summary': {'functions_total': len(rows)}, 'functions': rows})
+        (self.job/'sources').mkdir()
+        write_new(self.job/'analysis_manifest.json', {'version': '1.0', 'report_sha256': file_sha(report), 'files': {}})
+        self.assertGreater(report.stat().st_size, 8192)
+        knowledge = self.base/'knowledge'
+        initialize(knowledge, 'large_fixture')
+        original = pipeline.run_function
+        calls = []
+
+        def interrupt(row, *args, **kwargs):
+            calls.append(row['row_index'])
+            if len(calls) == 2:
+                raise RuntimeError('simulated interruption')
+            return original(row, *args, **kwargs)
+
+        # Test the real project-report routing with a smaller per-record cap.
+        with patch('phase2.phase1_ingestion.MAX_BYTES', 8192), \
+             patch('phase2.cli.save_blocked'), \
+             patch('phase2.pipeline.run_function', side_effect=interrupt):
+            with self.assertRaisesRegex(RuntimeError, 'simulated interruption'):
+                workflow.generate(self.job, knowledge, self.cfg, mode='all')
+            out = workflow.generate(self.job, knowledge, self.cfg, mode='all', resume=True)
+        self.assertEqual(calls.count(calls[0]), 1)
+        run = read_project_json(out/'run.json', record_limit=8192)
+        verify_export(run)
+        self.assertEqual([row['function_id'] for row in run['results']],
+                         [row['function_id'] for row in rows])
+        self.assertTrue(all(row['selection'] == 'selected' for row in run['results']))
+        self.assertEqual(run['snapshot']['phase1_export_sha256'], file_sha(report))
+
+
 if __name__=='__main__':unittest.main()

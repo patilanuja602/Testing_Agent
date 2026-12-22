@@ -25,7 +25,11 @@ def sha(data: bytes) -> str:
 
 
 def identity(value: Any) -> str:
-    return sha(canonical(value))
+    encoder = json.JSONEncoder(ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    digest = hashlib.sha256()
+    for part in encoder.iterencode(value):
+        digest.update(part.encode("utf-8"))
+    return digest.hexdigest()
 
 
 def unique(pairs):
@@ -60,6 +64,89 @@ def read_bytes(path: Path, limit: int = MAX_FILE) -> bytes:
 
 def read_json(path: Path):
     return loads(read_bytes(path))
+
+
+def read_project_json(path: Path, *, record_limit: int = MAX_FILE):
+    """Read a project object with a byte limit per field or top-level array item."""
+    decoder = json.JSONDecoder(object_pairs_hook=unique, parse_constant=nonfinite)
+    with path.open("r", encoding="utf-8", newline="") as stream:
+        buffer = ""
+        offset = 0
+
+        def refill():
+            nonlocal buffer, offset
+            chunk = stream.read(min(65536, record_limit))
+            buffer = buffer[offset:] + chunk
+            offset = 0
+            return bool(chunk)
+
+        def peek():
+            nonlocal offset
+            while True:
+                while offset < len(buffer) and buffer[offset] in " \t\r\n":
+                    offset += 1
+                if offset < len(buffer):
+                    return buffer[offset]
+                if not refill():
+                    return ""
+
+        def take(expected):
+            nonlocal offset
+            require(peek() == expected, f"invalid JSON in {path.name}: expected {expected!r}")
+            offset += 1
+
+        def value():
+            nonlocal offset
+            require(bool(peek()), f"unexpected end of {path.name}")
+            while True:
+                try:
+                    item, end = decoder.raw_decode(buffer, offset)
+                except json.JSONDecodeError:
+                    require(len(buffer) - offset < record_limit,
+                            f"invalid or oversized JSON record in {path.name}")
+                    require(refill(), f"invalid JSON record in {path.name}")
+                    continue
+                # A number at a chunk boundary may continue in the next chunk.
+                if (type(item) in (int, float) and
+                        (end == len(buffer) or buffer[end] in "0123456789.eE+-") and
+                        len(buffer) - offset < record_limit and refill()):
+                    continue
+                require(len(buffer[offset:end].encode("utf-8")) <= record_limit,
+                        f"JSON record too large in {path.name}")
+                canonical(item)
+                offset = end
+                return item
+
+        def array():
+            take("[")
+            result = []
+            if peek() != "]":
+                result.append(value())
+                while peek() == ",":
+                    take(",")
+                    result.append(value())
+            take("]")
+            return result
+
+        result = {}
+        try:
+            take("{")
+            if peek() != "}":
+                while True:
+                    require(peek() == '"', f"invalid JSON field in {path.name}")
+                    key = value()
+                    require(key not in result, f"duplicate JSON key: {key}")
+                    take(":")
+                    result[key] = array() if peek() == "[" else value()
+                    if peek() != ",":
+                        break
+                    take(",")
+            take("}")
+            require(not peek(), f"trailing JSON data in {path.name}")
+        except (UnicodeError, RecursionError, ValueError) as exc:
+            raise ContractError(f"invalid project JSON in {path.name}: {exc}") from exc
+        return result
+
 
 
 def write_new(path: Path, obj: Any):

@@ -91,7 +91,7 @@ def main(argv=None):
         if c=='inspect-function':r={'status':'INSPECTION_SAVED','output':str(args.output)}
         if c=='select':r={'counts':r['counts'],'policy':r['selection_policy']}
         elif c=='preflight':r={k:r[k] for k in ('state_counts','blockers','model_status','approved_chunk_count')}
-        elif c=='analyze':r={k:r[k] for k in ('status','project','function_count','files_failed','source_count','timings_s')}
+        elif c=='analyze':r={k:r[k] for k in ('status','project','function_count','files_failed','source_count','timings_s','build_scope_summary') if k in r}
         print(json.dumps(r,indent=2,ensure_ascii=False));return 0
     except (ContractError,OSError,ValueError,KeyError,TypeError,ImportError,RuntimeError) as e:
         print(f'Blocked: {type(e).__name__}: {str(e)[:500]}',file=sys.stderr);return 2
